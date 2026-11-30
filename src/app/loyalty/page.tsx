@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import TeamIntro from "@/components/pages/TeamIntro";
 // Тот же блок, что на странице салона: «500 ₽», форма «для себя / для подруги», три бонуса, сертификат
 import LoyaltyCerts from "@/components/pages/LoyaltyCerts";
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 export default function LoyaltyPage() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
       {/* Обложка с заголовком страницы (фото временное — пришлёт заказчица) */}
       <TeamIntro title={{ ru: "Программа лояльности", en: "Loyalty programme" }} photo="/assets/alis/work_hair_waves.jpg" />

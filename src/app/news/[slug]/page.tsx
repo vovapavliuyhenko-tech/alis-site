@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import TeamIntro from "@/components/pages/TeamIntro";
 import { NewsArticle } from "@/components/news/NewsView";
 import { NEWS } from "@/lib/news";
@@ -25,7 +24,6 @@ export default async function NewsItemPage({ params }: { params: Promise<{ slug:
 
   return (
     <main>
-      <ScrollReveal />
       <Header />
       <TeamIntro title={n.title} photo={n.image} />
       <div id="hero-end" aria-hidden className="h-0" />

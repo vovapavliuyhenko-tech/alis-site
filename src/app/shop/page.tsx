@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlockLabel from "@/components/ui/BlockLabel";
-import ScrollReveal from "@/components/ScrollReveal";
 import { ShopCategories } from "@/components/shop/ShopBlocks";
 import { ShopPromos } from "@/components/shop/ShopIntro";
 import TeamIntro from "@/components/pages/TeamIntro";
@@ -18,7 +17,6 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
       {/* Обложка — как на остальных страницах: одно фото, заголовок и кнопка «Смотреть каталог»
           (прежний узкий баннер — ShopBanner в ShopIntro.tsx) */}

@@ -8,49 +8,21 @@
 // движение» всё выключено.
 import { useEffect, type RefObject } from "react";
 
-export function SplitTitle({ text, delay = 0.35 }: { text: string; delay?: number }) {
-  // При смене языка заголовок пересоздаётся целиком (key={text}) — все буквы нового текста
-  // проявляются заново и одновременно по порядку, без «застрявших» букв старого языка
-  const anim = true;
-  let n = 0;
+export function SplitTitle({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
-    <>
-      <span className="sr-only">{text.replace(/\n/g, " ")}</span>
-      <span aria-hidden key={text}>
-        {/* «\n» в тексте — принудительный перенос строки */}
-        {text.replace(/\n/g, " \n ").split(" ").filter(Boolean).map((word, w, arr) => word === "\n" ? <br key={w} /> : (
-          <span key={w} className="inline-block whitespace-nowrap">
-            {word.split("").map((ch) => {
-              const d = delay + n++ * 0.035;
-              return (
-                <span key={n} className={anim ? "hero-letter inline-block" : "inline-block"} style={anim ? { animationDelay: `${d}s` } : undefined}>
-                  {ch}
-                </span>
-              );
-            })}
-            {w < arr.length - 1 && arr[w + 1] !== "\n" && <span className="inline-block">&nbsp;</span>}
-          </span>
-        ))}
-      </span>
-    </>
+    <span key={text} className="hero-up block whitespace-pre-line" style={{ animationDelay: `${Math.min(delay, 0.12)}s` }}>
+      {text}
+    </span>
   );
 }
 
-// Тонкая линия под заголовком — прорисовывается после букв
 export function TitleLine({ delay = 1.1 }: { delay?: number }) {
   return <span aria-hidden className="hero-line mx-auto mt-3 block h-px w-12 origin-center bg-white/70 sm:mt-4 sm:w-16" style={{ animationDelay: `${delay}s` }} />;
 }
 
 // Плёночное зерно и виньетка — поверх фото, под текстом
-const NOISE =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 export function Grain() {
-  return (
-    <>
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 lg:hidden" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.28) 100%)" }} />
-      <div aria-hidden className="hero-grain pointer-events-none absolute -inset-[20%] -z-10 opacity-[0.09] mix-blend-overlay" style={{ backgroundImage: NOISE }} />
-    </>
-  );
+  return <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 lg:hidden" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.28) 100%)" }} />;
 }
 
 export function useHeroLive(
@@ -80,8 +52,8 @@ export function useHeroLive(
       if (Math.abs(p - lastP) < 0.002) return;
       lastP = p;
       ct.style.opacity = String(Math.max(0, 1 - p * 1.4));
-      ct.style.transform = `translate3d(0,0,0) scale(${1 - p * 0.35})`;
-      if (sh) sh.style.opacity = String(p * 0.45);
+      ct.style.transform = `translate3d(0,0,0) scale(${1 - p * 0.055})`;
+      if (sh) sh.style.opacity = String(p * 0.22);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
     window.addEventListener("scroll", kick, { passive: true });

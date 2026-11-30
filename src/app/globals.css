@@ -67,9 +67,9 @@ html { scrollbar-color: var(--wine) #ffffff; scrollbar-width: thin; }
    Меняешь ритм всего сайта здесь, в одном месте. */
 /* Ритм как на странице магазина: отступ сверху у каждого блока (178px на 1440, меньше
    на узких), снизу — у обёртки страницы (.page-end). Смежные блоки не удваивают промежуток. */
-.section-y { padding-top: clamp(72px, 12.4vw, 178px); padding-bottom: 0; }
-.page-end { padding-bottom: clamp(72px, 12.4vw, 178px); }
-.gap-top { margin-top: clamp(72px, 12.4vw, 178px); }
+.section-y { padding-top: clamp(56px, 8vw, 120px); padding-bottom: 0; }
+.page-end { padding-bottom: clamp(56px, 8vw, 120px); }
+.gap-top { margin-top: clamp(56px, 8vw, 120px); }
 
 /* Аккуратные переносы: меньше «сирот» и висячих коротких слов в конце строки */
 h1, h2, h3, h4, p, li, blockquote, figcaption { text-wrap: pretty; }
@@ -149,27 +149,12 @@ html.has-custom-cursor * { cursor: none !important; }
 .booking-step { animation: bookingStep 0.45s cubic-bezier(.22,1,.36,1) both; }
 
 /* ===== Появление при скролле (как на resayme, Tilda step-by-step) ===== */
-.r-reveal {
-  opacity: 0;
-  transform: translateY(56px);
-  /* Длительность как на resayme: 1.8s */
-  transition: opacity 1.8s cubic-bezier(.16, 1, .3, 1), transform 1.8s cubic-bezier(.16, 1, .3, 1);
-  /* will-change не держим на всех блоках сразу: десятки слоёв в памяти давали рывки прокрутки */
+@keyframes section-enter {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
 }
-.r-reveal.is-in {
-  opacity: 1;
-  transform: none;
-  will-change: auto; /* после появления слой не держим — меньше нагрузки при прокрутке */
-}
-/* На телефонах появление короче и с меньшим сдвигом — длинные анимации там выглядят как рывки */
-@media (pointer: coarse) {
-  .r-reveal {
-    transform: translateY(24px);
-    transition-duration: 0.9s;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .r-reveal { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .section-enter { animation: section-enter 420ms cubic-bezier(.2,.7,.3,1); }
 }
 
 /* ===== Типографика юридических страниц (политика, оферта, cookie) ===== */
@@ -355,26 +340,26 @@ html.menu-open .booking-fab { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .alis-drawer, .alis-drawer-fade { animation: none; } }
 
 /* ===== Подпись блока «[ … ]» (BlockLabel): забирает верхний отступ следующего блока ===== */
-.block-label { padding-top: clamp(72px, 12.4vw, 178px); padding-bottom: clamp(20px, 2.4vw, 36px); }
+.block-label { padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(20px, 2.4vw, 36px); }
 .block-label + .section-y { padding-top: 0; }
 
 /* ===== Обложки: кинематографичное появление и «живое фото» (HeroFX) ===== */
-@keyframes hero-zoom { from { scale: 1.14; } to { scale: 1.04; } }
+@keyframes hero-zoom { from { scale: 1.065; } to { scale: 1.04; } }
 @keyframes hero-letter { from { opacity: 0; filter: blur(10px); transform: translateY(0.3em); } to { opacity: 1; filter: blur(0); transform: none; } }
 @keyframes hero-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes hero-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes hero-up { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 @keyframes hero-grain { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
-.hero-zoom { scale: 1.04; animation: hero-zoom 2.8s cubic-bezier(.22, .61, .36, 1) both; }
+.hero-zoom { scale: 1.04; animation: hero-zoom 1.3s cubic-bezier(.22, .61, .36, 1) both; }
 .hero-letter { animation: hero-letter 0.9s cubic-bezier(.22, .61, .36, 1) both; }
 .hero-line { animation: hero-line 1.1s cubic-bezier(.65, 0, .35, 1) both; }
-.hero-up { animation: hero-up 1s cubic-bezier(.22, .61, .36, 1) both; }
+.hero-up { animation: hero-up .52s cubic-bezier(.22, .61, .36, 1) both; }
 /* Зерно статичное: бесконечная анимация во весь экран с наложением нагружала прокрутку */
 .hero-grain { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-zoom, .hero-letter, .hero-line, .hero-up, .hero-grain { animation: none; }
 }
 @keyframes hero-up-blur { from { opacity: 0; filter: blur(8px); transform: translateY(14px); } to { opacity: 1; filter: blur(0); transform: none; } }
-.hero-up-blur { animation: hero-up-blur 1s cubic-bezier(.22, .61, .36, 1) both; }
+.hero-up-blur { animation: hero-up .52s cubic-bezier(.22, .61, .36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-up-blur { animation: none; } }
 
 /* ===== Обложки: заголовок с текстом при прокрутке уменьшается и исчезает, фото темнеет.
@@ -383,9 +368,9 @@ html.menu-open .booking-fab { opacity: 0; pointer-events: none; }
 @keyframes hero-live-out {
   0% { opacity: 1; transform: scale(1); }
   71% { opacity: 0; }
-  100% { opacity: 0; transform: scale(.65); }
+  100% { opacity: 0; transform: scale(.945); }
 }
-@keyframes hero-shade-in { from { opacity: 0; } to { opacity: .45; } }
+@keyframes hero-shade-in { from { opacity: 0; } to { opacity: .22; } }
 .hero-live {
   transform-origin: 50% 100%;
   will-change: transform, opacity;

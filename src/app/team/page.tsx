@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlockLabel from "@/components/ui/BlockLabel";
-import ScrollReveal from "@/components/ScrollReveal";
 import TeamIntro from "@/components/pages/TeamIntro";
 // import SalonCompare from "@/components/pages/SalonCompare"; // сравнение скрыто по просьбе заказчицы
 import { TeamPeople } from "@/components/pages/TeamJoin";
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
 
       {/* 1 — Обложка: фото + кнопка к вакансиям (без логотипа и эффектов) */}

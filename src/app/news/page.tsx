@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { NewsGrid } from "@/components/news/NewsView";
 
 export const metadata: Metadata = {
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
       <div className="relative z-10 bg-white page-end">
         <NewsGrid />

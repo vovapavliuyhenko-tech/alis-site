@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlockLabel from "@/components/ui/BlockLabel";
-import ScrollReveal from "@/components/ScrollReveal";
 import TeamIntro from "@/components/pages/TeamIntro";
 import CoopQuiz from "@/components/pages/CoopQuiz";
 import Brands from "@/components/Brands";
@@ -55,7 +54,6 @@ export const metadata: Metadata = {
 export default function CooperationPage() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
 
       {/* 1 — Обложка: фото + кнопка к заявке (без логотипа и эффектов) */}

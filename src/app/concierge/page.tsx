@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlockLabel from "@/components/ui/BlockLabel";
-import ScrollReveal from "@/components/ScrollReveal";
 import TeamIntro from "@/components/pages/TeamIntro";
 import ConciergeBenefits from "@/components/pages/ConciergeBenefits";
 import ConciergePackages from "@/components/pages/ConciergePackages";
@@ -80,7 +79,6 @@ export const metadata: Metadata = {
 export default function ConciergePage() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
 
       {/* 1 — Обложка: фото + кнопка к заявке (без логотипа и эффектов) */}

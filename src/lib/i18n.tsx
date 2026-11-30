@@ -25,9 +25,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Восстанавливаем выбор языка на клиенте
   useEffect(() => {
-    const saved = (typeof window !== "undefined" &&
-      window.localStorage.getItem("alis-lang")) as Lang | null;
-    if (saved === "ru" || saved === "en") setLangState(saved);
+    try {
+      const saved = window.localStorage.getItem("alis-lang");
+      if (saved === "ru" || saved === "en") setLangState(saved);
+    } catch {
+      // При запрете доступа к хранилищу используем русский язык по умолчанию.
+    }
   }, []);
 
   useEffect(() => {

@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import PhotoMarquee from "@/components/pages/PhotoMarquee";
-import ScrollReveal from "@/components/ScrollReveal";
 import ReviewsWall from "@/components/ReviewsWall";
 import PhotoBanner from "@/components/pages/PhotoBanner";
 import BonusOffer from "@/components/pages/BonusOffer";
@@ -29,7 +28,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <ScrollReveal />
       <Header />
       <Hero />
       <div className="relative z-10 bg-white page-end">
