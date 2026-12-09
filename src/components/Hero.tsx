@@ -27,7 +27,6 @@ export default function Hero() {
   const shade = useRef<HTMLDivElement>(null);
   useHeroLive(sec, bg, content, shade);
   const TITLE = t("Красота там, где вы", "Beauty wherever you are");
-  const lineDelay = 0.35 + TITLE.length * 0.035 + 0.25;
 
   const BUTTONS = [
     { label: t("Оформить визит", "Book a visit"), note: t("Салон красоты", "Beauty salon"), href: YCLIENTS, light: true },
@@ -61,7 +60,7 @@ export default function Hero() {
         <h1 className="max-w-full font-serif-display text-[22px] font-normal uppercase leading-[1.15] tracking-[0.04em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,.25)] sm:text-[30px] lg:text-[38px]">
           <SplitTitle text={TITLE} />
         </h1>
-        <p style={{ animationDelay: `${lineDelay + 0.2}s` }} className="hero-up mt-3 max-w-[640px] lg:max-w-[780px] !text-[11.5px] leading-[1.55] text-white/85 sm:mt-4 sm:!text-[14px] sm:leading-[1.6] sm:text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,.35)] lg:!text-[15px]">
+        <p className="mt-3 max-w-[640px] lg:max-w-[780px] !text-[11.5px] leading-[1.55] text-white/85 sm:mt-4 sm:!text-[14px] sm:leading-[1.6] sm:text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,.35)] lg:!text-[15px]">
           {/* Телефон — короче (тот же смысл, 2–3 строки), компьютер — полный текст заказчицы */}
           {/* Ровно 3 строки на любом телефоне: явные переносы + размер от ширины экрана */}
           <span className="block text-[clamp(10px,3.05vw,11.5px)] sm:hidden">
@@ -82,7 +81,7 @@ export default function Hero() {
 
       {/* Две стеклянные плашки во всю ширину внизу блока (как прежняя «Оформить визит»), под каждой — подпись.
           Без мигания и свечения. */}
-      <div style={{ animationDelay: `${lineDelay + 0.4}s` }} className="hero-up grid w-full grid-cols-2 gap-2 px-5 pb-5 sm:gap-3 sm:px-4 lg:gap-4 lg:px-6 lg:pb-6">
+      <div className="grid w-full grid-cols-2 gap-2 px-5 pb-5 sm:gap-3 sm:px-4 lg:gap-4 lg:px-6 lg:pb-6">
         {BUTTONS.map((b) => (
           <div key={b.href} className="flex flex-col items-center">
             <a

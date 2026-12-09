@@ -63,6 +63,21 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Content-hashed build assets are immutable across deployments.
+  if (url.pathname.startsWith("/_next/static/immutable/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      const response = await fetch(req);
+      if (response.ok) {
+        try { await cache.put(req, response.clone()); } catch { /* Storage quota */ }
+      }
+      return response;
+    })());
+    return;
+  }
+
   // Код и стили сайта (/_next/static, .css/.js): сначала сеть, кэш — только без интернета.
   // Имена этих файлов между обновлениями сайта иногда не меняются — из кэша приходили старые стили.
   if (url.pathname.startsWith("/_next/static") || /.(css|js)$/.test(url.pathname)) {
