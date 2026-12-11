@@ -43,7 +43,7 @@ const FIX: Opt[] = [
 const MAX_FIX = 3;
 const STEPS = 6; // 5 вопросов + контакты
 
-export function HairQuiz() {
+export function HairQuiz({ compact = false }: { compact?: boolean }) {
   const { lang } = useLang();
   const en = lang === "en";
   const T = (ru: string, e: string) => (en ? e : ru);
@@ -82,10 +82,12 @@ export function HairQuiz() {
   ][step];
   const ok = phoneComplete(phone) && consent;
 
-  const send = () => {
-    if (!ok) return;
+  const [delivery, setDelivery] = useState<"idle" | "sending" | "error">("idle");
+  const send = async () => {
+    if (!ok || delivery === "sending") return;
+    setDelivery("sending");
     const ru = (list: Opt[], v: string) => list.find((x) => x.ru === v)?.ru ?? v;
-    void sendLead({
+    const sent = await sendLead({
       kind: "shop",
       name,
       phone,
@@ -99,7 +101,8 @@ export function HairQuiz() {
         "Средства сейчас / что не подошло": products,
       },
     });
-    setStep(6);
+    setDelivery(sent ? "idle" : "error");
+    if (sent) setStep(6);
   };
 
   // Плитки «ваши ответы» слева (компьютер)
@@ -119,7 +122,7 @@ export function HairQuiz() {
   const hint = "mt-1 !text-[11px] text-[#17191a]/50 sm:!text-[12.5px]";
 
   return (
-    <section id="hair" className="scroll-mt-24 bg-white section-y">
+    <section id="hair" className={compact ? "bg-white" : "scroll-mt-24 bg-white section-y"}>
       <div className="mx-auto grid w-[96%] max-w-[1760px] animate-[hq-in_.5s_ease] gap-5 rounded-[22px] border border-[#17191a]/[0.06] bg-white px-4 py-7 text-[#17191a] shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:gap-8 sm:rounded-[28px] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-20 lg:px-20 lg:py-14">
         {/* Слева: заголовок и ваши ответы */}
         <div className="flex flex-col text-left">
@@ -146,6 +149,7 @@ export function HairQuiz() {
             <div className="h-full bg-[#17191a] transition-all duration-500" style={{ width: `${(Math.min(step, STEPS) / STEPS) * 100}%` }} />
           </div>
 
+          {delivery === "error" && <p role="alert" className="mt-3 text-red-800">{T("Не удалось отправить анкету. Попробуйте ещё раз.", "Could not send the questionnaire. Please try again.")}</p>}
           <div key={step} className="animate-[hq-in_.4s_ease]">
             {step === 0 && (
               <>
@@ -236,7 +240,7 @@ export function HairQuiz() {
                     <a href="/policy" className="underline underline-offset-2">{T("персональных данных", "personal data")}</a>
                   </span>
                 </label>
-                <button type="button" onClick={send} disabled={!ok} className={`mt-4 ${btn}`}>{T("Подобрать уход", "Find my care")}</button>
+                <button type="button" onClick={send} disabled={!ok || delivery === "sending"} className={`mt-4 ${btn}`}>{delivery === "sending" ? T("Отправляем…", "Sending…") : T("Подобрать уход", "Find my care")}</button>
               </>
             )}
 

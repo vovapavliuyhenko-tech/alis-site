@@ -10,10 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
-import { sendLead } from "@/lib/sendLead";
 import { PRODUCTS } from "@/lib/products";
-import PhoneField, { phoneComplete } from "@/components/ui/PhoneField";
-import DateField from "@/components/ui/DateField";
 
 type Loc = { ru: string; en: string };
 const MANAGER_WA = "https://wa.me/79888887758"; // администратор салона — заказы магазина
@@ -28,7 +25,7 @@ export function ShopCategories() {
     { title: { ru: "Смотреть все", en: "View all" }, price: { ru: "весь каталог", en: "full catalogue" }, img: "/assets/tild3561-646_-2___1__5.jpg", href: "/shop/catalog" },
     { title: { ru: "Мерч ÁLIS BEAUTY", en: "ÁLIS BEAUTY merch" }, price: { ru: `от ${fmt(minPrice(["одежда", "аксессуары"]))} ₽`, en: `from ${fmt(minPrice(["одежда", "аксессуары"]))} ₽` }, img: "/assets/alis/img_1834.jpg", href: "/shop/catalog" },
     { title: { ru: "Подарочный beauty-бокс", en: "Beauty gift box" }, price: { ru: "по запросу", en: "on request" }, img: "/assets/works/news_box.jpg", href: "#box" },
-    { title: { ru: "Сертификаты", en: "Gift certificates" }, price: { ru: "любая сумма", en: "any amount" }, img: "/assets/alis/img_1855.jpg", href: "https://o8981.yclients.ru/certificates" },
+    { title: { ru: "Сертификаты", en: "Gift certificates" }, price: { ru: "Подарок", en: "Gift" }, img: "/assets/alis/approved-6135.webp", href: "/shop#certificates" },
   ];
   // Вид — как прежний блок категорий: светлые плитки, круглое фото, подпись капсом и цена
   return (
@@ -163,116 +160,6 @@ export function GiftBox() {
           </a>
         </div>
       </div>
-    </section>
-  );
-}
-
-// ——— Конструктор сертификата ———
-const CARDS: { id: string; name: Loc; cls: string; ink: string }[] = [
-  { id: "black", name: { ru: "Чёрная", en: "Black" }, cls: "bg-[#17191a]", ink: "text-white" },
-  { id: "cream", name: { ru: "Сливочная", en: "Cream" }, cls: "bg-[#f1ebe1]", ink: "text-[#17191a]" },
-  { id: "photo", name: { ru: "С фото", en: "Photo" }, cls: "bg-[url('/assets/alis/img_1855.jpg')] bg-cover bg-center", ink: "text-white" },
-];
-const AMOUNTS = ["3 000 ₽", "5 000 ₽", "10 000 ₽"];
-
-export function CertBuilder() {
-  const { lang } = useLang();
-  const en = lang === "en";
-  const [card, setCard] = useState(CARDS[0]);
-  const [amount, setAmount] = useState(AMOUNTS[1]);
-  const [custom, setCustom] = useState("");
-  const [wish, setWish] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
-  const [phone, setPhone] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [sent, setSent] = useState(false);
-  const sum = amount === "custom" ? (custom ? `${custom} ₽` : "") : amount;
-  const ok = !!sum && phoneComplete(phone) && consent;
-  const send = () => {
-    if (!ok) return;
-    void sendLead({ kind: "shop", phone, details: { Форма: "Сертификат (конструктор)", Открытка: card.name.ru, Сумма: sum, Пожелание: wish, "Дата вручения": date, Время: time } });
-    setSent(true);
-  };
-  const pill = (on: boolean) => `rounded-full border px-4 py-2 text-[12px] transition-colors sm:text-[13px] ${on ? "border-[#17191a] bg-[#17191a] text-white" : "border-[#17191a]/15 bg-white text-[#17191a] hover:border-[#17191a]/50"}`;
-  const field = "h-[46px] w-full rounded-[14px] bg-white px-4 text-[13px] text-[#17191a] outline-none placeholder:text-[#17191a]/35 sm:h-[48px] sm:rounded-[16px] sm:px-5 sm:text-[15px]";
-
-  return (
-    <section id="certificates" className="scroll-mt-24 bg-white section-y">
-      <div className="mx-auto grid w-[96%] max-w-[1760px] gap-6 rounded-[28px] bg-[#f6f4f1] p-5 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
-        {/* Слева: заголовок и живое превью открытки */}
-        <div className="flex flex-col text-left">
-          <h2 className="text-[#17191a]">{en ? "Gift certificates" : "Сертификаты"}</h2>
-          <p className="mt-3 !text-[12.5px] leading-[1.6] text-[#17191a]/65 sm:!text-[15px]">
-            {en
-              ? "Give a feeling. Any service or amount. Choose a card, write a wish — we'll deliver it to the recipient on the set day and hour."
-              : "Дарите ощущения. Любые услуги и сумма. Выберите открытку, напишите пожелание — отправим получателю в назначенный день и час."}
-          </p>
-          <div className={`relative mx-auto mt-6 aspect-[1.6] w-full max-w-[460px] overflow-hidden rounded-[20px] shadow-[0_30px_60px_-30px_rgba(23,25,26,0.5)] transition-all duration-500 lg:mx-0 ${card.cls}`}>
-            {card.id === "photo" && <div aria-hidden className="absolute inset-0 bg-black/45" />}
-            <div key={card.id + sum} className={`absolute inset-0 flex animate-[cert-in_.5s_ease] flex-col justify-between p-5 sm:p-7 ${card.ink}`}>
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] opacity-70">
-                <span>ÁLIS BEAUTY</span>
-                <span>{en ? "Gift certificate" : "Сертификат"}</span>
-              </div>
-              <p className="line-clamp-2 text-left font-display text-[13px] leading-[1.4] opacity-80 sm:text-[15px]">{wish || (en ? "Your wish will appear here" : "Здесь будет ваше пожелание")}</p>
-              <p className="text-left font-display text-[28px] font-extralight tracking-[0.02em] sm:text-[40px]">{sum || "— ₽"}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Справа: настройки */}
-        {sent ? (
-          <div className="flex flex-col items-center justify-center rounded-[20px] bg-white p-8 text-center">
-            <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-[#17191a] text-[20px] text-white">✓︎</span>
-            <p className="mt-5 font-display text-[18px] sm:text-[22px]">{en ? "Thank you!" : "Спасибо!"}</p>
-            <p className="mt-2 max-w-[34ch] !text-[12.5px] text-[#17191a]/65 sm:!text-[14px]">{en ? "We'll contact you to confirm and arrange payment." : "Свяжемся с вами, чтобы подтвердить сертификат и оплату."}</p>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-5">
-            <div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{en ? "Card" : "Открытка"}</p>
-              <div className="flex flex-wrap gap-2">{CARDS.map((c) => <button key={c.id} type="button" onClick={() => setCard(c)} className={pill(card.id === c.id)}>{c.name[lang]}</button>)}</div>
-            </div>
-            <div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{en ? "Amount" : "Сумма"}</p>
-              <div className="flex flex-wrap gap-2">
-                {AMOUNTS.map((a) => <button key={a} type="button" onClick={() => setAmount(a)} className={pill(amount === a)}>{a}</button>)}
-                <button type="button" onClick={() => setAmount("custom")} className={pill(amount === "custom")}>{en ? "Own amount" : "Своя сумма"}</button>
-              </div>
-              {amount === "custom" && (
-                <input inputMode="numeric" placeholder={en ? "Amount, ₽" : "Сумма, ₽"} value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, " "))} className={`mt-2 ${field}`} />
-              )}
-            </div>
-            <div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{en ? "Wish" : "Пожелание"}</p>
-              <textarea rows={2} maxLength={140} placeholder={en ? "A few warm words" : "Пара тёплых слов"} value={wish} onChange={(e) => setWish(e.target.value)} className="w-full resize-none rounded-[14px] bg-white px-4 py-3 text-[13px] text-[#17191a] outline-none placeholder:text-[#17191a]/35 sm:rounded-[16px] sm:px-5 sm:text-[15px]" />
-            </div>
-            <div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{en ? "When to deliver" : "Когда отправить"}</p>
-              <div className="grid grid-cols-[1fr_auto] gap-2">
-                <DateField lang={lang} value={date} onChange={setDate} />
-                <input type="time" aria-label={en ? "Time" : "Время"} value={time} onChange={(e) => setTime(e.target.value)} className={`${field} w-[120px]`} />
-              </div>
-            </div>
-            <div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{en ? "Your phone" : "Ваш телефон"}</p>
-              <PhoneField lang={lang} value={phone} onChange={setPhone} />
-            </div>
-            <label className="flex cursor-pointer items-center gap-2.5">
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="h-4 w-4 shrink-0 cursor-pointer accent-[#17191a]" />
-              <span className="whitespace-nowrap text-[clamp(10px,2.8vw,11px)] text-[#17191a]/55">
-                {en ? "I agree to the processing of my " : "Даю согласие на обработку "}
-                <a href="/policy" className="underline underline-offset-2">{en ? "personal data" : "персональных данных"}</a>
-              </span>
-            </label>
-            <button type="button" onClick={send} disabled={!ok} className="flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em]">
-              {en ? "Choose a certificate" : "Выбрать сертификат"}
-            </button>
-          </div>
-        )}
-      </div>
-      <style>{`@keyframes cert-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }`}</style>
     </section>
   );
 }

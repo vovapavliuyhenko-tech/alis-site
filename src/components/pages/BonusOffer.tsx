@@ -70,7 +70,7 @@ export default function BonusOffer() {
           </p>
         </div>
         <div className="flex flex-col items-center md:items-start">
-        <h2 className="text-[#17191a]"><span className="whitespace-nowrap text-[clamp(12.5px,3.9vw,16px)] sm:text-[length:inherit]">{en ? "500 bonus roubles on your first visit" : "500 бонусных рублей на первый визит"}</span></h2>
+        <h2 className="text-[#17191a]"><span className="text-[clamp(12.5px,3.9vw,16px)] sm:text-[length:inherit]">{en ? "500 bonus roubles on your first visit" : "500 бонусных рублей на первый визит"}</span></h2>
         {state === "done" ? (
           <p className="mt-4 !text-[15px] leading-[1.6] text-[#17191a]">
             {en ? "Thank you! The bonuses will be in your account when you come." : "Спасибо! Бонусы будут на счёте, когда вы придёте."}
@@ -81,7 +81,7 @@ export default function BonusOffer() {
               {/* Телефон — ровно 2 строки, компьютер — одна */}
               <span className="block text-[13.5px] sm:text-[15px]">{en ? <>Leave your number — the bonuses will be<br className="sm:hidden" /> in your account when you come</> : <>Оставьте номер — бонусы уже будут<br className="sm:hidden" /> на счёте, когда вы придёте</>}</span>
             </p>
-            <form onSubmit={submit} noValidate className="mt-8 flex w-full max-w-[560px] flex-col gap-3 sm:flex-row">
+            <form onSubmit={submit} noValidate className="mt-8 flex w-full max-w-[560px] flex-col gap-3 lg:flex-row">
               {/* Поле-ловушка для ботов */}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
               <label htmlFor="bonus-phone" className="sr-only">{en ? "Phone" : "Телефон"}</label>
@@ -104,12 +104,12 @@ export default function BonusOffer() {
                   if (err) setErr("");
                 }}
                 maxLength={18}
-                className="h-[46px] w-full shrink-0 rounded-[12px] border border-[#17191a]/20 bg-white px-5 text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a] sm:w-auto sm:flex-1"
+                className="h-[46px] w-full shrink-0 rounded-[12px] border border-[#17191a]/20 bg-white px-5 text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a] min-w-0 lg:w-auto lg:flex-1"
               />
               <button
                 type="submit"
                 disabled={state === "sending" || !consent}
-                className="h-[46px] w-full shrink-0 whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-8 text-[11px] font-medium uppercase tracking-[0.12em] sm:h-[52px] sm:w-auto sm:text-[12px] sm:tracking-[0.16em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white"
+                className="h-[46px] w-full shrink-0 whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-8 text-[11px] font-medium uppercase tracking-[0.12em] sm:h-[52px] lg:w-auto sm:text-[12px] sm:tracking-[0.16em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white"
               >
                 {state === "sending" ? (en ? "Sending…" : "Отправляем…") : en ? "Get my bonuses" : "Забрать бонусы"}
               </button>
@@ -126,7 +126,7 @@ export default function BonusOffer() {
                 className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#17191a]"
               />
               {/* В одну строку: ссылка на политику — на словах «персональных данных» */}
-              <span className="whitespace-nowrap text-[clamp(10px,2.9vw,11px)] leading-relaxed text-[#17191a]/50">
+              <span className="text-[clamp(10px,2.9vw,11px)] leading-relaxed text-[#17191a]/50">
                 {en ? "I agree to the processing of my " : "Даю согласие на обработку "}
                 <a href="/policy" className="underline underline-offset-2">{en ? "personal data" : "персональных данных"}</a>
               </span>

@@ -86,7 +86,7 @@ export const NEWS: NewsItem[] = [
       { type: "p", text: { ru: "Не определились с подарком? Подарите впечатление.", en: "Not sure what to give? Give an experience." } },
       { type: "p", text: { ru: "Мы подготовим сертификат на любую сумму, комфортную для вашего бюджета. А получатель сам выберет то, что ему по душе: услуги салона или продукцию с наших бьюти-полок.", en: "We'll prepare a certificate for any amount that suits your budget. And the recipient chooses what they love: salon services or products from our beauty shelves." } },
     ],
-    cta: { label: { ru: "Купить сертификат", en: "Buy a certificate" }, href: "https://o8981.yclients.ru/certificates" },
+    cta: { label: { ru: "Купить сертификат", en: "Buy a certificate" }, href: "/shop#certificates" },
   },
   {
     slug: "new-year-movie-night",
@@ -95,14 +95,14 @@ export const NEWS: NewsItem[] = [
     date: "2026-11-10",
     read: 1,
     excerpt: {
-      ru: "Атмосфера праздника с любимой зимней кинокартиной из детства — для создания волшебного настроения.",
+      ru: "14 февраля — ежегодный кинопоказ с любимой зимней кинокартиной из детства.",
       en: "The festive atmosphere of a favourite winter film from childhood — to create a magical mood.",
     },
     image: "/assets/works/news_movie.jpg",
     content: [
       { type: "p", text: { ru: "Ежегодный кинопросмотр новогоднего фильма для создания волшебного настроения: атмосфера праздника с любимой зимней кинокартиной из детства.", en: "Our annual New Year movie night to create a magical mood: the festive atmosphere of a favourite winter film from childhood." } },
       { type: "p", text: { ru: "В прошлом году на экране был «Один дома». Что ждёт вас этой зимой?", en: "Last year we watched “Home Alone”. What's in store for you this winter?" } },
-      { type: "quote", text: { ru: "Следите за новостями в наших социальных сетях, чтобы не пропустить дату мероприятия.", en: "Follow our social media so you don't miss the date." } },
+      { type: "quote", text: { ru: "Кинопоказ состоится 14 февраля. Следите за подробностями в наших социальных сетях.", en: "Follow our social media so you don't miss the date." } },
     ],
     cta: { label: { ru: "Следить за новостями", en: "Follow our news" }, href: "https://www.instagram.com/alisbeauty.ru" },
   },

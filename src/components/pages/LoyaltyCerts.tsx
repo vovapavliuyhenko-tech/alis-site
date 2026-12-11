@@ -13,7 +13,7 @@ import CountUp from "@/components/ui/CountUp";
 import PhoneField, { phoneComplete } from "@/components/ui/PhoneField";
 import { sendLead } from "@/lib/sendLead";
 
-const CERT_PHOTO = "/assets/works/certificate_envelope_wide2.jpg"; // конверт с открыткой ÁLIS BEAUTY (повёрнут горизонтально — виден целиком на всю плашку)
+const CERT_PHOTO = "/assets/alis/approved-6135.webp"; // конверт с открыткой ÁLIS BEAUTY (повёрнут горизонтально — виден целиком на всю плашку)
 
 type Loc = { ru: string; en: string };
 
@@ -121,7 +121,7 @@ export default function LoyaltyCerts() {
       <div className="mx-auto w-[96%] max-w-[1760px]">
         <h2 className="r-reveal mb-10 text-center text-[#17191a] lg:mb-14">{t("Красота, которая возвращается бонусами", "Beauty that comes back as bonuses")}</h2>
 
-        <div className="grid gap-2 sm:gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-4">
           {/* 500 ₽ на первый визит — белая; в режиме «Для подруги» плавно становится тёмной */}
           <div className="r-reveal flex">
           <div className={`relative flex w-full flex-col justify-between overflow-hidden rounded-[20px] border p-6 transition-[background-color,color,border-color] duration-700 ease-[cubic-bezier(.22,.61,.36,1)] sm:p-8 lg:p-10 ${dk ? "border-[#17191a] bg-[#17191a] text-white" : "border-[#17191a]/12 bg-white text-[#17191a]"}`}>
@@ -163,7 +163,7 @@ export default function LoyaltyCerts() {
                   </div>
                   <label className="mt-3 flex cursor-pointer items-center gap-2.5">
                     <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className={`h-4 w-4 shrink-0 cursor-pointer ${dk ? "accent-white" : "accent-[#17191a]"}`} />
-                    <span className={`whitespace-nowrap text-[clamp(10px,2.8vw,11px)] ${dk ? "text-white/55" : "text-[#17191a]/55"}`}>
+                    <span className={`text-[clamp(10px,2.8vw,11px)] ${dk ? "text-white/55" : "text-[#17191a]/55"}`}>
                       {t("Даю согласие на обработку ", "I agree to the processing of my ")}
                       <a href="/policy" className="underline underline-offset-2">{t("персональных данных", "personal data")}</a>
                     </span>
@@ -231,7 +231,7 @@ export default function LoyaltyCerts() {
 
             {/* Подарочный сертификат */}
             <a
-              href="https://o8981.yclients.ru/certificates"
+              href="/shop#certificates"
               target="_blank"
               rel="noopener noreferrer"
               id="certificates"

@@ -18,6 +18,8 @@ const YCLIENTS = "https://n1054895.yclients.com/company/976464/personal/menu";
 // Прайс — из онлайн-записи YCLIENTS (src/lib/salonPrices.ts)
 
 export const metadata: Metadata = {
+  title: "Салон красоты в Новороссийске — ÁLIS BEAUTY",
+  description: "Услуги салона ÁLIS BEAUTY в Новороссийске: ногтевой сервис, уход за волосами, брови и макияж.",
   alternates: { canonical: "/salon" },
 };
 
@@ -29,7 +31,7 @@ export default function SalonPage() {
       {/* 1 — Обложка: только фото, без логотипа, кнопки и эффектов (по фидбеку) */}
       {/* TODO: видео на фон обложки пришлёт заказчица */}
       <TeamIntro
-        title={{ ru: "Салон красоты ÁLIS BEAUTY в Новороссийске", en: "ÁLIS BEAUTY beauty salon in Novorossiysk" }}
+        title={{ ru: "Салон красоты ÁLIS BEAUTY\nв Новороссийске", en: "ÁLIS BEAUTY beauty salon in Novorossiysk" }}
         photo="/assets/alis/cherry_hero.jpg"
         dim
         subtitle={{

@@ -75,7 +75,7 @@ export default function ContactsBlock() {
       wa: `https://wa.me/${PHONE_SERVICE_RAW}`,
       ig: "https://www.instagram.com/alisbeauty.global",
       rows: [
-        { label: { ru: "Управляющий", en: "Manager" }, value: "+7 996 409 28 74", href: "tel:+79964092874" },
+        { label: { ru: "Менеджер", en: "Manager" }, value: "+7 996 409 28 74", href: "tel:+79964092874" },
         { label: { ru: "Международный", en: "International" }, value: "+374 43 24 21 78", href: "tel:+37443242178" },
         { label: { ru: "Почта", en: "E-mail" }, value: EMAIL, href: `mailto:${EMAIL}` },
       ],

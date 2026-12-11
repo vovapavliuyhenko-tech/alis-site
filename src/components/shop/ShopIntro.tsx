@@ -66,6 +66,7 @@ export function ShopPromos() {
   const { lang } = useLang();
   const en = lang === "en";
   const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const img = useRef<HTMLImageElement>(null);
 
   // Эффект «статичного фона» — как в баннере «Выездной сервис» на главной: фото смещается
@@ -108,10 +109,10 @@ export function ShopPromos() {
           <button
             type="button"
             onClick={() => {
-              setOpen((v) => !v);
-              if (!open) setTimeout(() => document.getElementById("hair")?.scrollIntoView({ behavior: "smooth", block: "start" }), 350);
+              setOpen(true);
+              dialog.current?.showModal();
             }}
-            aria-expanded={open}
+            aria-haspopup="dialog"
             className={`${base} border-white bg-white text-[#17191a] hover:bg-white/[0.18] hover:text-white`}
           >
             <span className="sm:hidden">{en ? "Find care in 30 seconds" : "Подобрать уход за 30 секунд"}</span>
@@ -119,10 +120,15 @@ export function ShopPromos() {
           </button>
         </div>
       </div>
-      {/* Опросник по уходу — раскрывается под баннером */}
-      <div className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.22,.61,.36,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden">{open && <HairQuiz />}</div>
-      </div>
+      <dialog ref={dialog} onClose={() => setOpen(false)} aria-labelledby="hair-dialog-title" className="hair-dialog fixed inset-0 m-auto h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white p-4 text-ink backdrop:bg-black/50 sm:h-auto sm:max-h-[90dvh] sm:w-[94%] sm:max-w-5xl sm:rounded-[24px] sm:p-6">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white py-2">
+          <h2 id="hair-dialog-title">{en ? "Find your hair care" : "Подбор ухода за волосами"}</h2>
+          <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 shrink-0 rounded-full border border-ink/20 px-4 text-sm">
+            {en ? "Close" : "Закрыть"}
+          </button>
+        </div>
+        {open && <HairQuiz compact />}
+      </dialog>
     </section>
   );
 }

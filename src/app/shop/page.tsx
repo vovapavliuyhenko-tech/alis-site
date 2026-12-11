@@ -6,11 +6,14 @@ import { ShopCategories } from "@/components/shop/ShopBlocks";
 import { ShopPromos } from "@/components/shop/ShopIntro";
 import TeamIntro from "@/components/pages/TeamIntro";
 import { ShopTrend } from "@/components/shop/ShopShowcase";
+import CertificateRequest from "@/components/shop/CertificateRequest";
 import BoxBuilder from "@/components/shop/BoxBuilder";
 
 // Страница «Магазин» — мерч ÁLIS BEAUTY. Структура и анимации — по главной
 // aurorebrand.com, оформление — в стиле нашего сайта. Фото — временные.
 export const metadata: Metadata = {
+  title: "Магазин — ÁLIS BEAUTY",
+  description: "Средства для ухода за волосами, аксессуары, подарочные боксы и сертификаты ÁLIS BEAUTY.",
   alternates: { canonical: "/shop" },
 };
 
@@ -38,6 +41,7 @@ export default function ShopPage() {
         <ShopTrend />
         {/* <HairCta /> — плашка «Подобрать уход за 30 секунд» убрана по просьбе */}
         <BoxBuilder />
+        <CertificateRequest />
       </div>
       <Footer />
     </main>

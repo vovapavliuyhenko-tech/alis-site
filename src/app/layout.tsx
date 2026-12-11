@@ -33,8 +33,7 @@ const SITE_DESC =
 // Превью ссылки в мессенджерах и соцсетях (og:image) — фото с обложки главной
 const OG_IMAGE = { url: "/assets/alis/img_2745.jpg", width: 1600, height: 1067, alt: "ÁLIS BEAUTY — салон красоты в Новороссийске" };
 
-// Без автоувеличения страницы при нажатии на поле ввода (iPhone сдвигал форму вбок)
-export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://alis-site-one.vercel.app"),

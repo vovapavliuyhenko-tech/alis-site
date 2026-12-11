@@ -5,6 +5,8 @@ import ContactsBlock from "@/components/pages/ContactsBlock";
 
 // Страница контактов — один блок в стиле главной.
 export const metadata: Metadata = {
+  title: "Контакты и адрес — ÁLIS BEAUTY",
+  description: "Адрес салона в Новороссийске и контакты для записи и связи с командой Concierge.",
   alternates: { canonical: "/contacts" },
 };
 

@@ -11,7 +11,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  return { alternates: { canonical: `/product/${id}` } };
+  const product = PRODUCTS.find((item) => item.id === id);
+  if (!product) return {};
+  return {
+    title: product.name.ru,
+    description: product.desc.ru,
+    alternates: { canonical: `/product/${product.id}` },
+    openGraph: { title: product.name.ru, description: product.desc.ru, images: [product.img], type: "website" },
+  };
 }
 
 export default async function ProductPage({ params }: PageProps<"/product/[id]">) {

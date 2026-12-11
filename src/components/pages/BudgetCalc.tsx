@@ -82,9 +82,11 @@ export default function BudgetCalc() {
   };
 
   const phoneOk = phoneComplete(phone);
-  const send = () => {
-    if (!phoneOk || !consent) return;
-    void sendLead({
+  const [delivery, setDelivery] = useState<"idle" | "sending" | "error">("idle");
+  const send = async () => {
+    if (!phoneOk || !consent || delivery === "sending") return;
+    setDelivery("sending");
+    const delivered = await sendLead({
       kind: "concierge",
       name,
       phone,
@@ -98,7 +100,8 @@ export default function BudgetCalc() {
         Пакет: pickPack(ans),
       },
     });
-    setStep(5);
+    setDelivery(delivered ? "idle" : "error");
+    if (delivered) setStep(5);
   };
 
   const q = QS[step];
@@ -143,6 +146,7 @@ export default function BudgetCalc() {
         <div className="flex flex-col text-left">
           <h2 className="text-[#17191a]">{en ? "Your date may already be taken" : "Ваша дата может быть уже занята"}</h2>
           <p className="mt-2 !text-[12.5px] text-[#17191a]/65 sm:mt-3 sm:!text-[15px]">{en ? "Shall we check in 15 minutes?" : "Проверим за 15 минут?"}</p>
+          {!en && <p className="mt-3 text-[#17191a]/65">Оставьте заявку, и наш менеджер свяжется с вами для уточнения деталей и индивидуального расчёта стоимости.</p>}
           {/* Ваши ответы — только на компьютере: плитки заполняются по ходу анкеты,
               пустые — пунктиром; внизу — пакет, который подходит по ответам */}
           <div className="mt-7 hidden flex-1 flex-col justify-end lg:flex">
@@ -247,7 +251,8 @@ export default function BudgetCalc() {
                   <a href="/policy" className="underline underline-offset-2">{en ? "personal data" : "персональных данных"}</a>
                 </span>
               </label>
-              <button type="button" onClick={send} disabled={!phoneOk || !consent} className={`mt-4 ${btn}`}>{en ? "Calculate the budget" : "Рассчитать бюджет"}</button>
+              <button type="button" onClick={send} disabled={!phoneOk || !consent || delivery === "sending"} className={`mt-4 ${btn}`}>{delivery === "sending" ? (en ? "Sending…" : "Отправляем…") : (en ? "Calculate the budget" : "Рассчитать бюджет")}</button>
+              {delivery === "error" && <p role="alert" className="mt-2 text-sm text-red-800">{en ? "Could not send your request. Please try again." : "Не удалось отправить заявку. Попробуйте ещё раз."}</p>}
               <button type="button" onClick={() => setStep(3)} className={`mt-4 ${link}`}>←︎ {en ? "Back" : "Назад"}</button>
             </div>
           )}

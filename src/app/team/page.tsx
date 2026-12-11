@@ -10,6 +10,8 @@ import VacanciesScroll from "@/components/pages/VacanciesScroll";
 import JoinQuiz from "@/components/pages/JoinQuiz";
 
 export const metadata: Metadata = {
+  title: "Команда — ÁLIS BEAUTY",
+  description: "Познакомьтесь со специалистами салона и выездной команды ÁLIS BEAUTY.",
   alternates: { canonical: "/team" },
 };
 

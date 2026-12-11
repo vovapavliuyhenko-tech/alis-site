@@ -33,6 +33,17 @@ export default function Home() {
       <div className="relative z-10 bg-white page-end">
         {/* Метка конца первого блока — после неё у шапки появляется подложка */}
         <div id="hero-end" aria-hidden className="h-0" />
+        <section lang="ru" aria-labelledby="alis-stats" className="section-y mx-auto w-[92%] max-w-[1320px]">
+          <h2 id="alis-stats" className="sr-only">ÁLIS BEAUTY в цифрах</h2>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 border-y border-[#17191a]/10 py-8 text-center sm:grid-cols-4 sm:py-12">
+            {[["3", "года работы"], ["5 000", "довольных клиентов"], ["1 000", "полных образов"], ["200+", "выездных мероприятий"]].map(([value, label]) => (
+              <div key={label} className="r-reveal flex flex-col-reverse gap-2">
+                <dt className="text-xs sm:text-sm">{label}</dt>
+                <dd className="text-3xl tabular-nums text-ink sm:text-4xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         {/* Почему выбирают ÁLIS BEAUTY */}
         <ConciergeBenefits points={WHY} sectionId="why" title={{ ru: "Почему выбирают ÁLIS BEAUTY", en: "Why choose ÁLIS BEAUTY" }} />
         {/* Порядок: работы мастеров →︎ выезд (консьерж) →︎ как записаться в салон →︎ услуги →︎ контакты (подвал) */}
