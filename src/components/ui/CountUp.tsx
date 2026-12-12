@@ -3,13 +3,13 @@
 // на главной). Без JS и при «уменьшении движения» сразу показывает итоговое число.
 import { useEffect, useRef, useState } from "react";
 
-export default function CountUp({ to, duration = 1400 }: { to: number; duration?: number }) {
+export default function CountUp({ to, duration = 1400, locale, suffix = "" }: { to: number; duration?: number; locale?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [n, setN] = useState(to);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const io = new IntersectionObserver(
       ([e]) => {
@@ -35,7 +35,8 @@ export default function CountUp({ to, duration = 1400 }: { to: number; duration?
 
   return (
     <span ref={ref} className="tabular-nums">
-      {n}
+      <span className="sr-only">{locale ? to.toLocaleString(locale) : to}{suffix}</span>
+      <span aria-hidden>{locale ? n.toLocaleString(locale) : n}{suffix}</span>
     </span>
   );
 }

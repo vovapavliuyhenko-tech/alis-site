@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CountUp from "@/components/ui/CountUp";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
@@ -33,13 +34,18 @@ export default function Home() {
       <div className="relative z-10 bg-white page-end">
         {/* Метка конца первого блока — после неё у шапки появляется подложка */}
         <div id="hero-end" aria-hidden className="h-0" />
-        <section lang="ru" aria-labelledby="alis-stats" className="section-y mx-auto w-[92%] max-w-[1320px]">
+        <section lang="ru" aria-labelledby="alis-stats" className="section-y mx-auto w-[96%] max-w-[1760px]">
           <h2 id="alis-stats" className="sr-only">ÁLIS BEAUTY в цифрах</h2>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 border-y border-[#17191a]/10 py-8 text-center sm:grid-cols-4 sm:py-12">
-            {[["3", "года работы"], ["5 000", "довольных клиентов"], ["1 000", "полных образов"], ["200+", "выездных мероприятий"]].map(([value, label]) => (
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 py-8 text-center sm:grid-cols-4 sm:py-12">
+            {[
+              { value: 3, label: "года работы" },
+              { value: 5000, label: "довольных клиентов" },
+              { value: 1000, label: "полных образов" },
+              { value: 200, label: "выездных мероприятий", suffix: "+" },
+            ].map(({ value, label, suffix }) => (
               <div key={label} className="r-reveal flex flex-col-reverse gap-2">
                 <dt className="text-xs sm:text-sm">{label}</dt>
-                <dd className="text-3xl tabular-nums text-ink sm:text-4xl">{value}</dd>
+                <dd className="text-3xl tabular-nums text-ink sm:text-4xl"><CountUp to={value} locale="ru-RU" suffix={suffix} /></dd>
               </div>
             ))}
           </dl>
