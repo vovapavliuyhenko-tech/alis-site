@@ -31,10 +31,10 @@ function ExpandCard({ src, cap, back, hidden, moved, openCount }: { src: string;
         aria-expanded={open}
         onClick={() => { if (!moved.current) toggle(); }}
         onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || (e.key === "Escape" && open))) { e.preventDefault(); toggle(); } }}
-        className={`group relative flex h-[300px] cursor-pointer overflow-hidden rounded-[20px] bg-[#f6f4f1] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none transition-none ease-[cubic-bezier(.22,.61,.36,1)] sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
+        className={`group relative flex h-[300px] cursor-pointer overflow-hidden rounded-[20px] bg-[#f6f4f1] outline-none transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
       >
         {/* Фото */}
-        <div className={`relative h-full shrink-0 overflow-hidden rounded-[20px] sm:w-[285px] lg:w-[405px] ${open ? "w-[30%]" : "w-[225px]"}`}>
+        <div className={`relative h-full shrink-0 overflow-hidden rounded-[20px] transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none sm:w-[285px] lg:w-[405px] ${open ? "w-[min(36vw,180px)]" : "w-[225px]"}`}>
           {isVideo(src) ? (
             <video src={src} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
           ) : src ? (
@@ -43,14 +43,14 @@ function ExpandCard({ src, cap, back, hidden, moved, openCount }: { src: string;
           ) : null}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" hidden={!src} />
           {cap && (
-            <p className={`absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 text-[10.5px] uppercase tracking-[0.22em] sm:px-6 sm:pb-6 sm:text-[11.5px] ${src ? "text-white" : "text-ink"}`}>
+            <p className={`absolute inset-x-0 bottom-0 flex items-center justify-between pb-5 text-[10.5px] uppercase tracking-[0.14em] sm:px-6 sm:pb-6 sm:text-[11.5px] ${open ? "px-2" : "px-5"} ${src ? "text-white" : "text-ink"}`}>
               {cap[lang]}
               <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[17px] font-light leading-none text-[#17191a] shadow-[0_2px_10px_rgba(0,0,0,.15)] transition-transform duration-500 group-hover:scale-110 sm:h-9 sm:w-9 ${open ? "rotate-45" : ""}`}>+</span>
             </p>
           )}
         </div>
         {/* Текст — появляется при раскрытии */}
-        <div inert={!open} onClick={(event) => event.stopPropagation()} className={`flex h-full min-w-0 flex-1 flex-col overflow-y-auto px-5 py-6 transition-opacity duration-200 sm:px-7 sm:py-8 lg:px-9 lg:py-10 ${open ? "opacity-100" : "opacity-0"}`}>
+        <div inert={!open} onClick={(event) => event.stopPropagation()} className={`flex h-full w-[calc(min(425px,100vw-32px)-min(36vw,180px))] shrink-0 flex-col overflow-y-auto px-4 py-6 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none sm:w-[280px] sm:px-7 sm:py-8 lg:w-[360px] lg:px-9 lg:py-10 ${open ? "translate-x-0 opacity-100 delay-150" : "-translate-x-2 opacity-0 delay-0"}`}>
           {back.eyebrow && <span className="text-[10px] uppercase tracking-[0.2em] text-[#17191a]/50 sm:text-[11px]">{back.eyebrow[lang]}</span>}
           <h3 className="mt-3 font-serif-display !text-[20px] font-normal uppercase leading-[1.15] tracking-[0.02em] text-[#17191a] sm:!text-[24px] lg:!text-[30px]">{back.title[lang]}</h3>
           {back.text && <p className="mt-auto whitespace-pre-line pt-5 !text-[12px] leading-[1.6] text-[#17191a]/70 sm:!text-[13px] lg:!text-[14px]">{back.text[lang]}</p>}

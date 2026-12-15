@@ -47,6 +47,15 @@ function pickPack(a: Record<string, string[]>): string {
   return "SOLO";
 }
 
+function ManagerNote({ en }: { en: boolean }) {
+  return (
+    <p className="flex items-start gap-3 rounded-[14px] border border-[#17191a]/10 bg-[#f6f4f1] px-4 py-3.5 text-[13px] leading-[1.5] text-[#17191a] sm:text-[14px]">
+      <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#17191a]" />
+      <span>{en ? "Our manager will contact you after you submit your request to clarify the event details." : "Менеджер свяжется с вами после отправки заявки и уточнит детали выезда."}</span>
+    </p>
+  );
+}
+
 export default function BudgetCalc() {
   const { lang } = useLang();
   const en = lang === "en";
@@ -145,8 +154,7 @@ export default function BudgetCalc() {
         <>
         <div className="flex flex-col text-left">
           <h2 className="text-[#17191a]">{en ? "Your date may already be taken" : "Ваша дата может быть уже занята"}</h2>
-          <p className="mt-2 !text-[12.5px] text-[#17191a]/65 sm:mt-3 sm:!text-[15px]">{en ? "Shall we check in 15 minutes?" : "Менеджер свяжется с вами после отправки заявки и уточнит детали выезда."}</p>
-          {!en && <p className="mt-3 text-[#17191a]/65">Мы подготовим индивидуальный расчёт стоимости с учётом ваших пожеланий.</p>}
+          <p className="mt-2 !text-[12.5px] text-[#17191a]/65 sm:mt-3 sm:!text-[15px]">{en ? "We’ll prepare a personalised estimate based on your preferences." : "Мы подготовим индивидуальный расчёт стоимости с учётом ваших пожеланий."}</p>
           {/* Ваши ответы — только на компьютере: плитки заполняются по ходу анкеты,
               пустые — пунктиром; внизу — пакет, который подходит по ответам */}
           <div className="mt-7 hidden flex-1 flex-col justify-end lg:flex">
@@ -182,6 +190,7 @@ export default function BudgetCalc() {
                 );
               })}
             </div>
+            <div className="mt-2"><ManagerNote en={en} /></div>
             {/* Подходящий пакет — аккуратная белая плашка, появляется после первого ответа */}
             <div className={`mt-2 flex items-center justify-between rounded-[14px] bg-[#17191a] px-4 py-3 text-white transition-all duration-500 ${ans.format?.length ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-white/55">{en ? "Your package" : "Вам подходит пакет"}</span>
@@ -225,6 +234,7 @@ export default function BudgetCalc() {
                   );
                 })}
               </div>
+              {q.key === "services" && <div className="mt-4 lg:hidden"><ManagerNote en={en} /></div>}
               <div className="mt-5 flex items-center justify-between">
                 {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className={link}>←︎ {en ? "Back" : "Назад"}</button> : <span />}
                 {q.multi && (

@@ -127,12 +127,12 @@ export default function ConciergePackages() {
             </dl>
 
             {/* Низ: две кнопки в одну строку во всю ширину — как на обложке (состав пакета убран) */}
-            <div className="mt-8 grid gap-2 sm:grid-cols-2 sm:gap-3">
-              <a href={en ? "/docs/alis-beauty-proposal-en.pdf" : "/docs/alis-beauty-kp.pdf"} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-3 text-center rounded-[12px] border border-white px-4 py-4 text-[10px] font-medium uppercase leading-tight tracking-[0.1em] transition-colors duration-500 sm:px-6 sm:py-5 sm:text-xs lg:min-w-72 bg-white text-[#17191a] hover:bg-transparent hover:text-white">
-                {en ? "Download the B2B proposal" : "Скачать коммерческое предложение B2B"}
+            <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-2 sm:gap-3">
+              <a href={en ? "/docs/alis-beauty-proposal-en.pdf" : "/docs/alis-beauty-kp.pdf"} target="_blank" rel="noopener noreferrer" aria-label={en ? "Download the B2B commercial proposal" : "Скачать коммерческое предложение B2B"} className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-white bg-white px-3 py-2 text-center text-[13px] font-medium leading-tight text-[#17191a] transition-colors duration-300 hover:bg-transparent hover:text-white sm:min-h-12 sm:text-[14px]">
+                {en ? "Download B2B proposal" : "Скачать КП B2B"}
               </a>
-              <a href="#calc" className="flex w-full items-center justify-center gap-3 text-center rounded-[12px] border border-white px-4 py-4 text-[10px] font-medium uppercase leading-tight tracking-[0.1em] transition-colors duration-500 sm:px-6 sm:py-[18px] sm:text-[11px] lg:min-w-72 lg:py-5 border-white/70 bg-white/[0.18] text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-[#17191a]">
-                {en ? "Get a quote for a private event" : "Расчёт частного мероприятия"}
+              <a href="#calc" aria-label={en ? "Get a quote for a private event" : "Рассчитать стоимость частного мероприятия"} className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-white/70 bg-white/[0.18] px-3 py-2 text-center text-[13px] font-medium leading-tight text-white backdrop-blur-md transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#17191a] sm:min-h-12 sm:text-[14px]">
+                {en ? "Quote an event" : "Рассчитать выезд"}
               </a>
             </div>
           </div>
