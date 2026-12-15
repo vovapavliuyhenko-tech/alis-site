@@ -49,23 +49,21 @@ export default function HairCarePrompt() {
         onClose={() => {
           if (location.hash === "#hair-care") history.replaceState(null, "", location.pathname + location.search);
         }}
-        className={`hair-dialog fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-none overflow-y-auto rounded-[24px] bg-white text-ink shadow-[0_24px_90px_rgba(0,0,0,.2)] backdrop:bg-black/50 ${view === "quiz" ? "sm:w-[94%] sm:max-w-5xl p-4 sm:p-6" : "sm:max-w-[440px] p-5 sm:p-6"}`}>
+        className={`hair-dialog fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-none overflow-y-auto rounded-[24px] bg-white text-ink shadow-[0_24px_90px_rgba(0,0,0,.2)] backdrop:bg-black/50 ${view === "quiz" ? "sm:w-[94%] sm:max-w-5xl p-4 sm:p-6" : "sm:max-w-[720px] p-0"}`}>
         {view === "invite" ? (
           <div>
-            <div className="relative h-36 overflow-hidden rounded-[16px] sm:h-44">
+            <div className="relative h-[clamp(170px,38vh,350px)] overflow-hidden bg-[#e8e1da]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/alis/work_hair_waves.jpg" alt="" className="h-full w-full object-cover object-[50%_40%]" />
-              <button type="button" onClick={() => dialog.current?.close()} aria-label={en ? "Close" : "Закрыть"} className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl">×</button>
+              <button type="button" onClick={() => dialog.current?.close()} aria-label={en ? "Close" : "Закрыть"} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/20 text-[30px] font-light leading-none text-white transition-colors hover:bg-black/40 sm:right-5 sm:top-5">×</button>
             </div>
-            <p className="mt-5 text-[10px] uppercase tracking-[0.18em] text-ink/55">ÁLIS BEAUTY</p>
-            <h2 id="hair-prompt-title" className="mt-2 !text-[23px]">{en ? "Hair care chosen for you" : "Подберём уход для ваших волос"}</h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-ink/65">{en ? "Answer 5 questions and a specialist will suggest products for your hair." : "Ответьте на 5 вопросов, и специалист подберёт средства под ваш тип волос и цели."}</p>
-            <button type="button" onClick={() => setView("quiz")} className="mt-5 min-h-11 w-full rounded-[12px] bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-ink/85">
-              {en ? "Start the quiz" : "Подобрать уход"}
-            </button>
-            <button type="button" onClick={() => dialog.current?.close()} className="mt-2 min-h-10 w-full text-[13px] text-ink/60 hover:text-ink">
-              {en ? "Maybe later" : "Позже"}
-            </button>
+            <div className="bg-[#f3efeb] px-5 pb-5 pt-6 text-center sm:px-8 sm:pb-7 sm:pt-8">
+              <h2 id="hair-prompt-title" className="!text-[clamp(22px,3.3vw,34px)] font-normal leading-[1.15]">{en ? "Hair care chosen for you" : "Подберём уход для ваших волос"}</h2>
+              <p className="mx-auto mt-3 max-w-[52ch] text-[14px] leading-relaxed text-ink/65 sm:text-[16px]">{en ? "Answer 5 questions and a specialist will suggest products for your hair." : "Ответьте на 5 вопросов, и специалист подберёт средства под ваш тип волос и цели."}</p>
+              <button type="button" onClick={() => setView("quiz")} className="mt-5 min-h-12 w-full rounded-[14px] bg-ink px-4 py-3 text-[15px] font-medium text-white transition-colors hover:bg-ink/85 sm:mt-6">
+                {en ? "Start the quiz" : "Подобрать уход"}
+              </button>
+            </div>
           </div>
         ) : (
           <div>
