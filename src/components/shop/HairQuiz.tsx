@@ -3,7 +3,7 @@
 // Вопросы — от заказчицы: 5 шагов (волосы →︎ кожа головы →︎ что делали за год →︎ что исправить
 // (до трёх) →︎ текущий уход) →︎ контакты. Компьютер: слева заголовок и плитки ответов (заполняются
 // по ходу), справа шаги — как в анкетах консьержа и вакансий. Заявка уходит в бот команды (тип «shop»).
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { sendLead } from "@/lib/sendLead";
 import PhoneField, { phoneComplete } from "@/components/ui/PhoneField";
@@ -50,6 +50,11 @@ export function HairQuiz({ compact = false }: { compact?: boolean }) {
   const tr = (list: Opt[], ru: string) => list.find((x) => x.ru === ru)?.[lang] ?? ru;
 
   const [step, setStep] = useState(0); // 0..4 вопросы, 5 — контакты, 6 — готово
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("alis-hair-quiz-sent") === "1") setStep(6);
+    } catch { /* Storage may be unavailable. */ }
+  }, []);
   const [hair, setHair] = useState<Record<string, string>>({});
   const [scalp, setScalp] = useState("");
   const [done, setDone] = useState<string[]>([]);
@@ -102,7 +107,10 @@ export function HairQuiz({ compact = false }: { compact?: boolean }) {
       },
     });
     setDelivery(sent ? "idle" : "error");
-    if (sent) setStep(6);
+    if (sent) {
+      try { sessionStorage.setItem("alis-hair-quiz-sent", "1"); } catch { /* Storage may be unavailable. */ }
+      setStep(6);
+    }
   };
 
   // Плитки «ваши ответы» слева (компьютер)

@@ -22,6 +22,7 @@ const PAGES: { path: string; file: string }[] = [
   { path: "/concierge", file: "src/app/concierge/page.tsx" },
   { path: "/contacts", file: "src/app/contacts/page.tsx" },
   { path: "/loyalty", file: "src/app/loyalty/page.tsx" },
+  { path: "/certificate", file: "src/app/certificate/page.tsx" },
   { path: "/shop", file: "src/app/shop/page.tsx" },
   { path: "/shop/catalog", file: "src/components/shop/ShopCatalog.tsx" },
   { path: "/news", file: "src/lib/news.ts" },

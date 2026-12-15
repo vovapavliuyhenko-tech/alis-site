@@ -13,7 +13,7 @@ import { PRODUCTS, fmtPrice } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 
 type Loc = { ru: string; en: string };
-const CERTS = "/shop#certificates";
+const CERTS = "/certificate";
 
 /* ---------- 1. Фото-история: слайдшоу + рост при прокрутке ---------- */
 const STORY = [

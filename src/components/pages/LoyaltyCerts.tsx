@@ -231,7 +231,7 @@ export default function LoyaltyCerts() {
 
             {/* Подарочный сертификат */}
             <a
-              href="/shop#certificates"
+              href="/certificate"
               target="_blank"
               rel="noopener noreferrer"
               id="certificates"

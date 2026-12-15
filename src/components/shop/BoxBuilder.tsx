@@ -4,16 +4,15 @@
 // средство — «открывается»). Внизу — строка-итог и кнопки «Назад / Далее». Ничего лишнего на экране.
 // Заявка уходит менеджеру (CRM, тип «shop»): он подтверждает наличие, упаковку, открытку и стоимость.
 import { useState } from "react";
+import { useShop, boxCartId } from "@/lib/shop";
 import { useLang } from "@/lib/i18n";
-import { sendLead } from "@/lib/sendLead";
-import PhoneField, { phoneComplete } from "@/components/ui/PhoneField";
 import { BOX_COLORS, BOX_GROUPS, BOX_SIZES, type BoxColor, type BoxSize } from "@/lib/boxProducts";
 
 const ALL = BOX_GROUPS.flatMap((g) => g.items);
 // В выбор попадают только товары с фото (без фото карточка выглядит пустой); пустые вкладки скрыты
 const GROUPS = BOX_GROUPS.map((g) => ({ ...g, items: g.items.filter((p) => p.img) })).filter((g) => g.items.length);
-const STEPS = ["Размер", "Цвет", "Наполнение", "Открытка и доставка", "Контакты"];
-const STEPS_EN = ["Size", "Colour", "Contents", "Card and delivery", "Contacts"];
+const STEPS = ["Размер", "Цвет", "Наполнение"];
+
 // Английские подписи групп, размеров и цветов (данные — в boxProducts.ts)
 const EN: Record<string, string> = {
   "Уход за волосами": "Hair care", "Кожа головы": "Scalp", "Макияж LUVU": "LUVU makeup", "Уход за лицом": "Face care",
@@ -21,16 +20,9 @@ const EN: Record<string, string> = {
   "Красный": "Red", "Розовый": "Pink", "Голубой": "Light blue", "Зелёный": "Green",
 };
 
-// Варианты доставки (стоимость доставки менеджер называет при подтверждении). Тексты — на согласование.
-const DELIVERY = [
-  { id: "pickup", label: "Самовывоз из салона", note: "Новороссийск, ул. Пархоменко, 53 · бесплатно", labelEn: "Pick up at the salon", noteEn: "53 Parkhomenko St., Novorossiysk · free" },
-  { id: "city", label: "Курьером по Новороссийску", note: "В удобное время, стоимость подтвердит менеджер", labelEn: "Courier in Novorossiysk", noteEn: "At a convenient time; the manager will confirm the cost" },
-  { id: "russia", label: "Доставка по России", note: "Службой доставки, стоимость подтвердит менеджер", labelEn: "Delivery across Russia", noteEn: "By a delivery service; the manager will confirm the cost" },
-] as const;
-type DeliveryId = (typeof DELIVERY)[number]["id"];
-
 export default function BoxBuilder() {
   const { lang } = useLang();
+  const shop = useShop();
   const en = lang === "en";
   const T = (ru: string, e: string) => (en ? e : ru);
   const tr = (ru: string) => (en ? EN[ru] ?? ru : ru);
@@ -39,16 +31,6 @@ export default function BoxBuilder() {
   const [color, setColor] = useState<BoxColor>("pink");
   const [items, setItems] = useState<string[]>([]);
   const [group, setGroup] = useState(0);
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [comment, setComment] = useState("");
-  const [withCard, setWithCard] = useState(true); // открытка — бесплатно
-  const [cardText, setCardText] = useState("");
-  const [delivery, setDelivery] = useState<DeliveryId>("pickup");
-  const [address, setAddress] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [sent, setSent] = useState(false);
-
   const sizeDef = BOX_SIZES.find((s) => s.id === size)!;
   const pickSize = (s: BoxSize) => {
     setSize(s);
@@ -58,33 +40,20 @@ export default function BoxBuilder() {
   const toggle = (it: string) => setItems((cur) => (cur.includes(it) ? cur.filter((x) => x !== it) : [...cur, it]));
   const opened = items.length > 0;
   const img = `/assets/box/box_${color}_${opened ? "open" : "closed"}.jpg`;
-  const ok = !!name.trim() && phoneComplete(phone) && consent && items.length > 0 && (delivery === "pickup" || !!address.trim());
   const canNext = step === 2 ? items.length > 0 : true;
   const [nudge, setNudge] = useState(0); // «покачать» подсказку, если нажали «Далее» без наполнения
-  const next = () => (canNext ? setStep(step + 1) : setNudge((n) => n + 1));
-
-  const send = () => {
-    if (!ok) return;
-    void sendLead({
-      kind: "shop",
-      name,
-      phone,
-      details: {
-        Форма: "Подарочный бокс",
-        Размер: `${sizeDef.label} (${sizeDef.dims})`,
-        Цвет: BOX_COLORS[color].label,
-        Наполнение: items.join("; "),
-        Открытка: withCard ? `да (бесплатно)${cardText.trim() ? ` — текст: «${cardText.trim()}»` : ""}` : "нет",
-        Доставка: DELIVERY.find((d) => d.id === delivery)!.label + (delivery !== "pickup" && address.trim() ? ` — ${address.trim()}` : ""),
-        Комментарий: comment,
-      },
-    });
-    setSent(true);
+  const next = () => {
+    if (!canNext) { setNudge((n) => n + 1); return; }
+    if (step === 2) {
+      shop.add(boxCartId(size, color, items));
+      shop.openCart();
+      return;
+    }
+    setStep((s) => s + 1);
   };
 
   const card = (on: boolean) =>
     `rounded-[16px] border p-5 text-left transition-all duration-300 ${on ? "border-[#17191a] ring-1 ring-[#17191a]" : "border-[#17191a]/12 hover:border-[#17191a]/40"}`;
-  const field = "h-[48px] w-full rounded-[14px] bg-[#f6f4f1] px-4 text-[13px] text-[#17191a] outline-none placeholder:text-[#17191a]/35 focus:ring-1 focus:ring-[#17191a]/25";
   const count = items.length;
   const total = items.reduce((sum, it) => sum + (ALL.find((x) => x.name === it)?.price || 0), 0);
   const partial = items.some((it) => !ALL.find((x) => x.name === it)?.price);
@@ -96,7 +65,7 @@ export default function BoxBuilder() {
         <div className="mb-8 text-center lg:mb-12">
           <h2 className="text-[#17191a]">{lang === "en" ? "Build your gift box" : "Соберите подарочный бокс"}</h2>
           <p className="mx-auto mt-3 max-w-[60ch] !text-[12.5px] leading-[1.6] text-[#17191a]/60 sm:!text-[14px]">
-            {T("Свяжитесь с менеджером за 15 минут, чтобы выбрать упаковку, наполнение, открытку и обсудить необходимые детали.", "Our manager will get back to you within 15 minutes to choose the packaging, contents and card and discuss the details.")}
+            {T("Выберите размер, цвет и наполнение бокса, затем добавьте его в корзину для оформления заказа.", "Choose the size, colour and contents, then add your box to the cart to check out.")}
           </p>
         </div>
 
@@ -142,7 +111,7 @@ export default function BoxBuilder() {
               ))}
             </div>
             <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[#17191a]/45">
-              {T("Шаг", "Step")} {step + 1} {T("из", "of")} {STEPS.length} · {en ? STEPS_EN[step] : STEPS[step]}
+              {T("Шаг", "Step")} {step + 1} {T("из", "of")} 3 · {[T("Размер", "Size"), T("Цвет", "Colour"), T("Наполнение", "Contents")][step]}
             </p>
 
             <div key={step} className="-mx-1.5 mt-1 flex min-h-0 flex-1 flex-col overflow-y-auto px-1.5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden animate-[box-in_.5s_cubic-bezier(.22,.61,.36,1)]">
@@ -230,72 +199,13 @@ export default function BoxBuilder() {
                 </>
               )}
 
-              {step === 3 && (
-                <>
-                  <h3 className="!text-[18px] text-[#17191a] sm:!text-[22px] lg:!text-[28px]">{T("Открытка и доставка", "Card and delivery")}</h3>
-                  {/* Открытка — бесплатно, да/нет; при «да» — текст открытки */}
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[#17191a]/45 sm:mt-5">{T("Открытка · бесплатно", "Greeting card · free")}</p>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    {[{ v: true, l: T("Добавить открытку", "Add a card") }, { v: false, l: T("Без открытки", "No card") }].map((o) => (
-                      <button key={o.l} type="button" onClick={() => setWithCard(o.v)} aria-pressed={withCard === o.v} className={`${card(withCard === o.v)} !p-4 text-[13px] text-[#17191a]`}>
-                        {o.l}
-                      </button>
-                    ))}
-                  </div>
-                  <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${withCard ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                    <div className="overflow-hidden">
-                      <textarea value={cardText} onChange={(e) => setCardText(e.target.value)} rows={2} tabIndex={withCard ? 0 : -1} placeholder={T("Текст открытки (можно оставить пустым — подпишем красиво сами)", "Card message (leave it blank and we will write something lovely)")} className={`${field} mt-2 h-auto py-3`} />
-                    </div>
-                  </div>
-                  {/* Доставка */}
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[#17191a]/45 sm:mt-6">{T("Доставка", "Delivery")}</p>
-                  <div className="mt-2 grid gap-2">
-                    {DELIVERY.map((d) => (
-                      <button key={d.id} type="button" onClick={() => setDelivery(d.id)} aria-pressed={delivery === d.id} className={`${card(delivery === d.id)} flex items-center justify-between gap-4 !px-4 !py-3.5`}>
-                        <span>
-                          <span className="block text-[13.5px] text-[#17191a]">{en ? d.labelEn : d.label}</span>
-                          <span className="mt-0.5 block text-[11.5px] text-[#17191a]/50">{en ? d.noteEn : d.note}</span>
-                        </span>
-                        <span aria-hidden className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${delivery === d.id ? "border-[#17191a] bg-[#17191a]" : "border-[#17191a]/25"}`}>
-                          {delivery === d.id && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {step === 4 &&
-                (sent ? (
-                  <div className="py-10 text-center">
-                    <span aria-hidden className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#17191a] text-[20px] text-white">✓︎</span>
-                    <p className="mt-5 font-display text-[20px]">{T("Спасибо!", "Thank you!")}</p>
-                    <p className="mx-auto mt-2 max-w-[36ch] !text-[13px] text-[#17191a]/65">{T("Менеджер свяжется с вами в течение 15 минут, чтобы подтвердить состав, упаковку, открытку и стоимость.", "Our manager will contact you within 15 minutes to confirm the contents, packaging, card and price.")}</p>
-                  </div>
-                ) : (
-                  <>
-                    <h3 className="!text-[18px] text-[#17191a] sm:!text-[22px] lg:!text-[28px]">{T("Куда прислать детали?", "Where should we send the details?")}</h3>
-                    <div className="mt-4 flex flex-col gap-2 sm:mt-6">
-                      <input value={name} onChange={(e) => setName(e.target.value)} placeholder={T("Имя", "Name")} className={field} />
-                      <PhoneField lang={lang} value={phone} onChange={setPhone} className="!bg-[#f6f4f1]" />
-                      {delivery !== "pickup" && (
-                        <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder={delivery === "city" ? T("Адрес доставки в Новороссийске", "Delivery address in Novorossiysk") : T("Город и адрес доставки", "City and delivery address")} className={field} />
-                      )}
-                      <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} placeholder={T("Пожелания: дата и время доставки, детали", "Notes: delivery date and time, details")} className={`${field} h-auto py-3`} />
-                      <label className="mt-1 flex cursor-pointer items-center gap-2.5">
-                        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="h-4 w-4 shrink-0 cursor-pointer accent-[#17191a]" />
-                        <span className="text-[12px] text-[#17191a]/60">{T("Даю согласие на обработку ", "I agree to the processing of my ")}<a href="/policy" className="underline underline-offset-2">{T("персональных данных", "personal data")}</a></span>
-                      </label>
-                    </div>
-                  </>
-                ))}
             </div>
 
             {/* Итог и кнопки — как в Apple Store */}
-            {!sent && step === 2 && !count && nudge > 0 && (
+            {step === 2 && !count && nudge > 0 && (
               <p key={nudge} className="mt-4 animate-[box-shake_.4s_ease] text-[12px] text-[#17191a]">{T("Добавьте хотя бы одно средство — нажмите на «+» у товара", "Add at least one product — tap “+” on a product")}</p>
             )}
-            {!sent && (
+            {(
               <div className="mt-4 flex flex-col gap-3 border-t border-[#17191a]/10 pt-4 sm:flex-row sm:items-center sm:justify-between lg:mt-4 lg:pt-4 sm:mt-8 sm:gap-4 sm:pt-5">
                 <p className="text-[12.5px] text-[#17191a]/60">
                   {tr(sizeDef.label)} · {tr(BOX_COLORS[color].label)} · {count ? `${count} ${word}` : T("без наполнения", "no contents")}
@@ -307,15 +217,9 @@ export default function BoxBuilder() {
                       {T("Назад", "Back")}
                     </button>
                   )}
-                  {step < 4 ? (
-                    <button type="button" onClick={next} className="rounded-full bg-[#17191a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-opacity disabled:opacity-35 sm:px-8 sm:py-3.5 sm:text-[11.5px]">
-                      {step === 2 && count ? `${T("Далее", "Next")} · ${count}` : T("Далее", "Next")}
-                    </button>
-                  ) : (
-                    <button type="button" onClick={send} disabled={!ok} className="rounded-full bg-[#17191a] px-8 py-3.5 text-[11.5px] font-medium uppercase tracking-[0.14em] text-white transition-opacity disabled:opacity-35">
-                      {T("Связаться с менеджером", "Contact the manager")}
-                    </button>
-                  )}
+                  <button type="button" onClick={next} className="rounded-full bg-[#17191a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-opacity sm:px-8 sm:py-3.5 sm:text-[11.5px]">
+                    {step === 2 ? T("Добавить в корзину", "Add to cart") : T("Далее", "Next")}
+                  </button>
                 </div>
               </div>
             )}

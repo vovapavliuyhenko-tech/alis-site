@@ -53,6 +53,7 @@ export default function Checkout() {
   const [pay, setPay] = useState<Pay>("receipt");
   const [tried, setTried] = useState(false);
   const [done, setDone] = useState<string | null>(null);
+  const [deliveryState, setDeliveryState] = useState<"idle" | "sending" | "error">("idle");
 
   const items = s.cart.map((it) => ({ ...it, p: s.productById(it.id) })).filter((x) => x.p);
 
@@ -85,7 +86,9 @@ export default function Checkout() {
   const bad = (k: keyof typeof errs) => tried && errs[k];
   const ring = (k: keyof typeof errs) => (bad(k) ? "!border-[#b42318]/60" : "");
 
-  const submit = () => {
+  const pendingPrice = items.some((x) => x.p?.pricePending);
+  const submit = async () => {
+    if (deliveryState === "sending") return;
     setTried(true);
     if (!ok) {
       document.querySelector("[data-err='1']")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -94,15 +97,16 @@ export default function Checkout() {
     // eslint-disable-next-line react-hooks/purity -- номер заказа считается по нажатию, не при отрисовке
     const num = "AB-" + String(Date.now()).slice(-5);
     const dl = DELIVERY.find((d) => d.id === delivery)!;
-    void sendLead({
+    setDeliveryState("sending");
+    const sent = await sendLead({
       kind: "shop",
       name,
       phone,
       details: {
         Форма: "Оформление заказа (магазин)",
         "Номер заказа": num,
-        Состав: items.map((x) => `${x.p!.name.ru} × ${x.qty} — ${x.p!.price * x.qty} ₽`).join("; "),
-        "Сумма товаров": `${s.cartTotal} ₽`,
+        Состав: items.map((x) => `${x.p!.name.ru} × ${x.qty} — ${x.p!.pricePending ? "уточнить" : `${x.p!.price * x.qty} ₽`}${x.id.startsWith("box:") ? `; ${x.p!.desc.ru}` : ""}`).join("; "),
+        "Сумма товаров": pendingPrice ? "Уточнить у менеджера" : `${s.cartTotal} ₽`,
         Получатель: gift ? `другой: ${rName}${rPhone ? `, ${rPhone}` : ""}` : "сам заказчик",
         Получение: `${dl.title}${delivery === "russia" ? ` — ${city}, ${street}` : delivery === "courier" ? ` — ${street}${flat ? `, ${flat}` : ""}` : ""}`,
         "Комментарий курьеру": courierNote,
@@ -112,6 +116,7 @@ export default function Checkout() {
         Комментарий: comment,
       },
     });
+    if (!sent) { setDeliveryState("error"); return; }
     s.clear();
     setDone(num);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -318,7 +323,8 @@ export default function Checkout() {
                     <img src={p!.img} alt={p!.name[lang]} className="h-16 w-16 shrink-0 rounded-[8px] bg-[#17191a]/[0.06] object-cover" />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="text-[13px] font-medium leading-[1.3] text-[#17191a]">{p!.name[lang]}</span>
-                      <span className="mt-0.5 text-[11px] text-[#17191a]/50">{fmtPrice(p!.price, en)} × {qty}</span>
+                      {id.startsWith("box:") && <span className="mt-1 text-[11px] leading-relaxed text-ink/60">{p!.desc[lang]}</span>}
+                      <span className="mt-0.5 text-[11px] text-[#17191a]/50">{p!.pricePending ? T("Стоимость уточнит менеджер", "Price confirmed by manager") : fmtPrice(p!.price, en)} × {qty}</span>
                       <div className="mt-auto flex items-center gap-1 pt-1.5">
                         <button type="button" onClick={() => s.setQty(id, qty - 1)} aria-label={T("Меньше", "Less")} className="flex h-6 w-6 items-center justify-center rounded-[6px] border border-[#17191a]/10 text-[14px] text-[#17191a]">−</button>
                         <span className="w-5 text-center text-[14px] font-semibold tabular-nums">{qty}</span>
@@ -326,7 +332,7 @@ export default function Checkout() {
                       </div>
                     </div>
                     <div className="flex flex-col items-end justify-between">
-                      <span className="text-[14px] font-semibold text-[#17191a]">{fmtPrice(p!.price * qty, en)}</span>
+                      <span className="text-[14px] font-semibold text-[#17191a]">{p!.pricePending ? "—" : fmtPrice(p!.price * qty, en)}</span>
                       <button type="button" onClick={() => s.remove(id)} className="text-[11px] text-[#17191a]/45 underline underline-offset-2 hover:text-[#17191a]">{T("Удалить", "Remove")}</button>
                     </div>
                   </div>
@@ -334,12 +340,12 @@ export default function Checkout() {
               </div>
 
               <div className="mt-5 flex flex-col gap-2 border-t border-[#17191a]/10 pt-4 text-[14px]">
-                <div className="flex justify-between"><span className="text-[#17191a]/50">{T("Товары", "Items")}</span><span className="font-semibold">{fmtPrice(s.cartTotal, en)}</span></div>
+                <div className="flex justify-between"><span className="text-[#17191a]/50">{T("Товары", "Items")}</span><span className="font-semibold">{pendingPrice ? T("Уточняется", "To be confirmed") : fmtPrice(s.cartTotal, en)}</span></div>
                 <div className="flex justify-between gap-4"><span className="text-[#17191a]/50">{T("Доставка", "Delivery")}</span><span className="text-right font-semibold">{deliveryPrice}</span></div>
                 <div className="flex justify-between"><span className="text-[#17191a]/50">{T("Открытка", "Card")}</span><span className="font-semibold">{withCard ? T("Бесплатно", "Free") : "—"}</span></div>
                 <div className="mt-1 flex items-baseline justify-between border-t border-[#17191a]/10 pt-3">
                   <span className="text-[16px] font-bold">{T("Итого", "Total")}</span>
-                  <span className="text-[16px] font-bold">{fmtPrice(s.cartTotal, en)}</span>
+                  <span className="text-[16px] font-bold">{pendingPrice ? T("Уточняется", "To be confirmed") : fmtPrice(s.cartTotal, en)}</span>
                 </div>
               </div>
               <p className="mt-4 text-center text-[11px] leading-[1.5] text-[#17191a]/40">
@@ -362,7 +368,8 @@ export default function Checkout() {
               </div>
 
               {tried && !ok && <p className="mt-4 text-[13px] text-[#b42318]">{T("Заполните обязательные поля и дайте согласие — они подсвечены в форме.", "Fill in the required fields and give your consent — they are highlighted in the form.")}</p>}
-              <button type="button" onClick={submit} className={`mt-5 ${primaryBtn}`}>{T("Оформить заказ", "Place order")}</button>
+              {deliveryState === "error" && <p role="alert" className="mt-4 text-sm text-red-800">{T("Не удалось отправить заказ. Попробуйте ещё раз.", "Could not send your order. Please try again.")}</p>}
+              <button type="button" onClick={submit} disabled={deliveryState === "sending"} className={`mt-5 ${primaryBtn}`}>{deliveryState === "sending" ? T("Отправляем…", "Sending…") : T("Оформить заказ", "Place order")}</button>
               <p className="mt-3 text-center text-[12px] leading-[1.5] text-[#17191a]/50">{T("После оформления менеджер проверит наличие, свяжется с вами и подтвердит итоговую стоимость. Оплата — только после согласования.", "After you order, our manager checks availability, contacts you and confirms the final price. Payment only after approval.")}</p>
 
               <ul className="mt-5 flex flex-col gap-2 border-t border-[#17191a]/10 pt-4 text-[12.5px] leading-[1.5] text-[#17191a]/60">

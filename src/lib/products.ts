@@ -4,6 +4,7 @@ export type Product = {
   id: string;
   name: Loc;
   price: number;
+  pricePending?: boolean;
   img: string;
   tag: Loc;
   desc: Loc;

@@ -25,7 +25,7 @@ export function ShopCategories() {
     { title: { ru: "Смотреть все", en: "View all" }, price: { ru: "весь каталог", en: "full catalogue" }, img: "/assets/tild3561-646_-2___1__5.jpg", href: "/shop/catalog" },
     { title: { ru: "Мерч ÁLIS BEAUTY", en: "ÁLIS BEAUTY merch" }, price: { ru: `от ${fmt(minPrice(["одежда", "аксессуары"]))} ₽`, en: `from ${fmt(minPrice(["одежда", "аксессуары"]))} ₽` }, img: "/assets/alis/img_1834.jpg", href: "/shop/catalog" },
     { title: { ru: "Подарочный beauty-бокс", en: "Beauty gift box" }, price: { ru: "по запросу", en: "on request" }, img: "/assets/works/news_box.jpg", href: "#box" },
-    { title: { ru: "Сертификаты", en: "Gift certificates" }, price: { ru: "Подарок", en: "Gift" }, img: "/assets/alis/approved-6135.webp", href: "/shop#certificates" },
+    { title: { ru: "Сертификаты", en: "Gift certificates" }, price: { ru: "Подарок", en: "Gift" }, img: "/assets/alis/approved-6135.webp", href: "/certificate" },
   ];
   // Вид — как прежний блок категорий: светлые плитки, круглое фото, подпись капсом и цена
   return (

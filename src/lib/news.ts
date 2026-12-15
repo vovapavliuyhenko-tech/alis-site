@@ -86,7 +86,7 @@ export const NEWS: NewsItem[] = [
       { type: "p", text: { ru: "Не определились с подарком? Подарите впечатление.", en: "Not sure what to give? Give an experience." } },
       { type: "p", text: { ru: "Мы подготовим сертификат на любую сумму, комфортную для вашего бюджета. А получатель сам выберет то, что ему по душе: услуги салона или продукцию с наших бьюти-полок.", en: "We'll prepare a certificate for any amount that suits your budget. And the recipient chooses what they love: salon services or products from our beauty shelves." } },
     ],
-    cta: { label: { ru: "Купить сертификат", en: "Buy a certificate" }, href: "/shop#certificates" },
+    cta: { label: { ru: "Купить сертификат", en: "Buy a certificate" }, href: "/certificate" },
   },
   {
     slug: "new-year-movie-night",

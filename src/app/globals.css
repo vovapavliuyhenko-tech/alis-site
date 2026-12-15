@@ -393,3 +393,16 @@ input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 
 }
 
 html:has(.hair-dialog[open]) { overflow: hidden; }
+@keyframes hair-dialog-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hair-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hair-dialog[open] { animation: hair-dialog-enter .28s cubic-bezier(.22,.61,.36,1) both; }
+.hair-dialog[open]::backdrop { animation: hair-backdrop-enter .25s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .hair-dialog[open], .hair-dialog[open]::backdrop { animation: none; }
+}

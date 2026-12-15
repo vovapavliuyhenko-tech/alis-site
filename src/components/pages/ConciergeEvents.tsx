@@ -20,7 +20,7 @@ const ITEMS: MarqueeItem[] = CONCIERGE_EVENTS.map((e) => ({
 const RUSSIAN_ITEMS: MarqueeItem[] = APPROVED_EVENTS.map(({ title, text, photo }) => {
   const [city] = title.split(" | ");
   return {
-    src: photo ? `/assets/alis/approved-${photo}.webp` : "",
+    src: photo === "chair" ? "/assets/alis/yerevan-chair.webp" : photo ? `/assets/alis/approved-${photo}.webp` : "",
     cap: { ru: city, en: city },
     back: {
       title: { ru: title, en: title },

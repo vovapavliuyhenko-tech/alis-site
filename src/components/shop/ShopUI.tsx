@@ -59,7 +59,8 @@ export default function ShopUI() {
                         <span className="text-[14px] font-medium text-[#2a2320]">{p.name[lang]}</span>
                         <button onClick={() => s.remove(it.id)} aria-label={t("Удалить", "Remove")} className="text-[#2a2320]/40 transition-colors hover:text-[#17191a]"><IconClose /></button>
                       </div>
-                      <span className="mt-1 text-[13px] text-[#17191a]">{fmtPrice(p.price, en)}</span>
+                      {it.id.startsWith("box:") && <p className="mt-1 text-[12px] leading-relaxed text-ink/60">{p.desc[lang]}</p>}
+                      <span className="mt-1 text-[13px] text-[#17191a]">{p.pricePending ? t("Стоимость уточнит менеджер", "Price confirmed by manager") : fmtPrice(p.price, en)}</span>
                       <div className="mt-auto flex items-center gap-3">
                         <div className="flex items-center rounded-full border border-[#17191a]/25">
                           <button onClick={() => s.setQty(it.id, it.qty - 1)} className="flex h-8 w-8 items-center justify-center text-[#17191a]">−</button>
@@ -75,7 +76,7 @@ export default function ShopUI() {
             <div className="border-t border-[#17191a]/15 pt-5">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] uppercase tracking-[0.14em] text-[#2a2320]/60">{t("Итого", "Total")}</span>
-                <span className="font-display text-[22px] text-[#2a2320]">{fmtPrice(s.cartTotal, en)}</span>
+                <span className="font-display text-[22px] text-[#2a2320]">{s.cart.some((it) => s.productById(it.id)?.pricePending) ? t("Уточняется", "To be confirmed") : fmtPrice(s.cartTotal, en)}</span>
               </div>
               <Link
                 href="/checkout"

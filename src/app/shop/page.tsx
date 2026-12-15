@@ -6,7 +6,6 @@ import { ShopCategories } from "@/components/shop/ShopBlocks";
 import { ShopPromos } from "@/components/shop/ShopIntro";
 import TeamIntro from "@/components/pages/TeamIntro";
 import { ShopTrend } from "@/components/shop/ShopShowcase";
-import CertificateRequest from "@/components/shop/CertificateRequest";
 import BoxBuilder from "@/components/shop/BoxBuilder";
 
 // Страница «Магазин» — мерч ÁLIS BEAUTY. Структура и анимации — по главной
@@ -41,7 +40,6 @@ export default function ShopPage() {
         <ShopTrend />
         {/* <HairCta /> — плашка «Подобрать уход за 30 секунд» убрана по просьбе */}
         <BoxBuilder />
-        <CertificateRequest />
       </div>
       <Footer />
     </main>

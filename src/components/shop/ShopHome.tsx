@@ -163,7 +163,7 @@ export function ShopCategories() {
           return (
             <a
               key={c.tag}
-              href={gift ? "/shop#certificates" : "#all"}
+              href={gift ? "/certificate" : "#all"}
               {...(gift ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={`r-reveal group relative overflow-hidden rounded-[12px] bg-[#f2f1ee] ${i === 0 ? "col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto" : "aspect-[3/4] lg:aspect-auto"} ${i === 4 ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-auto" : ""}`}
             >
@@ -190,7 +190,7 @@ export function ShopCollection() {
       photo="/assets/alis/img_2746.jpg"
       label={{ ru: "Подарочный сертификат", en: "Gift certificate" }}
       title={{ ru: "Немного ÁLIS BEAUTY — с собой", en: "A little ÁLIS BEAUTY to take home" }}
-      button={{ label: { ru: "Купить сертификат", en: "Buy a certificate" }, href: "/shop#certificates" }}
+      button={{ label: { ru: "Купить сертификат", en: "Buy a certificate" }, href: "/certificate" }}
     />
   );
 }

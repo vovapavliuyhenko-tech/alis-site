@@ -42,7 +42,7 @@ export default function Footer() {
     { label: t("Магазин", "Shop"), href: "/shop" },
     { label: t("Каталог", "Catalogue"), href: "/shop/catalog" },
     { label: t("Новости", "News"), href: "/news" },
-    { label: t("Подарочный сертификат", "Gift certificate"), href: "/shop#certificates" },
+    { label: t("Подарочный сертификат", "Gift certificate"), href: "/certificate" },
     { label: t("Программа лояльности", "Loyalty programme"), href: "/loyalty" },
     { label: t("Сотрудничество", "Cooperation"), href: "/cooperation" },
     { label: t("Вакансии", "Vacancies"), href: "/team" },

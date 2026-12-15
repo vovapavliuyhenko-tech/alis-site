@@ -145,8 +145,8 @@ export default function BudgetCalc() {
         <>
         <div className="flex flex-col text-left">
           <h2 className="text-[#17191a]">{en ? "Your date may already be taken" : "Ваша дата может быть уже занята"}</h2>
-          <p className="mt-2 !text-[12.5px] text-[#17191a]/65 sm:mt-3 sm:!text-[15px]">{en ? "Shall we check in 15 minutes?" : "Проверим за 15 минут?"}</p>
-          {!en && <p className="mt-3 text-[#17191a]/65">Оставьте заявку, и наш менеджер свяжется с вами для уточнения деталей и индивидуального расчёта стоимости.</p>}
+          <p className="mt-2 !text-[12.5px] text-[#17191a]/65 sm:mt-3 sm:!text-[15px]">{en ? "Shall we check in 15 minutes?" : "Менеджер свяжется с вами после отправки заявки и уточнит детали выезда."}</p>
+          {!en && <p className="mt-3 text-[#17191a]/65">Мы подготовим индивидуальный расчёт стоимости с учётом ваших пожеланий.</p>}
           {/* Ваши ответы — только на компьютере: плитки заполняются по ходу анкеты,
               пустые — пунктиром; внизу — пакет, который подходит по ответам */}
           <div className="mt-7 hidden flex-1 flex-col justify-end lg:flex">

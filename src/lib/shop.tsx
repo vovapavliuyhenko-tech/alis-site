@@ -3,6 +3,37 @@
 // Хранится в localStorage. Оборачивает всё приложение (в layout).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { PRODUCTS, type Product } from "./products";
+import { BOX_GROUPS, BOX_SIZES, BOX_COLORS, type BoxSize, type BoxColor } from "./boxProducts";
+
+export function boxCartId(size: BoxSize, color: BoxColor, items: string[]) {
+  return "box:" + encodeURIComponent(JSON.stringify({ size, color, items }));
+}
+
+function resolveProduct(id: string): Product | undefined {
+  if (!id.startsWith("box:")) return PRODUCTS.find((p) => p.id === id);
+  try {
+    const box = JSON.parse(decodeURIComponent(id.slice(4)));
+    const size = BOX_SIZES.find((item) => item.id === box.size);
+    if (!size || !size.colors.includes(box.color) || !Array.isArray(box.items)) return;
+    const products = BOX_GROUPS.flatMap((group) => group.items);
+    const contents = box.items.map((name: string) => products.find((item) => item.name === name));
+    if (!contents.length || contents.some((item: unknown) => !item)) return;
+    const color = BOX_COLORS[box.color as BoxColor].label;
+    const names = contents.map((item: typeof products[number]) => item.name).join(", ");
+    const name = `Подарочный бокс · ${size.id} · ${color}`;
+    return {
+      id,
+      name: { ru: name, en: `Gift box · ${size.id}` },
+      desc: { ru: names, en: names },
+      tag: { ru: "Бокс", en: "Box" },
+      img: `/assets/box/box_${box.color}_open.jpg`,
+      price: contents.reduce((sum: number, item: typeof products[number]) => sum + (item.price || 0), 0),
+      pricePending: contents.some((item: typeof products[number]) => item.price == null),
+    };
+  } catch {
+    return;
+  }
+}
 
 type CartItem = { id: string; qty: number };
 type UI = { cart: boolean; fav: boolean; product: string | null };
@@ -84,7 +115,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const isFav = useCallback((id: string) => favorites.includes(id), [favorites]);
 
-  const productById = useCallback((id: string) => PRODUCTS.find((p) => p.id === id), []);
+  const productById = useCallback(resolveProduct, []);
 
   const cartCount = useMemo(() => cart.reduce((s, x) => s + x.qty, 0), [cart]);
   const cartTotal = useMemo(
