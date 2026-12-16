@@ -21,6 +21,7 @@ const opt = (on: boolean) =>
 const field = "h-[46px] w-full rounded-[12px] border border-[#17191a]/10 bg-white px-4 py-[13px] text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a]/40";
 const label = "mb-1.5 block text-[13px] font-medium tracking-[0.02em] text-[#17191a]/50";
 const legend = "mb-3 text-[15px] font-semibold text-[#17191a]";
+const pageGutter = "px-3 sm:px-6 2xl:px-8";
 
 export default function Checkout({ certificate }: { certificate: CertificateOrder | null }) {
   const { lang } = useLang();
@@ -184,7 +185,7 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
   // Шапка как у Paloma: высота 60, «←︎ Назад» слева, логотип и «Ваш заказ» по центру, крестик справа
   const top = (
     <header className="sticky top-0 z-30 border-b border-[#17191a]/[0.08] bg-white/[0.92] backdrop-blur-md">
-      <div className="mx-auto grid h-[60px] max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-10">
+      <div className={`grid h-[60px] w-full grid-cols-[1fr_auto_1fr] items-center ${pageGutter}`}>
         <Link href={backHref} className="flex items-center gap-2 justify-self-start text-[14px] text-[#17191a]/60 transition-colors hover:text-[#17191a]">
           <span aria-hidden className="text-[16px]">←︎</span> <span className="hidden sm:inline">{T("Назад", "Back")}</span>
         </Link>
@@ -234,8 +235,8 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
   return (
     <>
       {top}
-      <main className="mx-auto max-w-[1100px] px-3 pb-28 pt-4 sm:px-6 sm:pt-7">
-        <form ref={formRef} onSubmit={submit} noValidate className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-6">
+      <main className={`w-full pb-28 pt-4 sm:pt-7 ${pageGutter}`}>
+        <form ref={formRef} onSubmit={submit} noValidate className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_clamp(340px,32%,640px)] lg:gap-6">
           {/* ===== Слева: форма ===== */}
           <div className="min-w-0 divide-y divide-[#17191a]/10 rounded-[16px] border border-[#17191a]/10 bg-white px-4 [&>section]:py-4 sm:px-6 sm:[&>section]:py-5">
             {/* Контакты */}
