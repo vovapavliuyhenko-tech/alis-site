@@ -66,18 +66,6 @@ export function ShopPromos() {
   const { lang } = useLang();
   const en = lang === "en";
   const [open, setOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const openFromLink = () => {
-      if (location.hash === "#hair-care" && !dialog.current?.open) {
-        setOpen(true);
-        dialog.current?.showModal();
-      }
-    };
-    openFromLink();
-    window.addEventListener("hashchange", openFromLink);
-    return () => window.removeEventListener("hashchange", openFromLink);
-  }, []);
   const img = useRef<HTMLImageElement>(null);
 
   // Эффект «статичного фона» — как в баннере «Выездной сервис» на главной: фото смещается
@@ -103,7 +91,7 @@ export function ShopPromos() {
       io.disconnect();
     };
   }, []);
-  const base = "flex w-full items-center justify-center rounded-xl border px-2 py-3 text-center text-[8.5px] font-medium uppercase leading-tight tracking-[0.02em] backdrop-blur-md transition-colors duration-300 sm:py-3.5 sm:text-[12px] sm:tracking-[0.14em] lg:py-4 lg:text-[13px]";
+  const base = "flex w-full items-center justify-center rounded-xl border px-3 py-3 text-center text-[10px] font-medium uppercase leading-tight tracking-[0.06em] backdrop-blur-md transition-colors duration-300 sm:py-3.5 sm:text-[12px] sm:tracking-[0.14em] lg:py-4 lg:text-[13px]";
   return (
     <section id="hair-care" className="bg-white section-y">
       <div className="r-reveal mx-auto w-[92%] max-w-[720px] text-center">
@@ -112,37 +100,25 @@ export function ShopPromos() {
           {en ? "Answer 5 questions — a specialist will send products for your hair type and goals." : "Ответьте на 5 вопросов — специалист пришлёт подбор средств под ваш тип и цели."}
         </p>
       </div>
-      <div className="relative mx-auto mt-8 flex h-[360px] w-[96%] max-w-[1760px] items-end overflow-hidden rounded-[22px] sm:h-[440px] sm:rounded-[28px] lg:mt-12 lg:h-[540px]">
+      <div className="relative mx-auto mt-8 flex h-[300px] w-[96%] max-w-[1760px] items-end overflow-hidden rounded-[22px] sm:h-[380px] sm:rounded-[28px] lg:mt-10 lg:h-[440px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={img} src="/assets/alis/work_hair_waves.jpg" alt="" loading="lazy" className="absolute left-0 top-[-25%] h-[150%] w-full object-cover object-[50%_40%] will-change-transform" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
         <div className="relative w-full p-4 sm:p-5 lg:p-6">
           <button
             type="button"
-            onClick={() => {
-              setOpen(true);
-              dialog.current?.showModal();
-            }}
-            aria-haspopup="dialog"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="hair-care-quiz"
             className={`${base} border-white bg-white text-[#17191a] hover:bg-white/[0.18] hover:text-white`}
           >
-            <span className="sm:hidden">{en ? "Find care in 30 seconds" : "Подобрать уход за 30 секунд"}</span>
-            <span className="hidden sm:inline">{en ? "Find hair care in 30 seconds with a consultant" : "Подобрать уход для волос за 30 секунд с консультантом"}</span>
+            <span>{open ? (en ? "Close the questionnaire" : "Скрыть анкету") : (en ? "Find hair care in 30 seconds with a consultant" : "Подобрать уход за волосами за 30 секунд с консультантом")}</span>
           </button>
         </div>
       </div>
-      <dialog ref={dialog} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }} onClose={() => { setOpen(false); if (location.hash === "#hair-care") history.replaceState(null, "", location.pathname + location.search); }} aria-labelledby="hair-dialog-title" className="hair-dialog fixed inset-0 m-auto h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white p-4 text-ink backdrop:bg-black/50 sm:h-auto sm:max-h-[90dvh] sm:w-[94%] sm:max-w-5xl sm:rounded-[24px] sm:p-6 shadow-[0_24px_90px_rgba(0,0,0,.2)]">
-        <div className="sticky top-0 z-10 mb-3 flex items-center justify-between gap-3 border-b border-ink/10 bg-white py-3 sm:px-2">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-ink/50">ÁLIS BEAUTY · {en ? "Consultation" : "Консультация"}</p>
-            <h2 id="hair-dialog-title" className="mt-1 !text-[18px] sm:!text-[24px]">{en ? "Find your hair care" : "Подбор ухода за волосами"}</h2>
-          </div>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label={en ? "Close" : "Закрыть"} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/20 text-xl transition-colors hover:bg-ink hover:text-white">
-            ×
-          </button>
-        </div>
-        {open && <HairQuiz compact />}
-      </dialog>
+      <div id="hair-care-quiz" className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+        <div className="overflow-hidden">{open && <HairQuiz compact />}</div>
+      </div>
     </section>
   );
 }
