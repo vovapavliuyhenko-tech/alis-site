@@ -51,12 +51,16 @@ export default function PhoneField({
   onChange,
   lang,
   error,
+  id,
+  required,
   className = "",
 }: {
   value: string;
   onChange: (v: string) => void;
   lang: "ru" | "en";
   error?: boolean;
+  id?: string;
+  required?: boolean;
   className?: string;
 }) {
   const [c, setC] = useState(COUNTRIES[0]);
@@ -95,10 +99,13 @@ export default function PhoneField({
       </button>
       <span className="shrink-0 pr-1.5 text-[13px] text-[#17191a]/70 sm:text-[15px]">+{c.code}</span>
       <input
+        id={id}
         type="tel"
         inputMode="tel"
         autoComplete="tel-national"
-        aria-label={lang === "en" ? "Phone" : "Телефон"}
+        aria-label={id ? undefined : lang === "en" ? "Phone" : "Телефон"}
+        required={required}
+        aria-invalid={error}
         placeholder={c.code === "7" ? "(000) 000-00-00" : "000 000 000"}
         value={local}
         onChange={(e) => setLocal(e.target.value)}

@@ -55,7 +55,7 @@ export default function BookingFab() {
   }, []);
 
   // На консьерж-сервисе свой помощник, в рабочих панелях кнопка записи не нужна
-  if (pathname === "/cooperation" || pathname === "/concierge" || pathname.startsWith("/crm") || pathname.startsWith("/admin")) return null;
+  if (pathname === "/checkout" || pathname === "/cooperation" || pathname === "/concierge" || pathname.startsWith("/crm") || pathname.startsWith("/admin")) return null;
 
   // Светлый кружок (по просьбе заказчицы — не чёрный): белый «матовый» с тёмным текстом
   const ringColor = onFooter ? "rgba(255,255,255,.55)" : "rgba(23,25,26,.28)";

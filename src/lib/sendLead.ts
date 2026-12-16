@@ -1,23 +1,38 @@
-// Отправка заявки с сайта в CRM. Best-effort: если CRM недоступна, клиент всё равно
-// видит «Спасибо», а заявка дублируется в консоль — сайт не ломается.
+// Отправка заявки с сайта в CRM.
 export type LeadKind = "concierge" | "coop_private" | "coop_business" | "vacancy" | "chat" | "shop" | "bonus" | "other";
 
-export async function sendLead(lead: {
+type Lead = {
   kind: LeadKind;
   name?: string;
   phone?: string;
   company?: string;
   details?: Record<string, unknown>;
-}): Promise<boolean> {
+};
+
+function postLead(lead: Lead) {
+  return fetch("/api/lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...lead, details: { ...(lead.details || {}), page: window.location.pathname } }),
+    keepalive: true,
+  });
+}
+
+export async function sendLead(lead: Lead): Promise<boolean> {
   try {
-    const r = await fetch("/api/lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...lead, details: { ...(lead.details || {}), page: typeof window !== "undefined" ? window.location.pathname : "" } }),
-      keepalive: true,
-    });
-    return r.ok;
+    return (await postLead(lead)).ok;
   } catch {
     return false;
+  }
+}
+
+export async function sendOrder(lead: Omit<Lead, "kind">): Promise<string | null> {
+  try {
+    const response = await postLead({ ...lead, kind: "shop" });
+    if (!response.ok) return null;
+    const result = await response.json();
+    return typeof result.id === "string" && result.id ? result.id : null;
+  } catch {
+    return null;
   }
 }

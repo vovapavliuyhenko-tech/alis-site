@@ -39,6 +39,7 @@ type CartItem = { id: string; qty: number };
 type UI = { cart: boolean; fav: boolean; product: string | null };
 
 type ShopCtx = {
+  ready: boolean;
   cart: CartItem[];
   favorites: string[];
   ui: UI;
@@ -129,7 +130,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const closeAll = useCallback(() => setUi({ cart: false, fav: false, product: null }), []);
 
   const value: ShopCtx = {
-    cart, favorites, ui, add, setQty, remove, clear, toggleFav, isFav,
+    ready, cart, favorites, ui, add, setQty, remove, clear, toggleFav, isFav,
     cartCount, favCount: favorites.length, cartTotal,
     openCart, openFav, openProduct, closeAll, productById,
   };
