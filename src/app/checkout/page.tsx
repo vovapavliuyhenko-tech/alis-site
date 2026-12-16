@@ -21,7 +21,7 @@ export default async function CheckoutPage({
   if (certificate !== undefined && !order) redirect("/certificate");
 
   return (
-    <div className="min-h-screen bg-[#f7f5f2]">
+    <div className="min-h-screen bg-white">
       <Checkout key={order ? `${order.amount}-${order.format}` : "cart"} certificate={order} />
     </div>
   );

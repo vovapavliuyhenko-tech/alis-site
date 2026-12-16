@@ -13,7 +13,7 @@ type Contact = "call" | "telegram" | "whatsapp" | "max";
 type Pay = "receipt" | "link" | "split";
 
 const card = (on: boolean) =>
-  `flex min-h-[88px] flex-col rounded-[12px] border p-3 text-left transition-colors ${on ? "border-[#17191a] bg-[#f7f5f2]" : "border-[#17191a]/15 hover:border-[#17191a]/40"}`;
+  `flex min-h-[140px] flex-col items-center rounded-[12px] border bg-white px-3 py-4 text-center transition-colors sm:min-h-[154px] ${on ? "border-[#17191a] ring-1 ring-inset ring-[#17191a]" : "border-[#17191a]/15 hover:border-[#17191a]/45"}`;
 const pill = (on: boolean) =>
   `rounded-full border px-[18px] py-[9px] text-[14px] font-medium transition-colors duration-300 ${on ? "border-[#17191a] bg-[#17191a]/[0.05] text-[#17191a]" : "border-[#17191a]/10 text-[#17191a]/60 hover:border-[#17191a]/40"}`;
 const contactTone: Record<Contact, string> = {
@@ -25,7 +25,13 @@ const contactTone: Record<Contact, string> = {
 const field = "h-[46px] w-full rounded-[12px] border border-[#17191a]/10 bg-white px-4 py-[13px] text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a]/40";
 const label = "mb-1.5 block text-[13px] font-medium tracking-[0.02em] text-[#17191a]/50";
 const legend = "mb-3 text-[15px] font-semibold text-[#17191a]";
-const pageGutter = "px-3 sm:px-6 2xl:px-8";
+const pageWidth = "mx-auto w-full max-w-[1280px] px-[clamp(16px,4vw,40px)]";
+const deliveryIcons: Record<Delivery, string> = {
+  pickup: "🛍️",
+  courier: "🚗",
+  russia: "📦",
+  ask: "📍",
+};
 
 export default function Checkout({ certificate }: { certificate: CertificateOrder | null }) {
   const { lang } = useLang();
@@ -189,7 +195,7 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
   // Шапка как у Paloma: высота 60, «←︎ Назад» слева, логотип и «Ваш заказ» по центру, крестик справа
   const top = (
     <header className="sticky top-0 z-30 border-b border-[#17191a]/[0.08] bg-white/[0.92] backdrop-blur-md">
-      <div className={`grid h-[60px] w-full grid-cols-[1fr_auto_1fr] items-center ${pageGutter}`}>
+      <div className={`grid h-[60px] grid-cols-[1fr_auto_1fr] items-center ${pageWidth}`}>
         <Link href={backHref} className="flex items-center gap-2 justify-self-start text-[14px] text-[#17191a]/60 transition-colors hover:text-[#17191a]">
           <span aria-hidden className="text-[16px]">←︎</span> <span className="hidden sm:inline">{T("Назад", "Back")}</span>
         </Link>
@@ -239,8 +245,8 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
   return (
     <>
       {top}
-      <main className={`w-full pb-28 pt-4 sm:pt-7 ${pageGutter}`}>
-        <form ref={formRef} onSubmit={submit} noValidate className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_clamp(340px,32%,640px)] lg:gap-6">
+      <main className={`pb-28 pt-[clamp(24px,4vw,48px)] ${pageWidth}`}>
+        <form ref={formRef} onSubmit={submit} noValidate className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-[clamp(24px,4vw,48px)]">
           {/* ===== Слева: форма ===== */}
           <div className="min-w-0 divide-y divide-[#17191a]/10 rounded-[16px] border border-[#17191a]/10 bg-white px-4 [&>section]:py-4 sm:px-6 sm:[&>section]:py-5">
             {/* Контакты */}
@@ -303,12 +309,13 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
             {/* Получение */}
             {!electronic && <section><fieldset>
               <legend className={legend}>{T("Получение", "Delivery")}</legend>
-              <div className={`grid gap-2 ${deliveryMethods.length > 1 ? "grid-cols-2" : ""}`}>
+              <div className={`grid gap-2 ${deliveryMethods.length >= 3 ? "sm:grid-cols-3" : deliveryMethods.length === 2 ? "sm:grid-cols-2" : ""}`}>
                 {deliveryMethods.map((d) => (
                   <button key={d.id} type="button" onClick={() => setDelivery(d.id)} aria-pressed={delivery === d.id} className={card(delivery === d.id)}>
-                    <span className="text-[13px] font-semibold text-[#17191a]">{d.title}</span>
-                    <span className="mt-1 text-[11px] leading-[1.45] text-[#17191a]/50">{d.note}</span>
-                    <span className="mt-auto pt-1.5 text-[12px] font-medium text-[#17191a]">{d.price}</span>
+                    <span aria-hidden className="mb-2 text-[21px] leading-none">{deliveryIcons[d.id]}</span>
+                    <span className="text-[13px] font-semibold leading-snug text-[#17191a]">{d.title}</span>
+                    <span className="mt-1.5 text-[11px] leading-[1.45] text-[#17191a]/60">{d.note}</span>
+                    <span className="mt-auto pt-2.5 text-[13px] font-semibold text-[#17191a]">{d.price}</span>
                   </button>
                 ))}
               </div>
@@ -316,7 +323,7 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div data-err={bad("city") ? 1 : 0}>
                     <label htmlFor="co-city" className={label}>{T("Город", "City")}{delivery === "russia" && <span className="text-[#17191a]"> *</span>}</label>
-                    <input id="co-city" value={delivery === "courier" ? T("Новороссийск", "Novorossiysk") : city} readOnly={delivery === "courier"} required={delivery === "russia"} aria-invalid={bad("city")} maxLength={100} onChange={(e) => setCity(e.target.value)} className={`${field} ${ring("city")} ${delivery === "courier" ? "bg-[#17191a]/[0.03] text-[#17191a]/50" : ""}`} />
+                    <input id="co-city" value={delivery === "courier" ? T("Новороссийск", "Novorossiysk") : city} readOnly={delivery === "courier"} required={delivery === "russia"} aria-invalid={bad("city")} maxLength={100} onChange={(e) => setCity(e.target.value)} className={`${field} ${ring("city")} ${delivery === "courier" ? "text-[#17191a]/60" : ""}`} />
                     {err("city", T("Укажите город", "Enter the city"))}
                   </div>
                   <div data-err={bad("street") ? 1 : 0}>
@@ -407,7 +414,7 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
                 {items.map(({ id, qty, p }) => (
                   <div key={id} className="flex gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.img} alt="" width={56} height={56} className={`h-14 w-14 shrink-0 rounded-[8px] bg-[#f7f5f2] ${certificate ? "object-contain" : "object-cover"}`} />
+                    <img src={p.img} alt="" width={56} height={56} className={`h-14 w-14 shrink-0 rounded-[8px] bg-white ${certificate ? "object-contain" : "object-cover"}`} />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="text-[13px] font-medium leading-[1.3] text-[#17191a]">{p.name[lang]}</span>
                       {(certificate || id.startsWith("box:")) && <span className="mt-1 text-[11px] leading-relaxed text-[#17191a]/65">{p.desc[lang]}</span>}
@@ -437,7 +444,7 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
               <fieldset className="mt-4 space-y-2">
                 <legend className="mb-2 text-[14px] font-semibold text-[#17191a]">{T("Способ оплаты", "Payment method")}</legend>
                 {paymentOptions.map(({ id, title, note }) => (
-                  <label key={id} className={`flex cursor-pointer items-start gap-2.5 rounded-[10px] border px-3 py-2 transition-colors ${payment.id === id ? "border-[#17191a] bg-[#f7f5f2]" : "border-[#17191a]/15 hover:border-[#17191a]/45"}`}>
+                  <label key={id} className={`flex cursor-pointer items-start gap-2.5 rounded-[10px] border bg-white px-3 py-2 transition-colors ${payment.id === id ? "border-[#17191a]" : "border-[#17191a]/15 hover:border-[#17191a]/45"}`}>
                     <input type="radio" name="payment" value={id} checked={payment.id === id} onChange={() => setPay(id)} className="mt-1 accent-[#17191a]" />
                     <span className="min-w-0">
                       <span className="block text-[13px] font-semibold">{title}</span>
