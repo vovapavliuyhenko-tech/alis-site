@@ -1,0 +1,94 @@
+.envelope {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 760 / 850;
+  filter: drop-shadow(0 14px 20px rgb(80 24 24 / 18%));
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The source is 1774 × 887. Each layer shows a 760 × 850 window. */
+.sprite {
+  position: absolute;
+  top: 0;
+  left: calc(-953 / 760 * 100%);
+  width: calc(1774 / 760 * 100%);
+  height: calc(887 / 850 * 100%);
+}
+
+.closed {
+  z-index: 3;
+  transition: opacity 240ms ease-out;
+}
+
+.closed .sprite {
+  left: calc(-106 / 760 * 100%);
+}
+
+.back {
+  opacity: 0;
+  transform: scaleY(0.12);
+  transform-origin: center 42%;
+  transition: opacity 140ms ease-out, transform 440ms cubic-bezier(.22,.75,.25,1);
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 2% 0);
+  visibility: hidden;
+  transition: visibility 0s 340ms;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.certificate {
+  position: absolute;
+  top: 25%;
+  left: 9%;
+  width: 82%;
+  aspect-ratio: 1290 / 779;
+  transform: translateY(95%);
+  transition: transform 650ms cubic-bezier(.22,.75,.25,1) 340ms;
+}
+
+/* Keep the photographed pocket in front of the card, following its seams. */
+.pocket {
+  z-index: 2;
+  opacity: 0;
+  clip-path: polygon(0 41%, 3.3% 41.5%, 7% 43.5%, 12% 47.5%,
+    33% 65.2%, 35% 64.4%, 63% 64.4%, 66.8% 65.2%, 88% 47.5%,
+    93% 43.5%, 96.4% 41.5%, 100% 41%, 100% 100%, 0 100%);
+  transition: opacity 180ms ease-out;
+}
+
+.envelope[data-open="true"] .closed {
+  opacity: 0;
+}
+
+.envelope[data-open="true"] :is(.back, .pocket) {
+  opacity: 1;
+}
+
+.envelope[data-open="true"] .back {
+  transform: scaleY(1);
+}
+
+.envelope[data-open="true"] .paper {
+  visibility: visible;
+}
+
+.envelope[data-open="true"] .certificate {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope * {
+    transition-delay: 0s;
+  }
+}
