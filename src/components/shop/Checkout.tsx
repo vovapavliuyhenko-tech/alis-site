@@ -16,8 +16,12 @@ const card = (on: boolean) =>
   `flex min-h-[88px] flex-col rounded-[12px] border p-3 text-left transition-colors ${on ? "border-[#17191a] bg-[#f7f5f2]" : "border-[#17191a]/15 hover:border-[#17191a]/40"}`;
 const pill = (on: boolean) =>
   `rounded-full border px-[18px] py-[9px] text-[14px] font-medium transition-colors duration-300 ${on ? "border-[#17191a] bg-[#17191a]/[0.05] text-[#17191a]" : "border-[#17191a]/10 text-[#17191a]/60 hover:border-[#17191a]/40"}`;
-const opt = (on: boolean) =>
-  `rounded-[12px] border px-2.5 py-3 text-center text-[14px] font-medium transition-colors duration-300 ${on ? "border-[#17191a] bg-[#17191a]/[0.05] text-[#17191a]" : "border-[#17191a]/10 text-[#17191a]/70 hover:border-[#17191a]/40"}`;
+const contactTone: Record<Contact, string> = {
+  call: "border-[#17191a]/15 bg-[#17191a]/[0.04] text-[#17191a] hover:bg-[#17191a]/[0.08] aria-pressed:border-[#17191a] aria-pressed:bg-[#17191a]/10",
+  telegram: "border-[#229ed9]/25 bg-[#229ed9]/10 text-[#075576] hover:bg-[#229ed9]/15 aria-pressed:border-[#0878ad] aria-pressed:bg-[#229ed9]/25",
+  whatsapp: "border-[#25d366]/30 bg-[#25d366]/10 text-[#11572e] hover:bg-[#25d366]/15 aria-pressed:border-[#168644] aria-pressed:bg-[#25d366]/25",
+  max: "border-[#6e1aff]/25 bg-[#6e1aff]/10 text-[#4a208c] hover:bg-[#6e1aff]/15 aria-pressed:border-[#6e1aff] aria-pressed:bg-[#6e1aff]/20",
+};
 const field = "h-[46px] w-full rounded-[12px] border border-[#17191a]/10 bg-white px-4 py-[13px] text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a]/40";
 const label = "mb-1.5 block text-[13px] font-medium tracking-[0.02em] text-[#17191a]/50";
 const legend = "mb-3 text-[15px] font-semibold text-[#17191a]";
@@ -364,7 +368,19 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
               <p className="-mt-1.5 mb-3 text-[13px] leading-[1.5] text-[#17191a]/50">{T("Менеджер свяжется с вами, чтобы подтвердить наличие, состав и стоимость.", "Our manager will contact you to confirm availability, the order and the price.")}</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {CONTACTS.map((c) => (
-                  <button key={c.id} type="button" onClick={() => { setContact(c.id); setContactValue(""); }} aria-pressed={contact === c.id} className={opt(contact === c.id)}>{c.title}</button>
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => {
+                      if (contact === c.id) return;
+                      setContact(c.id);
+                      setContactValue("");
+                    }}
+                    aria-pressed={contact === c.id}
+                    className={`rounded-[12px] border px-2.5 py-3 text-center text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${contactTone[c.id]}`}
+                  >
+                    {c.title}
+                  </button>
                 ))}
               </div>
               <div className="mt-3" data-err={bad("contact") ? 1 : 0}>
