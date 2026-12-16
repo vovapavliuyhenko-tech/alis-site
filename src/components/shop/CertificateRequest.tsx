@@ -69,31 +69,17 @@ export default function CertificateRequest() {
         </div>
 
         <div className="grid overflow-hidden rounded-[22px] border border-[#17191a]/[0.07] bg-white shadow-[0_24px_50px_-28px_rgba(23,25,26,0.28)] sm:rounded-[28px] lg:min-h-[590px] lg:grid-cols-2">
-          <div className="relative flex min-h-[390px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_28%,#754b46_0%,#422a2b_47%,#241c1e_100%)] px-4 pb-8 pt-14 sm:min-h-[500px] sm:px-8 sm:pt-16 lg:min-h-0 lg:border-r lg:border-[#17191a]/[0.07]">
-            <div aria-hidden className="absolute left-[12%] top-[13%] h-40 w-40 rounded-full bg-[#d2ac83]/10 blur-3xl" />
-            <p className="absolute inset-x-0 top-5 text-center text-[9px] uppercase tracking-[0.24em] text-white/65 sm:top-7 sm:text-[10px]">
-              {t("Подарок от ÁLIS BEAUTY", "A gift from ÁLIS BEAUTY")}
-            </p>
-
-            {/* Сертификат выступает из фирменного конверта. Номинал на нём обновляется вместе с выбором суммы. */}
-            <div className="absolute bottom-[9%] left-1/2 z-10 h-[52%] w-[88%] -translate-x-1/2 overflow-visible rounded-b-[18px] bg-gradient-to-br from-[#a24b43] via-[#782f2d] to-[#542124] shadow-[0_28px_55px_rgba(0,0,0,.4)] sm:bottom-[10%] sm:h-[55%]">
-              <div aria-hidden className="absolute inset-x-0 top-0 z-[1] h-[58%] origin-top bg-gradient-to-b from-[#bd7060] to-[#873a35] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-              <div className="absolute left-1/2 top-[-48%] z-10 w-[88%] -translate-x-1/2 -rotate-[1deg] overflow-hidden rounded-[3px] bg-[#f5ead8] shadow-[0_12px_30px_rgba(0,0,0,.38)]">
-                <div className="relative aspect-[1290/779]">
-                  <Image src="/assets/alis/approved-6136.webp" alt={t("Подарочный сертификат ÁLIS BEAUTY в конверте", "ÁLIS BEAUTY gift certificate in its envelope")} fill priority sizes="(max-width: 1023px) 82vw, 38vw" className="object-cover" />
-                  <div className="absolute left-[27%] top-[53%] z-10 flex h-[8%] w-[46%] items-center justify-center bg-[#f3e7d4] text-center text-[clamp(7px,1vw,12px)] font-medium text-[#74332d]">
-                    {t("на сумму", "value")} {validAmount ? finalAmount.toLocaleString("ru-RU") : "—"} ₽
-                  </div>
-                </div>
+          <div className="relative flex min-h-[330px] items-center justify-center overflow-hidden bg-[#f6f4f1] p-5 sm:min-h-[420px] sm:p-8 lg:min-h-0 lg:border-r lg:border-[#17191a]/[0.07]">
+            <div className="relative aspect-[1290/779] w-[96%] max-w-[660px] drop-shadow-[0_16px_28px_rgba(60,40,30,.16)]">
+              <Image src="/assets/alis/approved-6136.webp" alt={t("Подарочный сертификат ÁLIS BEAUTY", "ÁLIS BEAUTY gift certificate")} fill priority sizes="(max-width: 1023px) 90vw, 42vw" className="object-contain" />
+              <div className="absolute left-[27%] top-[53%] flex h-[8%] w-[46%] items-center justify-center bg-[#f3e7d4] text-center text-[clamp(8px,1vw,13px)] font-medium text-[#74332d]">
+                {t("на сумму", "value")} {validAmount ? finalAmount.toLocaleString("ru-RU") : "—"} ₽
               </div>
-
-              <div aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-[68%] bg-gradient-to-br from-[#a65449] via-[#873a35] to-[#692a2d] [clip-path:polygon(0_0,50%_48%,100%_0,100%_100%,0_100%)]" />
-              <div aria-hidden className="absolute left-1/2 top-[47%] z-30 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#e6cba8]/80 bg-[#efe0c8] font-display text-[14px] tracking-[0.08em] text-[#6b2b2b] shadow-[0_5px_15px_rgba(0,0,0,.24)] sm:h-14 sm:w-14 sm:text-base">Á</div>
             </div>
-
-            <div className="absolute bottom-3 left-0 right-0 z-30 text-center sm:bottom-4">
-              <span className="text-[9px] uppercase tracking-[0.2em] text-white/65">{t("Номинал", "Certificate value")}</span>
-              <p className="mt-0.5 font-display text-[18px] tabular-nums text-white">{validAmount ? `${finalAmount.toLocaleString("ru-RU")} ₽` : "—"}</p>
+            <div className="absolute inset-x-4 bottom-4 rounded-[14px] bg-white/90 px-4 py-3 text-center backdrop-blur-sm sm:inset-x-8 sm:bottom-8">
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/50">{t("Номинал сертификата", "Certificate value")}</span>
+              <p className="mt-1 font-display text-[25px] tabular-nums text-[#17191a]">{validAmount ? `${finalAmount.toLocaleString("ru-RU")} ₽` : "—"}</p>
+              <p className="text-[12px] text-[#17191a]/55">{formatNames[format]}</p>
             </div>
           </div>
 
