@@ -100,7 +100,7 @@ export function ShopPromos() {
           {en ? "Answer 5 questions — a specialist will send products for your hair type and goals." : "Ответьте на 5 вопросов — специалист пришлёт подбор средств под ваш тип и цели."}
         </p>
       </div>
-      <div className="relative mx-auto mt-8 flex h-[300px] w-[96%] max-w-[1760px] items-end overflow-hidden rounded-[22px] sm:h-[380px] sm:rounded-[28px] lg:mt-10 lg:h-[440px]">
+      <div className="relative mx-auto mt-8 flex aspect-[1.05/1] w-[96%] max-w-[1760px] items-end overflow-hidden rounded-[22px] sm:aspect-[2.2/1] sm:rounded-[28px] lg:mt-10 lg:aspect-[2.84/1]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={img} src="/assets/alis/work_hair_waves.jpg" alt="" loading="lazy" className="absolute left-0 top-[-25%] h-[150%] w-full object-cover object-[50%_40%] will-change-transform" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
