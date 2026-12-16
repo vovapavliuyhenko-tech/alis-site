@@ -15,8 +15,9 @@ export default function CertificateRequest() {
   const en = lang === "en";
   const t = (ru: string, english: string) => en ? english : ru;
   const [step, setStep] = useState(0);
-  const [amount, setAmount] = useState(AMOUNTS[2]);
+  const [amount, setAmount] = useState(0);
   const [customAmount, setCustomAmount] = useState("");
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [format, setFormat] = useState<Format>("electronic");
   const [contact, setContact] = useState<Contact>("whatsapp");
   const [buyer, setBuyer] = useState("");
@@ -70,15 +71,32 @@ export default function CertificateRequest() {
 
         <div className="grid overflow-hidden rounded-[22px] border border-[#17191a]/[0.07] bg-white shadow-[0_24px_50px_-28px_rgba(23,25,26,0.28)] sm:rounded-[28px] lg:min-h-[590px] lg:grid-cols-2">
           <div className="relative flex min-h-[330px] items-center justify-center overflow-hidden bg-[#f6f4f1] p-5 sm:min-h-[420px] sm:p-8 lg:min-h-0 lg:border-r lg:border-[#17191a]/[0.07]">
-            <div className="relative aspect-[1290/779] w-[96%] max-w-[660px] -translate-y-2 overflow-hidden rounded-t-[26px] drop-shadow-[0_16px_28px_rgba(60,40,30,.16)] sm:-translate-y-5">
-              <Image src="/assets/alis/approved-6136.webp" alt={t("Подарочный сертификат ÁLIS BEAUTY", "ÁLIS BEAUTY gift certificate")} fill priority sizes="(max-width: 1023px) 90vw, 42vw" className="rounded-t-[26px] object-contain" style={{ clipPath: "inset(0 round 26px 26px 0 0)" }} />
-              <div className="absolute left-[27%] top-[53%] flex h-[8%] w-[46%] items-center justify-center bg-[#f3e7d4] text-center text-[clamp(8px,1vw,13px)] font-medium text-[#74332d]">
-                {t("на сумму", "value")} {validAmount ? finalAmount.toLocaleString("ru-RU") : "—"} ₽
+            <div className="relative flex h-[290px] w-full max-w-[620px] -translate-y-5 items-center justify-center sm:h-[390px] lg:h-[460px]">
+              <div aria-hidden={envelopeOpen} className={`absolute left-1/2 top-1/2 w-[94%] -translate-x-1/2 -translate-y-1/2 transition-[opacity,transform] duration-[750ms] ease-[cubic-bezier(.22,.75,.25,1)] sm:w-[90%] ${envelopeOpen ? "scale-[.92] opacity-0" : "scale-100 opacity-100"}`}>
+                <div className="relative aspect-[1.47] drop-shadow-[0_22px_30px_rgba(80,24,24,.2)]">
+                  <Image src="/assets/alis/gift-envelope.png" alt={t("Закрытый подарочный конверт ÁLIS BEAUTY", "Closed ÁLIS BEAUTY gift envelope")} fill priority sizes="(max-width: 1023px) 85vw, 40vw" className="object-cover object-left" />
+                </div>
+              </div>
+
+              <div aria-hidden={!envelopeOpen} className="absolute left-1/2 top-1/2 w-[74%] max-w-[390px] -translate-x-1/2 -translate-y-1/2">
+                <div className={`transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(.22,.75,.25,1)] ${envelopeOpen ? "translate-y-0 scale-100 opacity-100" : "translate-y-5 scale-[.94] opacity-0"}`}>
+                  <div className="relative aspect-[87/100] drop-shadow-[0_22px_30px_rgba(80,24,24,.2)]">
+                    <Image src="/assets/alis/gift-envelope.png" alt="" fill sizes="(max-width: 1023px) 70vw, 34vw" className="object-cover object-right" />
+                    <div className={`absolute left-1/2 top-[24%] z-10 w-[112%] -translate-x-1/2 transition-[opacity,transform] delay-[180ms] duration-[750ms] ease-[cubic-bezier(.22,.75,.25,1)] ${envelopeOpen ? "translate-y-0 opacity-100" : "translate-y-14 opacity-0"}`}>
+                      <div className="relative aspect-[1290/779] overflow-hidden rounded-t-[18px] drop-shadow-[0_12px_20px_rgba(50,22,18,.24)]">
+                        <Image src="/assets/alis/approved-6136.webp" alt={t("Подарочный сертификат ÁLIS BEAUTY", "ÁLIS BEAUTY gift certificate")} fill sizes="(max-width: 1023px) 80vw, 34vw" className="object-contain" />
+                        <div className="absolute left-[27%] top-[53%] flex h-[8%] w-[46%] items-center justify-center bg-[#f3e7d4] text-center text-[clamp(8px,1vw,13px)] font-medium text-[#74332d]">
+                          {t("на сумму", "value")} {validAmount ? finalAmount.toLocaleString("ru-RU") : "—"} ₽
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div className="absolute inset-x-4 bottom-4 rounded-[14px] bg-white/90 px-4 py-3 text-center backdrop-blur-sm sm:inset-x-8 sm:bottom-8">
               <span className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/50">{t("Номинал сертификата", "Certificate value")}</span>
-              <p className="mt-1 font-display text-[25px] tabular-nums text-[#17191a]">{validAmount ? `${finalAmount.toLocaleString("ru-RU")} ₽` : "—"}</p>
+              <p className="mt-1 font-display text-[25px] tabular-nums text-[#17191a]">{validAmount ? `${finalAmount.toLocaleString("ru-RU")} ₽` : t("Выберите сумму", "Choose an amount")}</p>
               <p className="text-[12px] text-[#17191a]/55">{formatNames[format]}</p>
             </div>
           </div>
@@ -107,14 +125,14 @@ export default function CertificateRequest() {
                       <h2 className="text-[#17191a]">{t("Выберите сумму", "Choose an amount")}</h2>
                       <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                         {AMOUNTS.map((value) => (
-                          <button key={value} type="button" aria-pressed={!customAmount && amount === value} onClick={() => { setAmount(value); setCustomAmount(""); }} className={`rounded-[14px] border px-3 py-3.5 text-[14px] tabular-nums transition-colors sm:py-4 sm:text-[15px] ${!customAmount && amount === value ? "border-[#17191a] bg-[#17191a] text-white" : "border-[#17191a]/12 hover:border-[#17191a]/45"}`}>
+                          <button key={value} type="button" aria-pressed={!customAmount && amount === value} onFocus={() => setEnvelopeOpen(true)} onClick={() => { setEnvelopeOpen(true); setAmount(value); setCustomAmount(""); }} className={`rounded-[14px] border px-3 py-3.5 text-[14px] tabular-nums transition-colors sm:py-4 sm:text-[15px] ${!customAmount && amount === value ? "border-[#17191a] bg-[#17191a] text-white" : "border-[#17191a]/12 hover:border-[#17191a]/45"}`}>
                             {value.toLocaleString("ru-RU")} ₽
                           </button>
                         ))}
                       </div>
                       <label className="mt-5 block text-[12px] text-[#17191a]/60">
                         {t("Или укажите свою сумму от 500 до 500 000 ₽", "Or enter an amount from 500 to 500,000 ₽")}
-                        <input type="number" min="500" max="500000" step="100" value={customAmount} onChange={(event) => setCustomAmount(event.target.value)} placeholder={t("Своя сумма", "Custom amount")} className={`${field} mt-2`} />
+                        <input type="number" min="500" max="500000" step="100" value={customAmount} onFocus={() => setEnvelopeOpen(true)} onChange={(event) => { setEnvelopeOpen(true); setCustomAmount(event.target.value); }} placeholder={t("Своя сумма", "Custom amount")} className={`${field} mt-2`} />
                       </label>
                       {customAmount && !validAmount && <p className="mt-2 text-[12px] text-red-800">{t("Введите сумму от 500 до 500 000 ₽.", "Enter an amount from 500 to 500,000 ₽.")}</p>}
                     </>
