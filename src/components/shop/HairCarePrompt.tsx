@@ -40,8 +40,9 @@ export default function HairCarePrompt() {
         <button type="button" aria-haspopup="dialog" onClick={() => {
           setView("quiz");
           dialog.current?.showModal();
-        }} className="rounded-full border border-ink/15 px-4 py-2 text-[13px] text-ink transition-colors hover:bg-ink hover:text-white">
-          {en ? "Find your hair care" : "Подобрать уход за волосами"} <span aria-hidden>→</span>
+        }} className="group flex min-h-14 w-full items-center justify-between rounded-[16px] bg-[#17191a] px-5 text-left text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-[#2b2d2e] sm:px-7 sm:text-[13px]">
+          <span>{en ? "Find your hair care" : "Подобрать уход за волосами"}</span>
+          <span aria-hidden className="ml-4 text-[20px] font-normal transition-transform duration-300 group-hover:translate-x-1.5">→</span>
         </button>
       </div>
       <dialog ref={dialog} aria-labelledby="hair-prompt-title"
