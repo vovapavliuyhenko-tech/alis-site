@@ -70,7 +70,7 @@ export default function CertificateRequest() {
 
         <div className="grid overflow-hidden rounded-[22px] border border-[#17191a]/[0.07] bg-white shadow-[0_24px_50px_-28px_rgba(23,25,26,0.28)] sm:rounded-[28px] lg:min-h-[590px] lg:grid-cols-2">
           <div className="relative flex min-h-[330px] items-center justify-center overflow-hidden bg-[#f6f4f1] p-5 sm:min-h-[420px] sm:p-8 lg:min-h-0 lg:border-r lg:border-[#17191a]/[0.07]">
-            <div className="relative aspect-[1290/779] w-[96%] max-w-[660px] drop-shadow-[0_16px_28px_rgba(60,40,30,.16)]">
+            <div className="relative aspect-[1290/779] w-[96%] max-w-[660px] -translate-y-2 drop-shadow-[0_16px_28px_rgba(60,40,30,.16)] sm:-translate-y-5">
               <Image src="/assets/alis/approved-6136.webp" alt={t("Подарочный сертификат ÁLIS BEAUTY", "ÁLIS BEAUTY gift certificate")} fill priority sizes="(max-width: 1023px) 90vw, 42vw" className="object-contain" />
               <div className="absolute left-[27%] top-[53%] flex h-[8%] w-[46%] items-center justify-center bg-[#f3e7d4] text-center text-[clamp(8px,1vw,13px)] font-medium text-[#74332d]">
                 {t("на сумму", "value")} {validAmount ? finalAmount.toLocaleString("ru-RU") : "—"} ₽
