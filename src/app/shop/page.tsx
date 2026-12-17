@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlockLabel from "@/components/ui/BlockLabel";
 import { ShopCategories } from "@/components/shop/ShopBlocks";
-import { ShopPromos } from "@/components/shop/ShopIntro";
+import { HairQuiz } from "@/components/shop/HairQuiz";
 import TeamIntro from "@/components/pages/TeamIntro";
 import { ShopTrend } from "@/components/shop/ShopShowcase";
 import BoxBuilder from "@/components/shop/BoxBuilder";
@@ -34,7 +34,7 @@ export default function ShopPage() {
       <div className="relative z-10 bg-white page-end">
         <BlockLabel ru="Категории" en="Categories" />
         <ShopCategories />
-        <ShopPromos />
+        <HairQuiz compact />
         {/* Коллекция — карточки товаров, как было */}
         <ShopTrend />
         <BoxBuilder />

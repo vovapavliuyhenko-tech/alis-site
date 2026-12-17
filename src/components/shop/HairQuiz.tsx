@@ -122,23 +122,23 @@ export function HairQuiz({ compact = false }: { compact?: boolean }) {
   ];
 
   const chip = (on: boolean) =>
-    `flex items-center justify-center rounded-[12px] border px-3 py-2.5 text-center text-[11.5px] leading-tight transition-all active:scale-[0.97] sm:rounded-[16px] sm:py-3 sm:text-[14px] ${on ? "border-[#17191a] bg-[#17191a] text-white" : "border-transparent bg-[#f6f4f1] text-[#17191a] hover:border-[#17191a]/30"}`;
+    `flex items-center justify-center rounded-full border px-4 py-2.5 text-center text-[12px] leading-tight transition-all active:scale-[0.97] sm:px-5 sm:py-3 sm:text-[14px] ${on ? compact ? "border-[#173c9a] bg-[#173c9a] text-white" : "border-[#17191a] bg-[#17191a] text-white" : compact ? "border-transparent bg-white text-[#17191a] hover:border-[#173c9a]/30" : "border-transparent bg-[#f6f4f1] text-[#17191a] hover:border-[#17191a]/30"}`;
   const field = "w-full rounded-[14px] bg-[#f6f4f1] px-4 text-[13px] text-[#17191a] outline-none placeholder:text-[#17191a]/40 focus:ring-1 focus:ring-[#17191a]/25 sm:rounded-[16px] sm:px-5 sm:text-[15px]";
   const link = "text-[11px] uppercase tracking-[0.14em] text-[#17191a]/55 transition-colors hover:text-[#17191a]";
-  const btn = "flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em]";
-  const qTitle = "mt-4 font-display text-[13px] uppercase tracking-[0.04em] sm:mt-5 sm:text-[17px]";
+  const btn = `flex w-full items-center justify-center rounded-full border py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-35 sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em] ${compact ? "border-[#173c9a] bg-[#173c9a] hover:bg-[#102f80] disabled:hover:bg-[#173c9a]" : "border-[#17191a] bg-[#17191a] hover:bg-transparent hover:text-[#17191a] disabled:hover:bg-[#17191a] disabled:hover:text-white"}`;
+  const qTitle = `${compact ? "mt-3 sm:mt-4" : "mt-4 sm:mt-5"} font-display text-[13px] uppercase tracking-[0.04em] sm:text-[17px]`;
   const hint = "mt-1 !text-[11px] text-[#17191a]/50 sm:!text-[12.5px]";
 
   return (
-    <section id="hair" className={compact ? "bg-white" : "scroll-mt-24 bg-white section-y"}>
-      <div className="mx-auto grid w-[96%] max-w-[1760px] animate-[hq-in_.5s_ease] gap-5 rounded-[22px] border border-[#17191a]/[0.06] bg-white px-4 py-7 text-[#17191a] shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:gap-8 sm:rounded-[28px] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-20 lg:px-20 lg:py-14">
+    <section id="hair" className={compact ? "bg-white py-4 sm:py-6" : "scroll-mt-24 bg-white section-y"}>
+      <div className={`mx-auto grid w-[96%] max-w-[1760px] animate-[hq-in_.5s_ease] text-[#17191a] ${compact ? "gap-4 rounded-[22px] bg-[#e4ebfa] px-4 py-5 sm:gap-7 sm:rounded-[28px] sm:px-8 sm:py-7 lg:min-h-[320px] lg:grid-cols-[minmax(230px,0.7fr)_minmax(0,1.3fr)] lg:gap-12 lg:px-12" : "gap-5 rounded-[22px] border border-[#17191a]/[0.06] bg-white px-4 py-7 shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:gap-8 sm:rounded-[28px] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-20 lg:px-20 lg:py-14"}`}>
         {/* Слева: заголовок и ваши ответы */}
         <div className="flex flex-col text-left">
-          <h2 className="text-[#17191a]">{T("Анкета: подбор домашнего ухода за волосами", "Questionnaire: home hair care selection")}</h2>
-          <p className="mt-2 !text-[12.5px] leading-[1.55] text-[#17191a]/65 sm:mt-3 sm:!text-[15px]">
+          <h2 className={compact ? "!text-[clamp(22px,3vw,34px)] text-[#17191a]" : "text-[#17191a]"}>{compact ? T("Подбор ухода за волосами", "Hair care questionnaire") : T("Анкета: подбор домашнего ухода за волосами", "Questionnaire: home hair care selection")}</h2>
+          <p className="mt-2 !text-[12.5px] leading-[1.55] text-[#17191a]/70 sm:mt-3 sm:!text-[15px]">
             {T("Ответьте на 5 вопросов, и наш стилист подберёт уход именно для ваших волос.", "Answer 5 questions and our stylist will choose care that is right for your hair.")}
           </p>
-          <div className="mt-7 hidden grid-cols-2 gap-2 lg:grid">
+          <div className={`mt-5 hidden grid-cols-2 gap-2 lg:grid ${compact ? "!hidden" : ""}`}>
             {tiles.map((x) => (
               <div key={x.label} className={`rounded-[14px] px-4 py-2.5 transition-colors duration-500 ${x.wide ? "col-span-2" : ""} ${x.v ? "bg-[#f6f4f1]" : "bg-[#f6f4f1]/55"}`}>
                 <span className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{x.label}</span>
@@ -153,8 +153,8 @@ export function HairQuiz({ compact = false }: { compact?: boolean }) {
         {/* Справа: шаги */}
         <div className="w-full text-left">
           <span className="text-[10px] uppercase tracking-[0.2em] text-[#17191a]/45">{step < 6 ? `${T("Шаг", "Step")} ${step + 1} / ${STEPS}` : T("Готово", "Done")}</span>
-          <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-[#17191a]/12">
-            <div className="h-full bg-[#17191a] transition-all duration-500" style={{ width: `${(Math.min(step, STEPS) / STEPS) * 100}%` }} />
+          <div className={`mt-2 h-[3px] w-full overflow-hidden rounded-full ${compact ? "bg-white/80" : "bg-[#17191a]/12"}`}>
+            <div className={`h-full transition-all duration-500 ${compact ? "bg-[#173c9a]" : "bg-[#17191a]"}`} style={{ width: `${(Math.min(step, STEPS) / STEPS) * 100}%` }} />
           </div>
 
           {delivery === "error" && <p role="alert" className="mt-3 text-red-800">{T("Не удалось отправить анкету. Попробуйте ещё раз.", "Could not send the questionnaire. Please try again.")}</p>}
