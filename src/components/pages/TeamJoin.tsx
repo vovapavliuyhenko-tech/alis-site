@@ -5,47 +5,48 @@
 //  JoinInternational — #international: работа на событиях в разных городах и странах;
 //  JoinSalon        — #salon: команда салона в Новороссийске, «Кого ищем» (список ниже — Vacancies);
 //  JoinSteps        — «Как присоединиться?» 4 шага и кнопка к анкете #join.
-// TODO: фото и тексты карточек команды, имена директора и управляющей — пришлёт заказчица.
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useLang } from "@/lib/i18n";
 
 type Loc = { ru: string; en: string };
 
 const MANAGER_WA = "https://wa.me/79888887728"; // «Получить подробные условия» — менеджер консьерж-сервиса
 
-// TODO: портреты пришлёт заказчица — пока временные фото с сайта
-// Основатель — по центру (в «веере» центральная карточка лежит сверху)
-const PEOPLE: { role: Loc; name?: Loc; photo: string }[] = [
-  { role: { ru: "Директор консьерж-направления", en: "Head of the concierge service" }, photo: "/assets/alis/work_nails_bag.jpg" },
-  { role: { ru: "Основатель ÁLIS BEAUTY", en: "Founder of ÁLIS BEAUTY" }, name: { ru: "Дайана Тарзян", en: "Daiana Tarzyan" }, photo: "/assets/alis/img_2751.jpg" },
-  { role: { ru: "Управляющая салона", en: "Salon manager" }, photo: "/assets/alis/img_2749.jpg" },
+const PEOPLE: { role: Loc; name: Loc; photo: string; bio: Loc }[] = [
+  {
+    role: { ru: "Директор консьерж-направления", en: "Head of the concierge service" },
+    name: { ru: "Зера", en: "Zera" },
+    photo: "/assets/alis/team-zera.webp",
+    bio: {
+      ru: "За каждой красивой историей есть тот, кто соединяет её детали воедино: людей, таланты, возможности и сотни, казалось бы, незаметных нюансов. Всё начинается с первого диалога, постепенно обретает форму, наполняется нужными людьми и складывается в единую картинку.\n\nОт подбора команды до последних штрихов, от первых пожеланий клиента до атмосферы самого события — именно в этом и заключается особая магия нашего сервиса.",
+      en: "Behind every beautiful story is someone who brings its details together: people, talent, opportunities and hundreds of seemingly small nuances. It all begins with a conversation, gradually takes shape, gathers the right people and becomes one complete picture.\n\nFrom choosing the team to the final touches, from a client’s first wishes to the atmosphere of the event itself — that is the special magic of our service.",
+    },
+  },
+  {
+    role: { ru: "Основатель ÁLIS BEAUTY", en: "Founder of ÁLIS BEAUTY" },
+    name: { ru: "Дайана Тарзян", en: "Daiana Tarzyan" },
+    photo: "/assets/alis/team-daiana.webp",
+    bio: {
+      ru: "Основатель ÁLIS BEAUTY. Создаёт направление и задаёт стиль команды.",
+      en: "Founder of ÁLIS BEAUTY, shaping the brand’s direction and the team’s style.",
+    },
+  },
+  {
+    role: { ru: "Управляющая салона", en: "Salon manager" },
+    name: { ru: "Ани Макунц", en: "Ani Makunts" },
+    photo: "/assets/alis/team-ani.webp",
+    bio: {
+      ru: "Мой путь в индустрии красоты начался с профессии стилиста по волосам. Именно тогда я поняла, что красота — это не только результат, но и эмоции, атмосфера и впечатления, которые остаются после.\n\nСегодня я создаю эту атмосферу уже с другой стороны: объединяю людей, таланты и профессионализм, уделяя внимание каждой детали. Для меня важно чувствовать желания гостей, находить решения и создавать пространство, в которое хочется возвращаться.\n\nВедь за безупречным сервисом всегда стоит большая любовь к своему делу.",
+      en: "My path in the beauty industry began as a hair stylist. That was when I realised beauty is not only the result, but also the emotions, atmosphere and impressions that stay with you.\n\nToday I create that atmosphere from another side: bringing people, talent and professionalism together, with care for every detail. It matters to me to understand our guests, find solutions and create a space they want to return to.\n\nBehind impeccable service there is always a deep love for the work.",
+    },
+  },
 ];
 
-// Карточки команды — «веер»: фото во всю карточку, скругление 20px, имя, линия и роль внизу.
-// При прокрутке карточки из стопки веером по центру разъезжаются в ряд и выпрямляются;
-// наведение — карточка поднимается, фото медленно приближается, линия растягивается.
-// На телефоне (карточки друг под другом) — без веера, подсвечивается карточка в центре экрана.
+// На наведении карточка плавно переворачивается, открывая краткий профиль.
 export function TeamPeople() {
   const { lang } = useLang();
   const en = lang === "en";
-  const box = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(-1);
-  useEffect(() => {
-    const root = box.current;
-    if (!root || matchMedia("(hover: hover)").matches) return;
-    const cards = [...root.querySelectorAll("article")];
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) {
-        const i = cards.indexOf(e.target as HTMLElement);
-        if (e.isIntersecting) setActive(i);
-        else setActive((x) => (x === i ? -1 : x));
-      }
-    }, { rootMargin: "-40% 0px -40% 0px" });
-    cards.forEach((c) => io.observe(c));
-    return () => io.disconnect();
-  }, []);
-
-  // Анимация «веер» убрана по просьбе заказчицы — карточки сразу стоят в ряд
+  const [flipped, setFlipped] = useState<number | null>(null);
 
   return (
     <section id="people" className="scroll-mt-24 bg-white section-y">
@@ -53,35 +54,43 @@ export function TeamPeople() {
         <h2 className="sr-only">
           {en ? "The ÁLIS BEAUTY team — people trusted with beauty" : "Команда ÁLIS BEAUTY — люди, которым доверяют свою красоту"}
         </h2>
-        <div ref={box} className="grid gap-2 sm:grid-cols-3 sm:gap-3 lg:gap-4">
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-3 lg:gap-4">
           {PEOPLE.map((p, i) => (
-            <div key={p.role.ru} className="relative">
-            <article
-              data-on={active === i ? "" : undefined}
-              className="group relative h-[250px] overflow-hidden rounded-[20px] bg-[#f6f4f1] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.35)] transition-transform duration-500 ease-out hover:-translate-y-3 data-[on]:-translate-y-3 sm:h-[340px] lg:h-[400px]"
+            <button
+              key={p.role.ru}
+              type="button"
+              aria-label={`${p.name[lang]} — ${p.role[lang]}`}
+              aria-pressed={flipped === i}
+              onClick={() => setFlipped((value) => value === i ? null : i)}
+              className="group relative block w-full text-left [perspective:1200px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17191a] focus-visible:ring-offset-4"
             >
-              {/* Фото во всю карточку: медленный зум при наведении */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.photo}
-                alt={p.name?.[lang] || p.role[lang]}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06] group-data-[on]:scale-[1.06]"
-              />
-              {/* Затемнение снизу — сильнее при наведении */}
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-opacity duration-500" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[on]:opacity-100" />
-
-              {/* Имя, линия, роль — поднимаются при наведении */}
-              <div className="absolute inset-x-6 bottom-6 text-white transition-transform duration-500 ease-out group-hover:-translate-y-2 group-data-[on]:-translate-y-2 sm:inset-x-7 sm:bottom-7">
-                {p.name && <p className="font-display text-[18px] uppercase tracking-[0.04em] sm:text-[21px]">{p.name[lang]}</p>}
-                <span aria-hidden className="mt-3 block h-px w-10 bg-white/50 transition-all duration-700 ease-out group-hover:w-full group-hover:bg-white/80 group-data-[on]:w-full group-data-[on]:bg-white/80" />
-                <p className="mt-3 text-[10.5px] uppercase tracking-[0.16em] text-white/75 sm:text-[11px]">{p.role[lang]}</p>
-              </div>
-            </article>
-            </div>
+              <span className={`relative block h-[360px] w-full rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.28)] transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] sm:h-[380px] lg:h-[420px] ${flipped === i ? "[transform:rotateY(180deg)]" : ""}`}>
+                <span className="absolute inset-0 overflow-hidden rounded-[20px] [backface-visibility:hidden]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.photo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full object-cover object-[50%_32%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <span className="absolute inset-x-5 bottom-5 text-white sm:inset-x-7 sm:bottom-7">
+                    <span className="block font-display text-[17px] uppercase tracking-[0.04em] sm:text-[21px]">{p.name[lang]}</span>
+                    <span aria-hidden className="mt-3 block h-px w-10 bg-white/65" />
+                    <span className="mt-3 block text-[9px] uppercase tracking-[0.15em] text-white/80 sm:text-[10px]">{p.role[lang]}</span>
+                  </span>
+                </span>
+                <span className="absolute inset-0 flex flex-col overflow-y-auto rounded-[20px] border border-[#17191a]/10 bg-[#f6f4f1] p-5 text-[#17191a] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-6 lg:p-7">
+                  <span className="text-[9px] uppercase tracking-[0.18em] text-[#17191a]/50 sm:text-[10px]">{p.role[lang]}</span>
+                  <span className="mt-2 font-display text-[19px] uppercase leading-tight tracking-[0.03em] sm:text-[22px]">{p.name[lang]}</span>
+                  <span aria-hidden className="my-4 block h-px w-full bg-[#17191a]/15" />
+                  <span className="whitespace-pre-line text-[11px] leading-[1.5] text-[#17191a]/75 sm:text-[12px] sm:leading-[1.55]">{p.bio[lang]}</span>
+                  <span className="mt-auto pt-3 text-[9px] uppercase tracking-[0.14em] text-[#17191a]/40">ÁLIS BEAUTY · {en ? "Tap to return" : "Нажмите, чтобы вернуться"}</span>
+                </span>
+              </span>
+            </button>
           ))}
         </div>
       </div>
