@@ -16,7 +16,7 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; bio: Loc }[] = [
   {
     role: { ru: "Директор консьерж-направления", en: "Head of the concierge service" },
     name: { ru: "Зера", en: "Zera" },
-    photo: "/assets/alis/team-zera.webp",
+    photo: "/assets/alis/team-ani.webp",
     bio: {
       ru: "За каждой красивой историей есть тот, кто соединяет её детали воедино: людей, таланты, возможности и сотни, казалось бы, незаметных нюансов. Всё начинается с первого диалога, постепенно обретает форму, наполняется нужными людьми и складывается в единую картинку.\n\nОт подбора команды до последних штрихов, от первых пожеланий клиента до атмосферы самого события — именно в этом и заключается особая магия нашего сервиса.",
       en: "Behind every beautiful story is someone who brings its details together: people, talent, opportunities and hundreds of seemingly small nuances. It all begins with a conversation, gradually takes shape, gathers the right people and becomes one complete picture.\n\nFrom choosing the team to the final touches, from a client’s first wishes to the atmosphere of the event itself — that is the special magic of our service.",
@@ -34,7 +34,7 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; bio: Loc }[] = [
   {
     role: { ru: "Управляющая салона", en: "Salon manager" },
     name: { ru: "Ани Макунц", en: "Ani Makunts" },
-    photo: "/assets/alis/team-ani.webp",
+    photo: "/assets/alis/team-zera.webp",
     bio: {
       ru: "Мой путь в индустрии красоты начался с профессии стилиста по волосам. Именно тогда я поняла, что красота — это не только результат, но и эмоции, атмосфера и впечатления, которые остаются после.\n\nСегодня я создаю эту атмосферу уже с другой стороны: объединяю людей, таланты и профессионализм, уделяя внимание каждой детали. Для меня важно чувствовать желания гостей, находить решения и создавать пространство, в которое хочется возвращаться.\n\nВедь за безупречным сервисом всегда стоит большая любовь к своему делу.",
       en: "My path in the beauty industry began as a hair stylist. That was when I realised beauty is not only the result, but also the emotions, atmosphere and impressions that stay with you.\n\nToday I create that atmosphere from another side: bringing people, talent and professionalism together, with care for every detail. It matters to me to understand our guests, find solutions and create a space they want to return to.\n\nBehind impeccable service there is always a deep love for the work.",
@@ -64,7 +64,7 @@ export function TeamPeople() {
               onClick={() => setFlipped((value) => value === i ? null : i)}
               className="group relative block w-full text-left [perspective:1200px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17191a] focus-visible:ring-offset-4"
             >
-              <span className={`relative block h-[360px] w-full rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.28)] transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] sm:h-[380px] lg:h-[420px] ${flipped === i ? "[transform:rotateY(180deg)]" : ""}`}>
+              <span className={`relative block h-[360px] w-full rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.28)] transition-transform duration-[950ms] ease-[cubic-bezier(.22,.61,.36,1)] [transform-style:preserve-3d] [will-change:transform] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] sm:h-[380px] lg:h-[420px] ${flipped === i ? "[transform:rotateY(180deg)]" : ""}`}>
                 <span className="absolute inset-0 overflow-hidden rounded-[20px] [backface-visibility:hidden]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -73,7 +73,7 @@ export function TeamPeople() {
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_32%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                    className="absolute inset-0 h-full w-full object-cover object-[50%_14%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                   />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                   <span className="absolute inset-x-5 bottom-5 text-white sm:inset-x-7 sm:bottom-7">
@@ -82,12 +82,11 @@ export function TeamPeople() {
                     <span className="mt-3 block text-[9px] uppercase tracking-[0.15em] text-white/80 sm:text-[10px]">{p.role[lang]}</span>
                   </span>
                 </span>
-                <span className="absolute inset-0 flex flex-col overflow-y-auto rounded-[20px] border border-[#17191a]/10 bg-[#f6f4f1] p-5 text-[#17191a] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-6 lg:p-7">
+                <span className="absolute inset-0 flex flex-col overflow-y-auto rounded-[20px] border border-[#17191a]/10 bg-white p-5 text-[#17191a] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-6 lg:p-7">
                   <span className="text-[9px] uppercase tracking-[0.18em] text-[#17191a]/50 sm:text-[10px]">{p.role[lang]}</span>
                   <span className="mt-2 font-display text-[19px] uppercase leading-tight tracking-[0.03em] sm:text-[22px]">{p.name[lang]}</span>
                   <span aria-hidden className="my-4 block h-px w-full bg-[#17191a]/15" />
                   <span className="whitespace-pre-line text-[11px] leading-[1.5] text-[#17191a]/75 sm:text-[12px] sm:leading-[1.55]">{p.bio[lang]}</span>
-                  <span className="mt-auto pt-3 text-[9px] uppercase tracking-[0.14em] text-[#17191a]/40">ÁLIS BEAUTY · {en ? "Tap to return" : "Нажмите, чтобы вернуться"}</span>
                 </span>
               </span>
             </button>
