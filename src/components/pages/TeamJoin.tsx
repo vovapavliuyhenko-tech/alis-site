@@ -76,6 +76,10 @@ export function TeamPeople() {
                     className="absolute inset-0 h-full w-full object-cover object-[50%_14%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                   />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <span className="pointer-events-none absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#17191a]/75 shadow-sm backdrop-blur-sm sm:right-5 sm:top-5 sm:text-[10px]">
+                    <span aria-hidden className="text-[13px] leading-none">↻</span>
+                    {en ? "Hover / tap" : "Наведите / нажмите"}
+                  </span>
                   <span className="absolute inset-x-5 bottom-5 text-white sm:inset-x-7 sm:bottom-7">
                     <span className="block font-display text-[17px] uppercase tracking-[0.04em] sm:text-[21px]">{p.name[lang]}</span>
                     <span aria-hidden className="mt-3 block h-px w-10 bg-white/65" />
