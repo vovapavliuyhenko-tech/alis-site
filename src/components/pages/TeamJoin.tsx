@@ -27,8 +27,8 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; bio: Loc }[] = [
     name: { ru: "Дайана Тарзян", en: "Daiana Tarzyan" },
     photo: "/assets/alis/team-daiana.webp",
     bio: {
-      ru: "Основатель ÁLIS BEAUTY. Создаёт направление и задаёт стиль команды.",
-      en: "Founder of ÁLIS BEAUTY, shaping the brand’s direction and the team’s style.",
+      ru: "Создавая салон красоты и наш уникальный concierge-сервис, я хотела объединить людей, горящих своим делом и творчеством, с чистой душой и открытым сердцем, которые смогут увидеть и соединить вашу внутреннюю красоту с внешней.\n\nМне также хотелось обеспечить качественный сервис и позаботиться о каждой детали так, чтобы у наших гостей были исключительно приятные ощущения и спокойная атмосфера, в которой можно настроиться на любовь.\n\nЗа три года работы мы учли все нюансы и научились предугадывать желания, что является нашим большим преимуществом.",
+      en: "When creating our beauty salon and unique concierge service, I wanted to bring together people who love their craft and creativity, with pure souls and open hearts, who can see and connect your inner and outer beauty.\n\nI also wanted to provide high quality service and care for every detail, so our guests experience only pleasant feelings and a calm atmosphere where they can open themselves to love.\n\nOver three years, we have learned to anticipate wishes and taken every nuance into account. This is one of our greatest strengths.",
     },
   },
   {
