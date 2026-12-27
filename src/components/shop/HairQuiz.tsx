@@ -43,7 +43,7 @@ const FIX: Opt[] = [
 const MAX_FIX = 3;
 const STEPS = 6; // 5 вопросов + контакты
 
-export function HairQuiz({ compact = false }: { compact?: boolean }) {
+export function HairQuiz({ compact = false, inDialog = false }: { compact?: boolean; inDialog?: boolean }) {
   const { lang } = useLang();
   const en = lang === "en";
   const T = (ru: string, e: string) => (en ? e : ru);
@@ -130,11 +130,11 @@ export function HairQuiz({ compact = false }: { compact?: boolean }) {
   const hint = "mt-1 !text-[11px] text-[#17191a]/50 sm:!text-[12.5px]";
 
   return (
-    <section id="hair" className={compact ? "bg-white py-4 sm:py-6" : "scroll-mt-24 bg-white section-y"}>
-      <div className={`mx-auto grid w-full max-w-[1760px] animate-[hq-in_.5s_ease] text-[#17191a] ${compact ? "mt-3 gap-4 rounded-[16px] border border-[#17191a]/10 bg-[#f6f4f1] px-4 py-5 sm:gap-7 sm:px-7 sm:py-6 lg:grid-cols-[minmax(230px,0.7fr)_minmax(0,1.3fr)] lg:gap-12" : "gap-5 rounded-[22px] border border-[#17191a]/[0.06] bg-white px-4 py-7 shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:gap-8 sm:rounded-[28px] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-20 lg:px-20 lg:py-14"}`}>
+    <section id="hair" className={inDialog ? "bg-white" : compact ? "bg-white py-4 sm:py-6" : "scroll-mt-24 bg-white section-y"}>
+      <div className={`mx-auto grid w-full max-w-[1760px] animate-[hq-in_.5s_ease] text-[#17191a] ${inDialog ? "gap-6 bg-white px-5 pb-6 sm:gap-8 sm:px-8 sm:pb-8 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)] lg:gap-12 lg:px-10" : compact ? "mt-3 gap-4 rounded-[16px] border border-[#17191a]/10 bg-[#f6f4f1] px-4 py-5 sm:gap-7 sm:px-7 sm:py-6 lg:grid-cols-[minmax(230px,0.7fr)_minmax(0,1.3fr)] lg:gap-12" : "gap-5 rounded-[22px] border border-[#17191a]/[0.06] bg-white px-4 py-7 shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:gap-8 sm:rounded-[28px] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-20 lg:px-20 lg:py-14"}`}>
         {/* Слева: заголовок и ваши ответы */}
         <div className="flex flex-col text-left">
-          <h2 className={compact ? "!text-[19px] font-medium text-[#17191a] sm:!text-[24px]" : "text-[#17191a]"}>{compact ? T("Подбор ухода за волосами", "Hair care questionnaire") : T("Анкета: подбор домашнего ухода за волосами", "Questionnaire: home hair care selection")}</h2>
+          <h2 id={inDialog ? "hair-care-dialog-title" : undefined} className={inDialog ? "!text-[clamp(22px,3vw,34px)] font-normal leading-tight text-[#17191a]" : compact ? "!text-[19px] font-medium text-[#17191a] sm:!text-[24px]" : "text-[#17191a]"}>{compact || inDialog ? T("Подбор ухода за волосами", "Hair care questionnaire") : T("Анкета: подбор домашнего ухода за волосами", "Questionnaire: home hair selection")}</h2>
           <p className="mt-2 !text-[12.5px] leading-[1.55] text-[#17191a]/70 sm:mt-3 sm:!text-[15px]">
             {T("Ответьте на 5 вопросов, и наш стилист подберёт уход именно для ваших волос.", "Answer 5 questions and our stylist will choose care that is right for your hair.")}
           </p>

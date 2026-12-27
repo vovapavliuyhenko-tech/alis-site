@@ -230,7 +230,8 @@ export function ShopTrend() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2">
+        <div className="relative overflow-hidden rounded-[20px]">
+        <div inert aria-hidden="true" className="pointer-events-none grid grid-cols-1 gap-2 blur-[10px] lg:grid-cols-2 lg:gap-2">
           {/* Большое фото: заголовок с кнопкой прижаты к низу экрана и «едут» за прокруткой, пока видна карточка (sticky bottom, как на dogguo).
               overflow-clip, а не hidden — иначе sticky внутри не работает */}
           <div className="relative min-h-[520px] overflow-clip rounded-[20px] lg:min-h-[720px]">
@@ -259,6 +260,16 @@ export function ShopTrend() {
               <TrendCard key={p.id} p={p} />
             ))}
           </div>
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-white/25" />
+        <div className="absolute left-1/2 top-[min(180px,20vh)] w-[min(88%,340px)] -translate-x-1/2 rounded-[20px] border border-white/80 bg-white/90 px-6 py-6 text-center text-[#17191a] shadow-[0_12px_40px_rgba(0,0,0,.12)] backdrop-blur-md lg:top-1/2 lg:-translate-y-1/2" role="status">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mx-auto mb-3 h-7 w-7">
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" strokeLinecap="round" />
+          </svg>
+          <p className="text-[19px] font-medium">{lang === "en" ? "Under development" : "На доработке"}</p>
+          <p className="mt-1 text-[13px] text-[#17191a]/65">{lang === "en" ? "The collection will be available soon." : "Скоро здесь появится коллекция."}</p>
+        </div>
         </div>
       </div>
     </section>
