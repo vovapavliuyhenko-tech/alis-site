@@ -7,10 +7,7 @@
 //    сетка 2×2 товаров справа; при наведении фото товара сменяется вторым кадром.
 // Тексты — черновики на согласование с клиенткой, фото — временные.
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useLang } from "@/lib/i18n";
-import { PRODUCTS, fmtPrice } from "@/lib/products";
-import { useShop } from "@/lib/shop";
 
 type Loc = { ru: string; en: string };
 const CERTS = "/certificate";
@@ -172,104 +169,21 @@ export const ALT_PHOTO: Record<string, string> = {
 };
 export const NEW_IDS = new Set(["hoodie", "careset"]);
 
-// Карточка товара: при наведении — второй кадр и снизу выезжает белая кнопка «В корзину»
-// (на телефоне кнопка видна всегда). Нажатие — товар в корзину, кнопка на миг показывает «Добавлено».
-function TrendCard({ p }: { p: (typeof PRODUCTS)[number] }) {
-  const { lang } = useLang();
-  const shop = useShop();
-  const [added, setAdded] = useState(false);
-  const add = () => {
-    shop.add(p.id);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1600);
-  };
-  return (
-    <div className="r-reveal group relative flex aspect-[296/355] flex-col overflow-hidden rounded-[20px] bg-[#f6f4f1]">
-      <Link href={`/product/${p.id}`} aria-label={p.name[lang]} className="absolute inset-0 z-[1]" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.img} alt={p.name[lang]} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-in-out group-hover:opacity-0" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={ALT_PHOTO[p.id] || p.img} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
-      {NEW_IDS.has(p.id) && (
-        <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#17191a]">New</span>
-      )}
-      <div className="pointer-events-none relative mt-auto bg-gradient-to-t from-black/55 to-transparent px-3 pb-3 pt-12 text-white lg:px-4 lg:pb-4">
-        <div className="flex items-end justify-between gap-2 transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)] [@media(hover:hover)]:group-hover:-translate-y-[46px]">
-          <span className="text-[11px] uppercase leading-[1.3] tracking-[0.06em] lg:text-[12px]">{p.name[lang]}</span>
-          <span className="shrink-0 text-[11px] lg:text-[12px]">{fmtPrice(p.price)}</span>
-        </div>
-      </div>
-      <button
-        type="button"
-        onClick={add}
-        className="absolute inset-x-3 bottom-3 z-[2] flex h-[38px] items-center justify-center rounded-[10px] bg-white text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#17191a] transition-all duration-500 ease-[cubic-bezier(.22,.61,.36,1)] hover:bg-[#17191a] hover:text-white max-[1023px]:relative max-[1023px]:inset-auto max-[1023px]:mx-3 max-[1023px]:mb-3 [@media(hover:hover)]:translate-y-[140%] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 lg:inset-x-4 lg:bottom-4"
-      >
-        {added ? (lang === "en" ? "Added ✓︎" : "Добавлено ✓︎") : lang === "en" ? "Add to cart" : "В корзину"}
-      </button>
-    </div>
-  );
-}
 
 export function ShopTrend() {
   const { lang } = useLang();
-  const items = PRODUCTS.slice(0, 4);
   return (
     <section id="all" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        {/* Шапка блока: заголовок слева, «+» над товарами, «смотреть все» справа */}
-        <div className="mb-8 flex items-baseline justify-end lg:mb-10">
-          {/* Заголовок убран по просьбе заказчицы — оставлен только для поисковиков */}
-          <h2 className="sr-only">
-            {lang === "en" ? "Discover what’s new" : "Узнайте о последних новинках"}
-          </h2>
-          <div className="flex items-baseline justify-end">
-            <Link href="/shop/catalog" className="group inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.1em] text-[#17191a] transition-colors hover:text-[#46131E]">
-              {lang === "en" ? "View all" : "Смотреть все"}
-              <span className="inline-block transition-transform duration-300 group-hover:-rotate-45">→︎</span>
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative overflow-hidden rounded-[20px]">
-        <div inert aria-hidden="true" className="pointer-events-none grid grid-cols-1 gap-2 blur-[10px] lg:grid-cols-2 lg:gap-2">
-          {/* Большое фото: заголовок с кнопкой прижаты к низу экрана и «едут» за прокруткой, пока видна карточка (sticky bottom, как на dogguo).
-              overflow-clip, а не hidden — иначе sticky внутри не работает */}
-          <div className="relative min-h-[520px] overflow-clip rounded-[20px] lg:min-h-[720px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/alis/img_6011.jpg" alt={lang === "en" ? "New ÁLIS BEAUTY collection" : "Новая коллекция ÁLIS BEAUTY"} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/15 to-black/45" />
-            <div className="absolute inset-0 flex flex-col justify-end px-6 py-8 lg:px-10 lg:py-12">
-              <div className="sticky bottom-8 text-white lg:bottom-12">
-              <p className="max-w-[420px] font-serif-display text-[24px] uppercase leading-[1.15] tracking-[0.02em] lg:text-[32px]">
-                {lang === "en" ? "The ÁLIS BEAUTY collection" : "Коллекция ÁLIS BEAUTY"}
-              </p>
-              <Link
-                href="/shop/catalog?cat=new"
-                className="alis-pulse group mt-6 inline-flex items-center gap-2 rounded-xl border border-white/70 bg-white/15 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors duration-300 hover:bg-white hover:text-[#17191a]"
-              >
-                {lang === "en" ? "View the collection" : "Смотреть коллекцию"}
-                <span className="inline-block transition-transform duration-300 group-hover:-rotate-45">→︎</span>
-              </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Сетка 2×2 товаров: при наведении — второй кадр */}
-          <div className="grid grid-cols-2 gap-2">
-            {items.map((p) => (
-              <TrendCard key={p.id} p={p} />
-            ))}
-          </div>
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-white/25" />
-        <div className="absolute left-1/2 top-[min(180px,20vh)] w-[min(88%,340px)] -translate-x-1/2 rounded-[20px] border border-white/80 bg-white/90 px-6 py-6 text-center text-[#17191a] shadow-[0_12px_40px_rgba(0,0,0,.12)] backdrop-blur-md lg:top-1/2 lg:-translate-y-1/2" role="status">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mx-auto mb-3 h-7 w-7">
+        <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[20px] bg-[#f6f5f3] px-6 py-10 text-center text-[#17191a] sm:min-h-[260px]" role="status">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mb-4 h-7 w-7 text-[#17191a]/60">
             <rect x="5" y="10" width="14" height="11" rx="2" />
             <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" strokeLinecap="round" />
           </svg>
-          <p className="text-[19px] font-medium">{lang === "en" ? "Under development" : "На доработке"}</p>
-          <p className="mt-1 text-[13px] text-[#17191a]/65">{lang === "en" ? "The collection will be available soon." : "Скоро здесь появится коллекция."}</p>
-        </div>
+          <p className="text-[20px] font-medium">{lang === "en" ? "Shop updates" : "Новости магазина"}</p>
+          <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-[#17191a]/65">
+            {lang === "en" ? "The catalogue is being updated. Please check back soon." : "Каталог на доработке. Скоро здесь появятся новости."}
+          </p>
         </div>
       </div>
     </section>

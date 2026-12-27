@@ -4,7 +4,6 @@ import type { MetadataRoute } from "next";
 import { execSync } from "node:child_process";
 import { SITE_URL } from "@/lib/site";
 import { NEWS } from "@/lib/news";
-import { PRODUCTS } from "@/lib/products";
 
 function lastmod(file: string): Date {
   try {
@@ -24,7 +23,6 @@ const PAGES: { path: string; file: string }[] = [
   { path: "/loyalty", file: "src/app/loyalty/page.tsx" },
   { path: "/certificate", file: "src/app/certificate/page.tsx" },
   { path: "/shop", file: "src/app/shop/page.tsx" },
-  { path: "/shop/catalog", file: "src/components/shop/ShopCatalog.tsx" },
   { path: "/news", file: "src/lib/news.ts" },
   { path: "/cooperation", file: "src/app/cooperation/page.tsx" },
   { path: "/team", file: "src/app/team/page.tsx" },
@@ -36,10 +34,8 @@ const PAGES: { path: string; file: string }[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const news = lastmod("src/lib/news.ts");
-  const products = lastmod("src/lib/products.ts");
   return [
     ...PAGES.map((p) => ({ url: `${SITE_URL}${p.path === "/" ? "" : p.path}`, lastModified: lastmod(p.file) })),
     ...NEWS.map((n) => ({ url: `${SITE_URL}/news/${n.slug}`, lastModified: new Date(n.date) > news ? new Date(n.date) : news })),
-    ...PRODUCTS.map((p) => ({ url: `${SITE_URL}/product/${p.id}`, lastModified: products })),
   ];
 }

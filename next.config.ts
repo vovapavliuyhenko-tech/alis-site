@@ -9,6 +9,12 @@ const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
 const NOINDEX = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/shop/catalog/:path*", destination: "/shop", permanent: false },
+      { source: "/product/:path*", destination: "/shop", permanent: false },
+    ];
+  },
   async headers() {
     const rules: { source: string; has?: { type: "host"; value: string }[]; headers: { key: string; value: string }[] }[] = [
       // Фото и иконки из /public — долгий кэш (имена файлов при замене меняем)

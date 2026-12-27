@@ -47,6 +47,12 @@ export function ShopCategories() {
               </>
             );
             const cls = "group flex w-[40%] shrink-0 snap-start flex-col items-center rounded-[20px] border border-[#17191a]/[0.08] bg-white px-3 pb-4 pt-5 sm:w-[30%] lg:w-auto";
+            if (c.href === "/shop/catalog") return (
+              <div key={c.title.ru} aria-disabled="true" className={cls + " cursor-not-allowed opacity-45"}>
+                {inner}
+                <span className="mt-1 text-[10px] text-[#17191a]/60">{en ? "Under development" : "На доработке"}</span>
+              </div>
+            );
             return ext || c.href.startsWith("#") ? (
               <a key={c.title.ru} href={c.href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cls}>{inner}</a>
             ) : (
