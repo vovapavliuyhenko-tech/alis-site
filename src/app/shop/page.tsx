@@ -20,7 +20,7 @@ export default function ShopPage() {
   return (
     <main>
       <Header />
-      {/* Обложка — как на остальных страницах: одно фото, заголовок и кнопка «Смотреть каталог»
+      {/* Обложка — одно фото, заголовок и переход к конструктору бокса
           (прежний узкий баннер — ShopBanner в ShopIntro.tsx) */}
       <TeamIntro
         title={{
@@ -28,6 +28,7 @@ export default function ShopPage() {
           en: "The products ÁLIS BEAUTY specialists work with, plus merch and accessories",
         }}
         photo="/assets/alis/salon_cup_flatlay.jpg"
+        button={{ label: { ru: "Собрать подарочный бокс", en: "Build a gift box" }, href: "/shop#box" }}
       />
       <div id="hero-end" aria-hidden className="h-0" />
       <div className="relative z-10 bg-white page-end">
