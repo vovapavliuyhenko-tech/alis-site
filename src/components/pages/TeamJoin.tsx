@@ -12,7 +12,7 @@ type Loc = { ru: string; en: string };
 
 const MANAGER_WA = "https://wa.me/79888887728"; // «Получить подробные условия» — менеджер консьерж-сервиса
 
-const PEOPLE: { role: Loc; name: Loc; photo: string; bio: Loc }[] = [
+const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc }[] = [
   {
     role: { ru: "Директор консьерж-направления", en: "Head of the concierge service" },
     name: { ru: "Зера", en: "Zera" },
@@ -35,6 +35,7 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; bio: Loc }[] = [
     role: { ru: "Управляющая салона", en: "Salon manager" },
     name: { ru: "Ани Макунц", en: "Ani Makunts" },
     photo: "/assets/alis/team-zera.webp",
+    position: "50% 22%",
     bio: {
       ru: "Мой путь в индустрии красоты начался с профессии стилиста по волосам. Именно тогда я поняла, что красота — это не только результат, но и эмоции, атмосфера и впечатления, которые остаются после.\n\nСегодня я создаю эту атмосферу уже с другой стороны: объединяю людей, таланты и профессионализм, уделяя внимание каждой детали. Для меня важно чувствовать желания гостей, находить решения и создавать пространство, в которое хочется возвращаться.\n\nВедь за безупречным сервисом всегда стоит большая любовь к своему делу.",
       en: "My path in the beauty industry began as a hair stylist. That was when I realised beauty is not only the result, but also the emotions, atmosphere and impressions that stay with you.\n\nToday I create that atmosphere from another side: bringing people, talent and professionalism together, with care for every detail. It matters to me to understand our guests, find solutions and create a space they want to return to.\n\nBehind impeccable service there is always a deep love for the work.",
@@ -73,7 +74,8 @@ export function TeamPeople() {
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_14%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+                    style={{ objectPosition: p.position ?? "50% 14%" }}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                   />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                   <span className="pointer-events-none absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#17191a]/75 shadow-sm backdrop-blur-sm sm:right-5 sm:top-5 sm:text-[10px]">
