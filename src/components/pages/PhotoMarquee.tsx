@@ -16,21 +16,16 @@ const isVideo = (src: string) => /.(mp4|webm)$/i.test(src);
 
 // Карточка-раскрытие (галерея выездных событий): на фото — только город; по нажатию карточка плавно
 // расширяется вбок и рядом с фото появляются событие, рассказ и призыв к действию.
-function ExpandCard({ src, cap, back, hidden, moved, openCount }: { src: string; cap?: Loc; back: MarqueeBack; hidden?: boolean; moved: React.RefObject<boolean>; openCount: React.RefObject<number> }) {
+function ExpandCard({ src, cap, back, hidden, moved, open, onToggle }: { src: string; cap?: Loc; back: MarqueeBack; hidden?: boolean; moved: React.RefObject<boolean>; open: boolean; onToggle: () => void }) {
   const { lang } = useLang();
-  const [open, setOpen] = useState(false);
-  const toggle = () => {
-    openCount.current += open ? -1 : 1;
-    setOpen(!open);
-  };
   return (
     <li className="mr-2 shrink-0 lg:mr-3">
       <div
         tabIndex={hidden ? -1 : 0}
         role="button"
         aria-expanded={open}
-        onClick={() => { if (!moved.current) toggle(); }}
-        onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || (e.key === "Escape" && open))) { e.preventDefault(); toggle(); } }}
+        onClick={() => { if (!moved.current) onToggle(); }}
+        onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || (e.key === "Escape" && open))) { e.preventDefault(); onToggle(); } }}
         className={`group relative flex h-[300px] cursor-pointer overflow-hidden rounded-[20px] bg-[#f6f4f1] outline-none transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
       >
         {/* Фото */}
@@ -89,13 +84,14 @@ const ITEMS: MarqueeItem[] = [
   { src: "/assets/alis/work_nails_bag.jpg", cap: { ru: "Маникюр", en: "Manicure" } },
 ];
 
-function Track({ items, hidden = false, moved, openCount }: { items: MarqueeItem[]; hidden?: boolean; moved: React.RefObject<boolean>; openCount: React.RefObject<number> }) {
+function Track({ items, hidden = false, moved, openCard, onToggle }: { items: MarqueeItem[]; hidden?: boolean; moved: React.RefObject<boolean>; openCard: string | null; onToggle: (id: string) => void }) {
   const { lang } = useLang();
   return (
     <ul aria-hidden={hidden} className="flex shrink-0">
       {items.map((it, i) => {
         const { src, cap, href, back } = typeof it === "string" ? { src: it, cap: undefined, href: undefined, back: undefined } : it;
-        if (back) return <ExpandCard key={i} src={src} cap={cap} back={back} hidden={hidden} moved={moved} openCount={openCount} />;
+        const cardId = `${hidden ? "repeat" : "original"}-${i}`;
+        if (back) return <ExpandCard key={i} src={src} cap={cap} back={back} hidden={hidden} moved={moved} open={openCard === cardId} onToggle={() => onToggle(cardId)} />;
         const alt = hidden ? "" : cap ? `${cap[lang]} — ÁLIS BEAUTY` : lang === "en" ? `ÁLIS BEAUTY — photo ${i + 1}` : `ÁLIS BEAUTY — фото ${i + 1}`;
         const inner = (
           <>
@@ -154,7 +150,13 @@ export default function PhotoMarquee({
   const moved = useRef(false);
   const pos = useRef(0);
   const paused = useRef(false);
-  const openCount = useRef(0);
+  const [openCard, setOpenCard] = useState<string | null>(null);
+  const openCardRef = useRef<string | null>(null);
+  const toggleCard = (id: string) => {
+    const next = openCardRef.current === id ? null : id;
+    openCardRef.current = next;
+    setOpenCard(next);
+  };
   const hasFlip = items.some((it) => typeof it !== "string" && !!it.back);
 
   useEffect(() => {
@@ -183,7 +185,7 @@ export default function PhotoMarquee({
       // Дробная позиция копится отдельно: scrollLeft на телефонах округляется до целых — отсюда были рывки
       // Если ленту прокрутили трекпадом/колесом — подхватываем её положение
       if (drag.current.active || Math.abs(el.scrollLeft - last) > 1.5) pos.current = el.scrollLeft;
-      if (!drag.current.active && !paused.current && openCount.current <= 0) pos.current += 0.9;
+      if (!drag.current.active && !paused.current && !openCardRef.current) pos.current += 0.9;
       // бесшовная петля
       if (pos.current >= half) pos.current -= half;
       else if (pos.current < 0) pos.current += half;
@@ -254,8 +256,8 @@ export default function PhotoMarquee({
         onMouseLeave={() => { paused.current = false; }}
         className="flex cursor-grab overflow-x-auto overscroll-x-contain overflow-y-hidden [-ms-overflow-style:none] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
       >
-        <Track items={items} moved={moved} openCount={openCount} />
-        <Track items={items} hidden moved={moved} openCount={openCount} />
+        <Track items={items} moved={moved} openCard={openCard} onToggle={toggleCard} />
+        <Track items={items} hidden moved={moved} openCard={openCard} onToggle={toggleCard} />
       </div>
 
       {/* Полоса прогресса под фото */}
