@@ -26,7 +26,7 @@ function ExpandCard({ src, cap, back, hidden, moved, open, onToggle }: { src: st
         aria-expanded={open}
         onClick={() => { if (!moved.current) onToggle(); }}
         onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || (e.key === "Escape" && open))) { e.preventDefault(); onToggle(); } }}
-        className={`group relative flex h-[300px] cursor-pointer overflow-hidden rounded-[20px] bg-[#f6f4f1] outline-none transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
+        className={`group relative flex h-[300px] cursor-pointer overflow-hidden rounded-[20px] bg-white outline-none transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
       >
         {/* Фото */}
         <div className={`relative h-full shrink-0 overflow-hidden rounded-[20px] transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none sm:w-[285px] lg:w-[405px] ${open ? "w-[min(36vw,180px)]" : "w-[225px]"}`}>
