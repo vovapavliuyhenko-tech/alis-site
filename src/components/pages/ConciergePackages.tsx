@@ -139,7 +139,7 @@ export default function ConciergePackages() {
 
           <div key={cur} className="relative flex h-full min-h-[inherit] flex-col justify-between p-6 sm:p-9 lg:p-10">
             <div className="max-w-[42ch] animate-[pk-in_.25s_ease-out_both]" aria-live="polite">
-              <p className="!text-[15px] leading-snug sm:!text-[18px]">{p.summary[lang]}</p>
+              <p className="max-w-[46ch] !text-[13px] !font-normal !leading-[1.5] sm:!text-[15px]">{p.summary[lang]}</p>
               <p className="mt-2 font-medium">{p.price[lang]}</p>
               <button type="button" aria-haspopup="dialog" aria-controls="package-info"
                 onClick={() => { dialog.current?.showModal(); dialog.current?.scrollTo(0, 0); }}
