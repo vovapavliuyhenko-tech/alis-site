@@ -37,14 +37,14 @@ export default function HairCarePrompt() {
   }, []);
 
   return (
-    <section id="hair-care" className="bg-white py-4 sm:py-6">
+    <section id="hair-care" className="bg-white pt-6 sm:pt-8">
       <div className="mx-auto w-[96%] max-w-[1760px]">
         <button
           type="button"
           onClick={openQuiz}
           aria-haspopup="dialog"
           aria-controls="hair-care-dialog"
-          className="group flex w-full items-center justify-between gap-4 rounded-[14px] border border-[#17191a] bg-[#17191a] px-5 py-4 text-left text-[11px] uppercase tracking-[0.16em] text-white transition-colors duration-500 hover:bg-white hover:text-[#17191a] focus-visible:bg-white focus-visible:text-[#17191a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191a] sm:px-7 sm:py-5 sm:text-[12px]"
+          className="group flex w-full items-center justify-between gap-4 rounded-[14px] border border-[#17191a] bg-[#17191a] action-pad text-left text-[11px] uppercase tracking-[0.16em] text-white transition-colors duration-500 hover:bg-white hover:text-[#17191a] focus-visible:bg-white focus-visible:text-[#17191a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191a] sm:text-[12px]"
         >
           <span>{en ? "Find your hair care in 30 seconds" : "Подобрать уход за волосами за 30 секунд"}</span>
           <span aria-hidden className="shrink-0 text-[15px] transition-transform duration-500 group-hover:translate-x-1.5">→︎</span>

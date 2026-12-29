@@ -49,7 +49,7 @@ export default function JoinQuiz() {
           <div className="mt-7 hidden flex-col lg:flex">
             <div className="grid grid-cols-2 gap-2">
               {tiles.map((x) => (
-                <div key={x.key} className={`rounded-[14px] px-4 py-2.5 transition-colors duration-500 ${x.wide ? "col-span-2" : ""} ${x.v ? "bg-[#f6f4f1]" : "bg-[#f6f4f1]/55"}`}>
+                <div key={x.key} className={`rounded-[14px] px-4 py-3 transition-colors duration-500 ${x.wide ? "col-span-2" : ""} ${x.v ? "bg-[#f6f4f1]" : "bg-[#f6f4f1]/55"}`}>
                   <span className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{x.label}</span>
                   <p className="mt-1 overflow-hidden font-display text-[16px] tracking-[0.02em]">
                     <span key={x.v || "—"} className={`block ${x.v ? "animate-[join-val_.55s_cubic-bezier(.2,.8,.2,1)] text-[#17191a]" : "text-[#17191a]/20"}`}>{x.v || "—"}</span>

@@ -33,7 +33,7 @@ export default function ServiceCards({
   return (
     <section className={ground === "cream" ? "bg-[#f7f3ed] py-24 lg:py-28" : "bg-white py-24 lg:py-28"}>
       <div className="mx-auto w-[92%] max-w-[1200px]">
-        <div className="mb-12 text-center lg:mb-16">
+        <div className="section-heading text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#17191a]/10 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#17191a]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#17191a]" />
             {eyebrow[lang]}

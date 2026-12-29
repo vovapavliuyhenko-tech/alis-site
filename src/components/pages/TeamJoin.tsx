@@ -78,7 +78,7 @@ export function TeamPeople() {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                   />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                  <span className="pointer-events-none absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#17191a]/75 shadow-sm backdrop-blur-sm sm:right-5 sm:top-5 sm:text-[10px]">
+                  <span className="pointer-events-none absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#17191a]/75 shadow-sm backdrop-blur-sm sm:right-5 sm:top-5 sm:text-[10px]">
                     <span aria-hidden className="text-[13px] leading-none">↻</span>
                     <span className="hidden [@media(hover:hover)]:inline">{en ? "Hover" : "Наведите"}</span>
                     <span className="inline [@media(hover:hover)]:hidden">{en ? "Tap" : "Нажмите"}</span>
@@ -143,10 +143,10 @@ export function JoinInternational() {
         ))}
       </ul>
       <div className="mt-6 grid w-full max-w-[460px] gap-2 self-center sm:grid-cols-2 md:self-start">
-        <a href="#join" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-3.5">
+        <a href="#join" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4">
           {en ? "Fill in the form" : "Заполнить анкету"}
         </a>
-        <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-3.5">
+        <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-4">
           {en ? "Get full terms" : "Получить подробные условия"}
         </a>
       </div>
@@ -180,7 +180,7 @@ export function JoinSteps() {
   return (
     <section id="steps" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <h2 className="r-reveal mb-10 text-center text-[#17191a] lg:mb-14">{en ? "How to join?" : "Как присоединиться?"}</h2>
+        <h2 className="section-heading r-reveal text-center text-[#17191a]">{en ? "How to join?" : "Как присоединиться?"}</h2>
         <ol className="grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4 lg:gap-4">
           {STEPS.map((s, i) => (
             <li
@@ -194,7 +194,7 @@ export function JoinSteps() {
           ))}
         </ol>
         <div className="mt-6 flex justify-center">
-          <a href="#join" className="flex w-full max-w-[340px] items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em]">
+          <a href="#join" className="flex w-full max-w-[340px] items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4 sm:text-[12px] sm:tracking-[0.16em]">
             {en ? "Apply" : "Подать заявку"}
           </a>
         </div>
@@ -209,10 +209,10 @@ export function JoinButtons() {
   const en = lang === "en";
   return (
     <div className="mx-auto mt-6 grid w-[96%] max-w-[760px] gap-2 sm:grid-cols-2 sm:gap-3">
-      <a href="#join" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-3.5 sm:text-[12px]">
+      <a href="#join" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4 sm:text-[12px]">
         {en ? "Fill in the form" : "Заполнить анкету"}
       </a>
-      <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-3.5 sm:text-[12px]">
+      <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-4 sm:text-[12px]">
         {en ? "Get full terms" : "Получить подробные условия"}
       </a>
     </div>

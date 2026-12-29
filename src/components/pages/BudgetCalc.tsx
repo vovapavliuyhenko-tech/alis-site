@@ -50,7 +50,7 @@ function pickPack(a: Record<string, string[]>): string {
 function ManagerNote({ en }: { en: boolean }) {
   return (
     <p className="flex items-start gap-3 rounded-[14px] border border-[#17191a]/10 bg-[#f6f4f1] px-4 py-3.5 text-[13px] leading-[1.5] text-[#17191a] sm:text-[14px]">
-      <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#17191a]" />
+      <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#17191a]" />
       <span>{en ? "Our manager will contact you after you submit your request to clarify the event details." : "Менеджер свяжется с вами после отправки заявки и уточнит детали выезда."}</span>
     </p>
   );
@@ -115,7 +115,7 @@ export default function BudgetCalc() {
 
   const q = QS[step];
   const pack = pickPack(ans);
-  const btn = "flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em]";
+  const btn = "flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white sm:py-4 sm:text-[12px] sm:tracking-[0.16em]";
   const field = "h-[46px] w-full rounded-[14px] bg-[#f6f4f1] px-4 focus:ring-1 focus:ring-[#17191a]/25 text-[13px] text-[#17191a] outline-none placeholder:text-[#17191a]/35 sm:h-[48px] sm:rounded-[16px] sm:px-5 sm:text-[15px] autofill:shadow-[inset_0_0_0_1000px_#fff] autofill:[-webkit-text-fill-color:#17191a]";
   const link = "text-[11px] uppercase tracking-[0.14em] text-[#17191a]/55 transition-colors hover:text-[#17191a] disabled:opacity-35";
 
@@ -137,7 +137,7 @@ export default function BudgetCalc() {
                 type="button"
                 onClick={() => setMode(id)}
                 aria-pressed={mode === id}
-                className={`relative z-10 rounded-full px-4 py-2.5 text-[10.5px] uppercase tracking-[0.12em] transition-colors duration-500 sm:px-8 sm:text-[12px] ${mode === id ? "text-white" : "text-[#17191a]/60 hover:text-[#17191a]"}`}
+                className={`relative z-10 rounded-full px-4 py-3 text-[10.5px] uppercase tracking-[0.12em] transition-colors duration-500 sm:px-8 sm:text-[12px] ${mode === id ? "text-white" : "text-[#17191a]/60 hover:text-[#17191a]"}`}
               >
                 {label}
               </button>
@@ -167,7 +167,7 @@ export default function BudgetCalc() {
                 return (
                   <div
                     key={row.key}
-                    className={`rounded-[14px] border px-4 py-2.5 transition-colors duration-500 ${row.key === "services" ? "col-span-2" : ""} ${
+                    className={`rounded-[14px] border px-4 py-3 transition-colors duration-500 ${row.key === "services" ? "col-span-2" : ""} ${
                       filled ? "border-transparent bg-[#f6f4f1]" : "border-transparent bg-[#f6f4f1]/55"
                     }`}
                   >

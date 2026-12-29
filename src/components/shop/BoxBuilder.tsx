@@ -62,7 +62,7 @@ export default function BoxBuilder() {
   return (
     <section id="box" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <div className="mb-8 text-center lg:mb-12">
+        <div className="section-heading text-center">
           <h2 className="text-[#17191a]">{lang === "en" ? "Build your gift box" : "Соберите подарочный бокс"}</h2>
           <p className="mx-auto mt-3 max-w-[60ch] !text-[12.5px] leading-[1.6] text-[#17191a]/60 sm:!text-[14px]">
             {T("Выберите размер, цвет и наполнение бокса, затем добавьте его в корзину для оформления заказа.", "Choose the size, colour and contents, then add your box to the cart to check out.")}
@@ -84,7 +84,7 @@ export default function BoxBuilder() {
             </div>
             {/* Выбранное наполнение — мини-фото под коробкой (нажатие убирает) */}
             {opened && (
-              <div className="mt-3 flex max-w-[220px] flex-wrap justify-center gap-1.5 sm:mt-4 sm:max-w-[440px] sm:gap-2">
+              <div className="mt-3 flex max-w-[220px] flex-wrap justify-center gap-2 sm:mt-4 sm:max-w-[440px] sm:gap-2">
                 {items.map((it) => {
                   const p = ALL.find((x) => x.name === it);
                   return (
@@ -157,11 +157,11 @@ export default function BoxBuilder() {
                     </span>
                   </div>
                   {/* Вкладки-«таблетки» с числом выбранного в каждой */}
-                  <div className="-mx-1 mt-4 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {GROUPS.map((g, i) => {
                       const n = g.items.filter((p) => items.includes(p.name)).length;
                       return (
-                        <button key={g.title} type="button" onClick={() => setGroup(i)} className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] transition-colors duration-300 sm:px-3.5 sm:py-2 sm:text-[12px] ${group === i ? "bg-[#17191a] text-white" : "bg-[#f6f4f1] text-[#17191a]/70 hover:text-[#17191a]"}`}>
+                        <button key={g.title} type="button" onClick={() => setGroup(i)} className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-[11px] transition-colors duration-300 sm:px-3.5 sm:py-2 sm:text-[12px] ${group === i ? "bg-[#17191a] text-white" : "bg-[#f6f4f1] text-[#17191a]/70 hover:text-[#17191a]"}`}>
                           {tr(g.title)}
                           {n > 0 && <span className={`flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] tabular-nums ${group === i ? "bg-white text-[#17191a]" : "bg-[#17191a] text-white"}`}>{n}</span>}
                         </button>
@@ -190,7 +190,7 @@ export default function BoxBuilder() {
                               </span>
                             </span>
                             <span className="mt-2 line-clamp-2 min-h-[2.6em] text-[10.5px] leading-[1.3] text-[#17191a] sm:text-[11.5px]">{p.name}</span>
-                            {p.price ? <span className="mt-0.5 text-[10.5px] tabular-nums text-[#17191a]/55 sm:text-[11.5px]">{p.price.toLocaleString("ru-RU")} ₽</span> : null}
+                            {p.price ? <span className="mt-1 text-[10.5px] tabular-nums text-[#17191a]/55 sm:text-[11.5px]">{p.price.toLocaleString("ru-RU")} ₽</span> : null}
                           </button>
                         );
                       })}
@@ -217,7 +217,7 @@ export default function BoxBuilder() {
                       {T("Назад", "Back")}
                     </button>
                   )}
-                  <button type="button" onClick={next} className="rounded-full bg-[#17191a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-opacity sm:px-8 sm:py-3.5 sm:text-[11.5px]">
+                  <button type="button" onClick={next} className="rounded-full bg-[#17191a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-opacity sm:px-8 sm:py-4 sm:text-[11.5px]">
                     {step === 2 ? T("Добавить в корзину", "Add to cart") : T("Далее", "Next")}
                   </button>
                 </div>

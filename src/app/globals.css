@@ -63,13 +63,19 @@ html { scrollbar-color: var(--wine) #ffffff; scrollbar-width: thin; }
 /* Единый заголовочный шрифт (Forum) — тот же, что у .font-display */
 .font-serif-display { font-family: var(--font-heading), Georgia, 'Times New Roman', serif; }
 
-/* ===== Единый вертикальный ритм между блоками по всему сайту (как на главной) =====
-   Меняешь ритм всего сайта здесь, в одном месте. */
-/* Ритм как на странице магазина: отступ сверху у каждого блока (178px на 1440, меньше
-   на узких), снизу — у обёртки страницы (.page-end). Смежные блоки не удваивают промежуток. */
-.section-y { padding-top: clamp(56px, 8vw, 120px); padding-bottom: 0; }
-.page-end { padding-bottom: clamp(56px, 8vw, 120px); }
-.gap-top { margin-top: clamp(56px, 8vw, 120px); }
+/* Между разделами оставляем втрое больше места, чем после заголовка. */
+:root { --group-space: 24px; --section-space: calc(3 * var(--group-space)); }
+@media (min-width: 640px) { :root { --group-space: 32px; } }
+@media (min-width: 1280px) { :root { --group-space: 40px; } }
+
+.section-y { padding-top: var(--section-space); padding-bottom: 0; }
+.page-end { padding-bottom: var(--section-space); }
+.gap-top { margin-top: var(--section-space); }
+.section-heading { margin-bottom: var(--group-space); }
+.section-heading > h2 + p { margin-top: 12px; }
+
+.action-pad { padding: 12px 24px; }
+@media (min-width: 640px) { .action-pad { padding: 16px 32px; } }
 
 /* Аккуратные переносы: меньше «сирот» и висячих коротких слов в конце строки */
 h1, h2, h3, h4, p, li, blockquote, figcaption { text-wrap: pretty; }
@@ -160,14 +166,14 @@ html.has-custom-cursor * { cursor: none !important; }
 /* ===== Типографика юридических страниц (политика, оферта, cookie) ===== */
 .legal-prose { color: #17191a; font-size: 15px; line-height: 1.75; }
 .legal-prose h2 {
-  margin: 2.2rem 0 0.9rem;
+  margin: 32px 0 12px;
   font-family: var(--font-heading), Georgia, serif;
   font-size: 22px;
   line-height: 1.25;
   color: var(--wine);
 }
 .legal-prose h3 {
-  margin: 1.6rem 0 0.6rem;
+  margin: 24px 0 8px;
   font-size: 16px;
   font-weight: 600;
   color: #17191a;
@@ -340,7 +346,7 @@ html.menu-open .booking-fab { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .alis-drawer, .alis-drawer-fade { animation: none; } }
 
 /* ===== Подпись блока «[ … ]» (BlockLabel): забирает верхний отступ следующего блока ===== */
-.block-label { padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(20px, 2.4vw, 36px); }
+.block-label { padding-top: var(--section-space); padding-bottom: var(--group-space); }
 .block-label + .section-y { padding-top: 0; }
 
 /* ===== Обложки: кинематографичное появление и «живое фото» (HeroFX) ===== */

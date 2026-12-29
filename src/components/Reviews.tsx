@@ -266,7 +266,7 @@ export default function Reviews({ title }: { title?: Loc } = {}) {
     <section id="reviews" className="overflow-hidden bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
         {/* Заголовок */}
-        <div className="r-reveal mb-8 flex flex-col items-center text-center sm:mb-14 lg:mb-20">
+        <div className="section-heading r-reveal flex flex-col items-center text-center">
           <h2 className="font-display text-[22px] font-normal uppercase tracking-[0.02em] leading-[1.2] text-[#17191a] lg:text-[28px]">
             {title ? title[lang] : lang === "en" ? "Read reviews or leave your own" : "Читайте отзывы или оставляйте свой"}
           </h2>

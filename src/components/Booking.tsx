@@ -303,7 +303,7 @@ export default function Booking() {
 
       <div className="relative mx-auto w-[94%] max-w-[1080px]">
         {/* Заголовок */}
-        <div className="mb-12 text-center">
+        <div className="section-heading text-center">
           <span className="inline-block rounded-full bg-[#17191a] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#f4efe6]">
             {ui.eyebrow}
           </span>

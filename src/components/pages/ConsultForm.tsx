@@ -101,7 +101,7 @@ export default function ConsultForm() {
                 </div>
 
                 <label className="flex items-start gap-3 text-[12.5px] leading-relaxed text-[#17191a]/60">
-                  <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setErr(false); }} className="mt-0.5 h-4 w-4 shrink-0 accent-[#17191a]" />
+                  <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setErr(false); }} className="mt-1 h-4 w-4 shrink-0 accent-[#17191a]" />
                   <span>
                     {t("Согласен на обработку данных и ", "I agree to data processing and the ")}
                     <a href="/policy" className="text-[#17191a] underline underline-offset-2">{t("политику конфиденциальности", "privacy policy")}</a>

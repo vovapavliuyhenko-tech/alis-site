@@ -42,7 +42,7 @@ export default function JoinSection({
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {bullets.map((b) => (
               <li key={b.ru} className={`flex items-start gap-3 text-[14px] leading-snug ${dark ? "text-[#f4efe6]/90" : "text-[#2a2320]/85"}`}>
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#17191a]">
+                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#17191a]">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f4efe6" strokeWidth="2.5"><path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </span>
                 {b[lang]}
@@ -55,7 +55,7 @@ export default function JoinSection({
               href={IG}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] transition-transform duration-300 hover:scale-[1.02] ${dark ? "bg-[#f4efe6] text-[#17191a]" : "bg-[#17191a] text-[#f4efe6]"}`}
+              className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13px] font-medium uppercase tracking-[0.1em] transition-transform duration-300 hover:scale-[1.02] ${dark ? "bg-[#f4efe6] text-[#17191a]" : "bg-[#17191a] text-[#f4efe6]"}`}
             >
               {t("Написать нам", "Message us")}
             </a>

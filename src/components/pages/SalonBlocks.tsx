@@ -46,7 +46,7 @@ export function SalonBonusStrip() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="flex w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-5 py-3 text-[10.5px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] md:w-auto sm:text-[11.5px]"
+            className="flex w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-6 py-3 text-[10.5px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] md:w-auto sm:text-[11.5px]"
           >
             {en ? "Invite a friend and get a bonus" : "Пригласить подругу и получить бонус"}
           </button>
@@ -79,7 +79,7 @@ export function SalonBonusStrip() {
                     {en ? "Get my bonuses" : "Забрать бонусы"}
                   </button>
                 </div>
-                <label className="mt-3 flex cursor-pointer items-center justify-center gap-2.5 md:justify-start md:pl-1">
+                <label className="mt-3 flex cursor-pointer items-center justify-center gap-3 md:justify-start md:pl-1">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="h-4 w-4 shrink-0 cursor-pointer accent-[#17191a]" />
                   <span className="whitespace-nowrap text-[clamp(10px,2.8vw,11px)] text-[#17191a]/50">
                     {en ? "I agree to the processing of my " : "Даю согласие на обработку "}
@@ -110,7 +110,7 @@ export function PopularServices() {
   return (
     <section id="popular" className="scroll-mt-24 overflow-hidden bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <h2 className="r-reveal mb-10 text-center text-[#17191a] lg:mb-14">{en ? "Popular treatments" : "Популярные процедуры"}</h2>
+        <h2 className="section-heading r-reveal text-center text-[#17191a]">{en ? "Popular treatments" : "Популярные процедуры"}</h2>
         {/* Лента: на телефоне листается вбок, на компьютере — 5 в ряд */}
         <div className="-mx-[2%] flex snap-x snap-mandatory gap-2 overflow-x-auto px-[2%] pb-2 [scrollbar-width:none] sm:gap-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0 lg:gap-4">
           {POPULAR.map((s, i) => (
@@ -125,7 +125,7 @@ export function PopularServices() {
                 href={YCLIENTS}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-center rounded-[12px] border border-[#17191a]/20 py-2.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] hover:bg-[#17191a] hover:text-white sm:text-[11px]"
+                className="mt-3 flex items-center justify-center rounded-[12px] border border-[#17191a]/20 py-3 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] hover:bg-[#17191a] hover:text-white sm:text-[11px]"
               >
                 {en ? "Book" : "Записаться"}
               </a>
@@ -144,7 +144,7 @@ export function SalonReviews() {
   return (
     <section id="reviews" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <h2 className="r-reveal mb-10 text-center text-[#17191a] lg:mb-14">{en ? "Reviews" : "Отзывы"}</h2>
+        <h2 className="section-heading r-reveal text-center text-[#17191a]">{en ? "Reviews" : "Отзывы"}</h2>
         <div className="grid gap-2 sm:gap-3 md:grid-cols-3 lg:gap-4">
           {REVIEWS.slice(0, 3).map((r, i) => (
             <figure key={r.name.ru} className="r-reveal flex flex-col justify-between rounded-[20px] border border-[#17191a]/12 bg-white p-5 sm:p-7" style={{ transitionDelay: `${i * 0.1}s` }}>
@@ -154,14 +154,14 @@ export function SalonReviews() {
               </div>
               <figcaption className="mt-5 border-t border-[#17191a]/10 pt-4">
                 <span className="block font-display text-[13px] uppercase tracking-[0.04em] text-[#17191a] sm:text-[14px]">{r.name[lang]}</span>
-                <span className="mt-0.5 block text-[11px] text-[#17191a]/50 sm:text-[12px]">{r.role[lang]}</span>
+                <span className="mt-1 block text-[11px] text-[#17191a]/50 sm:text-[12px]">{r.role[lang]}</span>
               </figcaption>
             </figure>
           ))}
         </div>
         <div className="mt-6 flex justify-center">
           {/* TODO: ссылку на площадку отзывов (Яндекс/2ГИС) пришлёт заказчица — пока к администратору */}
-          <a href={SALON_ADMIN_WA} target="_blank" rel="noopener noreferrer" className="flex w-full max-w-[360px] items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-3.5 sm:text-[12px]">
+          <a href={SALON_ADMIN_WA} target="_blank" rel="noopener noreferrer" className="flex w-full max-w-[360px] items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4 sm:text-[12px]">
             {en ? "Leave your review" : "Оставить свой отзыв о визите"}
           </a>
         </div>

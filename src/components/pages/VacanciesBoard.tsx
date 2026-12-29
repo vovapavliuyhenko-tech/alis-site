@@ -69,7 +69,7 @@ export default function VacanciesBoard({ only }: { only?: Dir } = {}) {
                 type="button"
                 onClick={() => { setDir(t.id); setOpen(null); }}
                 aria-pressed={dir === t.id}
-                className={`relative z-10 rounded-full px-5 py-2.5 text-[11px] uppercase tracking-[0.12em] transition-colors duration-500 sm:px-8 sm:text-[12px] ${dir === t.id ? "text-white" : "text-[#17191a]/60 hover:text-[#17191a]"}`}
+                className={`relative z-10 rounded-full px-5 py-3 text-[11px] uppercase tracking-[0.12em] transition-colors duration-500 sm:px-8 sm:text-[12px] ${dir === t.id ? "text-white" : "text-[#17191a]/60 hover:text-[#17191a]"}`}
               >
                 {t.label}
               </button>
@@ -216,7 +216,7 @@ function ApplyForm({ dir, lang }: { dir: Dir; lang: "ru" | "en" }) {
                     const bad = tried && f.required && !filled(f);
                     const wide = f.type === "textarea" || f.type === "multi" || !!f.note || f.label.length > 60;
                     return (
-                      <label key={f.key} id={`f-${f.key}`} className={`flex flex-col gap-1.5 ${wide ? "md:col-span-2" : ""}`}>
+                      <label key={f.key} id={`f-${f.key}`} className={`flex flex-col gap-2 ${wide ? "md:col-span-2" : ""}`}>
                         <span className={`text-[11.5px] leading-[1.4] sm:text-[12.5px] ${bad ? "text-[#b42318]" : "text-[#17191a]/70"}`}>
                           {f.label}{f.required ? " *" : ""}
                         </span>
@@ -227,7 +227,7 @@ function ApplyForm({ dir, lang }: { dir: Dir; lang: "ru" | "en" }) {
                         ) : f.type === "select" ? (
                           <div className="flex flex-wrap gap-2">
                             {f.options!.map((o) => (
-                              <button key={o} type="button" onClick={() => setV({ ...v, [f.key]: o })} className={`rounded-[12px] border px-3.5 py-2.5 text-[12px] transition-colors sm:text-[13px] ${v[f.key] === o ? "border-[#17191a] bg-[#17191a] text-white" : "border-transparent bg-[#f6f4f1] text-[#17191a] hover:border-[#17191a]/30"}`}>
+                              <button key={o} type="button" onClick={() => setV({ ...v, [f.key]: o })} className={`rounded-[12px] border px-3.5 py-3 text-[12px] transition-colors sm:text-[13px] ${v[f.key] === o ? "border-[#17191a] bg-[#17191a] text-white" : "border-transparent bg-[#f6f4f1] text-[#17191a] hover:border-[#17191a]/30"}`}>
                                 {o}
                               </button>
                             ))}
@@ -238,7 +238,7 @@ function ApplyForm({ dir, lang }: { dir: Dir; lang: "ru" | "en" }) {
                               const cur = (v[f.key] as string[]) || [];
                               const on = cur.includes(o);
                               return (
-                                <button key={o} type="button" onClick={() => setV({ ...v, [f.key]: on ? cur.filter((x) => x !== o) : [...cur, o] })} className={`rounded-[12px] border px-3.5 py-2.5 text-[12px] transition-colors sm:text-[13px] ${on ? "border-[#17191a] bg-[#17191a] text-white" : "border-transparent bg-[#f6f4f1] text-[#17191a] hover:border-[#17191a]/30"}`}>
+                                <button key={o} type="button" onClick={() => setV({ ...v, [f.key]: on ? cur.filter((x) => x !== o) : [...cur, o] })} className={`rounded-[12px] border px-3.5 py-3 text-[12px] transition-colors sm:text-[13px] ${on ? "border-[#17191a] bg-[#17191a] text-white" : "border-transparent bg-[#f6f4f1] text-[#17191a] hover:border-[#17191a]/30"}`}>
                                   {o}
                                 </button>
                               );
@@ -257,7 +257,7 @@ function ApplyForm({ dir, lang }: { dir: Dir; lang: "ru" | "en" }) {
           </div>
 
           <label className="mt-8 flex cursor-pointer items-start gap-2.5">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#17191a]" />
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#17191a]" />
             <span className={`text-[12px] sm:text-[13px] ${tried && !consent ? "text-[#b42318]" : "text-[#17191a]/60"}`}>
               Даю согласие на обработку <a href="/policy" className="underline underline-offset-2">персональных данных</a> *
             </span>

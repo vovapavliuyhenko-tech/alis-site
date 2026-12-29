@@ -95,7 +95,7 @@ export default function ConciergePackages() {
 
         {/* Слева: список тарифов — белая карточка с тенью; тариф выбирается нажатием,
             выбранный — тёмная плашка */}
-        <div className="r-reveal flex flex-col gap-1.5 rounded-[28px] border border-[#17191a]/[0.06] bg-white p-3 sm:p-4 lg:p-5">
+        <div className="r-reveal flex flex-col gap-2 rounded-[28px] border border-[#17191a]/[0.06] bg-white p-3 sm:p-4 lg:p-5">
           {PACKS.map((x, i) => {
             const on = i === cur;
             return (
@@ -104,7 +104,7 @@ export default function ConciergePackages() {
                 type="button"
                 onClick={() => setCur(i)}
                 aria-pressed={on}
-                className={`group flex w-full flex-1 items-center justify-between gap-6 rounded-[20px] px-5 py-5 text-left outline-none transition-colors duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-[#17191a]/30 sm:px-7 sm:py-6 lg:px-8 ${
+                className={`group flex w-full flex-1 items-center justify-between gap-6 rounded-[16px] sm:rounded-[12px] lg:rounded-[8px] px-5 py-4 text-left outline-none transition-colors duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-[#17191a]/30 sm:px-7 sm:py-6 lg:px-8 ${
                   on ? "bg-[#17191a] text-white" : "bg-white text-[#17191a] hover:bg-[#f6f4f1]"
                 }`}
               >
@@ -112,7 +112,7 @@ export default function ConciergePackages() {
                   <span className={`block font-display text-[22px] uppercase leading-none tracking-[0.05em] transition-colors duration-500 sm:text-[28px] lg:text-[clamp(24px,2.1vw,36px)] ${on ? "text-white" : "text-[#17191a]/35 group-hover:text-[#17191a]/70"}`}>
                     {x.name}
                   </span>
-                  <span className={`mt-1.5 block text-[11.5px] leading-[1.45] transition-colors duration-500 sm:text-[13px] ${on ? "text-white/70" : "text-[#17191a]/45"}`}>{x.who[lang]}</span>
+                  <span className={`mt-2 block text-[11.5px] leading-[1.45] transition-colors duration-500 sm:text-[13px] ${on ? "text-white/70" : "text-[#17191a]/45"}`}>{x.who[lang]}</span>
                 </span>
                 <span aria-hidden className={`shrink-0 text-[18px] transition-all duration-500 ease-[cubic-bezier(.22,.61,.36,1)] ${on ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0 group-hover:translate-x-0 group-hover:opacity-40"}`}>→︎</span>
               </button>
@@ -148,11 +148,11 @@ export default function ConciergePackages() {
               </button>
             </div>
 
-            <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-2 sm:gap-3">
-              <a href={en ? "/docs/alis-beauty-proposal-en.pdf" : "/docs/alis-beauty-kp.pdf"} target="_blank" rel="noopener noreferrer" aria-label={en ? "Download the B2B commercial proposal" : "Скачать коммерческое предложение B2B"} className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-white bg-white px-3 py-2 text-center text-[13px] font-medium leading-tight text-[#17191a] transition-colors duration-300 hover:bg-transparent hover:text-white sm:min-h-12 sm:text-[14px]">
+            <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-2 sm:gap-3">
+              <a href={en ? "/docs/alis-beauty-proposal-en.pdf" : "/docs/alis-beauty-kp.pdf"} target="_blank" rel="noopener noreferrer" aria-label={en ? "Download the B2B commercial proposal" : "Скачать коммерческое предложение B2B"} className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-white bg-white px-6 py-3 text-center text-[13px] font-medium leading-tight text-[#17191a] transition-colors duration-300 hover:bg-transparent hover:text-white sm:min-h-12 sm:text-[14px]">
                 {en ? "Download B2B proposal" : "Скачать КП B2B"}
               </a>
-              <a href="#calc" aria-label={en ? "Get a quote for a private event" : "Рассчитать стоимость частного мероприятия"} className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-white/70 bg-white/[0.18] px-3 py-2 text-center text-[13px] font-medium leading-tight text-white backdrop-blur-md transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#17191a] sm:min-h-12 sm:text-[14px]">
+              <a href="#calc" aria-label={en ? "Get a quote for a private event" : "Рассчитать стоимость частного мероприятия"} className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-[12px] border border-white/70 bg-white/[0.18] px-6 py-3 text-center text-[13px] font-medium leading-tight text-white backdrop-blur-md transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#17191a] sm:min-h-12 sm:text-[14px]">
                 {en ? "Quote an event" : "Рассчитать выезд"}
               </a>
             </div>
@@ -187,7 +187,7 @@ export default function ConciergePackages() {
             {terms.map(item => <p key={item.ru} className="mt-3 text-black/75">{item[lang]}</p>)}
             <a className="mt-3 block underline" href="mailto:alisbeautyclub@gmail.com">alisbeautyclub@gmail.com</a>
           </details>
-          <a href="#calc" onClick={() => dialog.current?.close()} className="block rounded-xl bg-[#17191a] p-4 text-center text-white">
+          <a href="#calc" onClick={() => dialog.current?.close()} className="block rounded-xl bg-[#17191a] action-pad text-center text-white">
             {en ? "Get a quote" : "Рассчитать выезд"}
           </a>
         </div>

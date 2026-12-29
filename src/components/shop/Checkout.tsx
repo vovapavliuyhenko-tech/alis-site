@@ -15,14 +15,14 @@ type Pay = "receipt" | "link" | "split";
 const card = (on: boolean) =>
   `flex min-h-[140px] flex-col items-center rounded-[12px] border bg-white px-3 py-4 text-center transition-colors sm:min-h-[154px] ${on ? "border-[#17191a] ring-1 ring-inset ring-[#17191a]" : "border-[#17191a]/15 hover:border-[#17191a]/45"}`;
 const pill = (on: boolean) =>
-  `rounded-full border px-[18px] py-[9px] text-[14px] font-medium transition-colors duration-300 ${on ? "border-[#17191a] bg-[#17191a]/[0.05] text-[#17191a]" : "border-[#17191a]/10 text-[#17191a]/60 hover:border-[#17191a]/40"}`;
+  `rounded-full border px-4 py-2 min-h-11 text-[14px] font-medium transition-colors duration-300 ${on ? "border-[#17191a] bg-[#17191a]/[0.05] text-[#17191a]" : "border-[#17191a]/10 text-[#17191a]/60 hover:border-[#17191a]/40"}`;
 const contactTone: Record<Contact, string> = {
   call: "border-[#17191a]/15 bg-[#17191a]/[0.04] text-[#17191a] hover:bg-[#17191a]/[0.08] aria-pressed:border-[#17191a] aria-pressed:bg-[#17191a]/10",
   telegram: "border-[#229ed9]/25 bg-[#229ed9]/10 text-[#075576] hover:bg-[#229ed9]/15 aria-pressed:border-[#0878ad] aria-pressed:bg-[#229ed9]/25",
   whatsapp: "border-[#25d366]/30 bg-[#25d366]/10 text-[#11572e] hover:bg-[#25d366]/15 aria-pressed:border-[#168644] aria-pressed:bg-[#25d366]/25",
   max: "border-[#6e1aff]/25 bg-[#6e1aff]/10 text-[#4a208c] hover:bg-[#6e1aff]/15 aria-pressed:border-[#6e1aff] aria-pressed:bg-[#6e1aff]/20",
 };
-const field = "h-[46px] w-full rounded-[12px] border border-[#17191a]/10 bg-white px-4 py-[13px] text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a]/40";
+const field = "h-[46px] w-full rounded-[12px] border border-[#17191a]/10 bg-white px-4 py-3 text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a]/40";
 const label = "mb-1.5 block text-[13px] font-medium tracking-[0.02em] text-[#17191a]/50";
 const legend = "mb-3 text-[15px] font-semibold text-[#17191a]";
 const pageWidth = "mx-auto w-full max-w-[1280px] px-[clamp(16px,4vw,40px)]";
@@ -246,9 +246,9 @@ export default function Checkout({ certificate }: { certificate: CertificateOrde
     <>
       {top}
       <main className={`pb-28 pt-[clamp(24px,4vw,48px)] ${pageWidth}`}>
-        <form ref={formRef} onSubmit={submit} noValidate className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-[clamp(24px,4vw,48px)]">
+        <form ref={formRef} onSubmit={submit} noValidate className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-8 xl:gap-12">
           {/* ===== Слева: форма ===== */}
-          <div className="min-w-0 divide-y divide-[#17191a]/10 rounded-[16px] border border-[#17191a]/10 bg-white px-4 [&>section]:py-4 sm:px-6 sm:[&>section]:py-5">
+          <div className="min-w-0 divide-y divide-[#17191a]/10 rounded-[28px] sm:rounded-[36px] border border-[#17191a]/10 bg-white px-4 [&>section]:py-4 sm:px-6 sm:[&>section]:py-6">
             {/* Контакты */}
             <section><fieldset>
               <legend className={legend}>{T("Ваши контакты", "Your contacts")}</legend>

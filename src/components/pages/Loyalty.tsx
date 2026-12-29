@@ -50,7 +50,7 @@ export default function Loyalty() {
   return (
     <section id="loyalty" className="scroll-mt-24 overflow-hidden bg-[#f7f3ed] py-24 lg:py-28">
       {/* Заголовок */}
-      <div className="mx-auto mb-14 w-[92%] max-w-[1200px] text-center lg:mb-20">
+      <div className="section-heading mx-auto w-[92%] max-w-[1200px] text-center">
         <span className="inline-flex items-center gap-2 rounded-full bg-[#17191a]/10 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#17191a]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#17191a]" />
           {en ? "loyalty" : "лояльность"}

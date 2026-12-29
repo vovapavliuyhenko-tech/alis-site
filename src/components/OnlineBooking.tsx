@@ -41,7 +41,7 @@ export default function OnlineBooking() {
     <section id="online" className="scroll-mt-24 bg-white py-24 lg:py-32">
       <div className="mx-auto w-[94%] max-w-[1080px]">
         {/* Заголовок */}
-        <div className="mb-10 text-center">
+        <div className="section-heading text-center">
           <span className="inline-block rounded-full bg-[#17191a] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#f4efe6]">
             {lang === "en" ? "online booking" : "онлайн-запись"}
           </span>

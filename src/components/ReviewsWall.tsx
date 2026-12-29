@@ -115,7 +115,7 @@ export default function ReviewsWall({ title = { ru: "Так говорят го�
   const half = Math.ceil(REVIEWS.length / 2);
   return (
     <section id="reviews" className="scroll-mt-24 overflow-hidden bg-white section-y">
-      <div className="mx-auto mb-8 flex w-[92%] max-w-[1760px] flex-col items-center text-center lg:mb-12">
+      <div className="section-heading mx-auto flex w-[92%] max-w-[1760px] flex-col items-center text-center">
         <h2 className="mt-4 text-[#17191a]">{title[lang]}</h2>
         <a
           href={YANDEX}

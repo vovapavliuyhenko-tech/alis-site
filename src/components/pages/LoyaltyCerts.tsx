@@ -119,7 +119,7 @@ export default function LoyaltyCerts() {
   return (
     <section id="loyalty" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <h2 className="r-reveal mb-10 text-center text-[#17191a] lg:mb-14">{t("Красота, которая возвращается бонусами", "Beauty that comes back as bonuses")}</h2>
+        <h2 className="section-heading r-reveal text-center text-[#17191a]">{t("Красота, которая возвращается бонусами", "Beauty that comes back as bonuses")}</h2>
 
         <div className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-4">
           {/* 500 ₽ на первый визит — белая; в режиме «Для подруги» плавно становится тёмной */}
@@ -147,7 +147,7 @@ export default function LoyaltyCerts() {
                   <div className={`relative grid grid-cols-2 rounded-full p-1 text-[11px] uppercase tracking-[0.12em] transition-colors duration-700 sm:text-[12px] ${dk ? "bg-white/10" : "bg-[#f6f4f1]"}`}>
                     <span aria-hidden className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full transition-[transform,background-color] duration-500 ${dk ? "bg-white" : "bg-[#17191a]"}`}  style={{ transform: who === "me" ? "none" : "translateX(100%)" }} />
                     {(["me", "friend"] as const).map((w) => (
-                      <button key={w} type="button" onClick={() => { setWho(w); setCool(false); }} aria-pressed={who === w} className={`relative z-10 rounded-full py-2.5 transition-colors duration-500 ${who === w ? (dk ? "text-[#17191a]" : "text-white") : dk ? "text-white/60 hover:text-white" : "text-[#17191a]/60 hover:text-[#17191a]"}`}>
+                      <button key={w} type="button" onClick={() => { setWho(w); setCool(false); }} aria-pressed={who === w} className={`relative z-10 rounded-full py-3 transition-colors duration-500 ${who === w ? (dk ? "text-[#17191a]" : "text-white") : dk ? "text-white/60 hover:text-white" : "text-[#17191a]/60 hover:text-[#17191a]"}`}>
                         {w === "me" ? t("Для себя", "For me") : t("Для подруги", "For a friend")}
                       </button>
                     ))}

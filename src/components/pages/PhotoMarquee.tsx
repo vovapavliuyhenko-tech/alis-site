@@ -54,7 +54,7 @@ function ExpandCard({ src, cap, back, hidden, moved, open, onToggle }: { src: st
               href={back.cta.href}
               tabIndex={hidden || !open ? -1 : undefined}
               onClick={(e) => e.stopPropagation()}
-              className={`${back.text ? "mt-5" : "mt-auto"} flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] px-3 py-3 text-center text-[10px] font-medium uppercase leading-tight tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-3.5 sm:text-[11px]`}
+              className={`${back.text ? "mt-5" : "mt-auto"} flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] px-3 py-3 text-center text-[10px] font-medium uppercase leading-tight tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4 sm:text-[11px]`}
             >
               {back.cta.label[lang]}
             </a>
@@ -237,7 +237,7 @@ export default function PhotoMarquee({
   return (
     <section id={sectionId} className="scroll-mt-24 overflow-hidden bg-white section-y">
       {title && (
-        <div className="r-reveal mx-auto mb-8 w-[96%] max-w-[1760px] text-center sm:mb-12 lg:mb-16">
+        <div className="section-heading r-reveal mx-auto w-[96%] max-w-[1760px] text-center">
           <h2 className="font-serif-display text-[22px] font-normal uppercase leading-[1.2] tracking-[0.02em] text-[#17191a] lg:text-[28px]">
             {title[lang]}
           </h2>

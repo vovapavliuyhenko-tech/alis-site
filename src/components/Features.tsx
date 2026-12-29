@@ -108,7 +108,7 @@ export default function Features() {
     <section id="features" className="scroll-mt-24 bg-white py-24 lg:py-32">
       <div className="mx-auto w-[92%] max-w-[1280px]">
         {/* Заголовок */}
-        <div className="mx-auto mb-14 max-w-2xl text-center lg:mb-20">
+        <div className="section-heading mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-[32px] leading-[1.1] text-[#17191a] lg:text-[52px]">
             <span className="italic">{en ? "ÁLIS BEAUTY signature details," : "Авторские детали ÁLIS BEAUTY,"}</span>
             <br />

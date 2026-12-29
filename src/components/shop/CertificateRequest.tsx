@@ -31,7 +31,7 @@ export default function CertificateRequest() {
   return (
     <section id="certificates" className="scroll-mt-24 bg-white pb-16 pt-3 lg:pb-24">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <div className="mb-7 text-center sm:mb-10">
+        <div className="section-heading text-center">
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#17191a]/45">ÁLIS BEAUTY</p>
           <h1 className="mt-2 text-[#17191a]">{t("Подарочный сертификат", "Gift certificate")}</h1>
         </div>

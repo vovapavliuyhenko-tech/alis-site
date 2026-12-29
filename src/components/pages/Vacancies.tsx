@@ -15,7 +15,7 @@ export default function Vacancies() {
   return (
     <section id="vacancies" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <h2 className="r-reveal mb-10 text-center text-[#17191a] lg:mb-14">
+        <h2 className="section-heading r-reveal text-center text-[#17191a]">
           {lang === "en" ? "Join the beauty salon team in Novorossiysk" : "Стать частью команды салона красоты в Новороссийске"}
         </h2>
         {/* Оглавление-журнал: закруглённые строки-карточки, при наведении — полупрозрачно-бордовые */}
@@ -52,7 +52,7 @@ export default function Vacancies() {
                             <p className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45 sm:text-[11px]">{blk.t}</p>
                             <ul className="mt-3 flex flex-col gap-2">
                               {blk.items.map((x) => (
-                                <li key={x} className="flex gap-2.5 !text-[12.5px] leading-[1.55] text-[#17191a]/80 sm:!text-[14px]">
+                                <li key={x} className="flex gap-3 !text-[12.5px] leading-[1.55] text-[#17191a]/80 sm:!text-[14px]">
                                   <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#17191a]/40" />
                                   {x}
                                 </li>
@@ -61,7 +61,7 @@ export default function Vacancies() {
                           </div>
                         ))}
                       </div>
-                      <a href="#join" onClick={() => window.dispatchEvent(new CustomEvent("alis-join-pick", { detail: { position: v.title } }))} className="mt-6 inline-flex items-center gap-2 rounded-[12px] border border-[#17191a] bg-[#17191a] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:text-[12px]">
+                      <a href="#join" onClick={() => window.dispatchEvent(new CustomEvent("alis-join-pick", { detail: { position: v.title } }))} className="mt-6 inline-flex items-center gap-2 rounded-[12px] border border-[#17191a] bg-[#17191a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:text-[12px]">
                         {lang === "en" ? "Apply" : "Откликнуться"} <span aria-hidden>→︎</span>
                       </a>
                     </div>

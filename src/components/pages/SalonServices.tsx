@@ -73,7 +73,7 @@ export default function SalonServices({
     <section id="uslugi" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
         {title && (
-          <div className="mb-12 text-center lg:mb-16">
+          <div className="section-heading text-center">
             <h2 className="font-display text-[22px] font-normal uppercase leading-[1.2] tracking-[0.02em] text-[#17191a] lg:text-[28px]">
               {title[lang]}
             </h2>
@@ -172,10 +172,10 @@ export default function SalonServices({
                           )}
                           <ul className="divide-y divide-[#17191a]/[0.08] border-t border-[#17191a]/10">
                             {g.rows.map((r) => (
-                              <li key={r.name.ru} className="grid grid-cols-[1fr_auto] items-baseline gap-3 py-2.5 sm:gap-4 sm:py-3 lg:py-3.5">
+                              <li key={r.name.ru} className="grid grid-cols-[1fr_auto] items-baseline gap-3 py-3 sm:gap-4 sm:py-3 lg:py-4">
                                 <span className="min-w-0">
                                   <span className="block text-[12.5px] text-[#242424] sm:text-[14px] lg:text-[15px]">{r.name[lang]}</span>
-                                  {r.time && <span className="mt-0.5 block text-[10.5px] text-[#17191a]/45 sm:text-[12px]">{r.time[lang]}</span>}
+                                  {r.time && <span className="mt-1 block text-[10.5px] text-[#17191a]/45 sm:text-[12px]">{r.time[lang]}</span>}
                                 </span>
                                 <span className="whitespace-nowrap text-[12.5px] text-[#17191a] sm:text-[14px] lg:text-[15px]">{r.price[lang]}</span>
                               </li>
@@ -196,7 +196,7 @@ export default function SalonServices({
           href={cta.href}
           target={cta.href.startsWith("http") ? "_blank" : undefined}
           rel={cta.href.startsWith("http") ? "noopener noreferrer" : undefined}
-          className="mt-3 flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] px-6 py-3.5 text-center font-display text-[11px] sm:py-5 sm:text-[13px] uppercase tracking-[0.16em] text-[#f4efe6] transition-all duration-300 hover:bg-transparent hover:text-[#17191a] hover:backdrop-blur-md sm:text-[14px]"
+          className="mt-3 flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] action-pad text-center font-display text-[11px] sm:text-[13px] uppercase tracking-[0.16em] text-[#f4efe6] transition-all duration-300 hover:bg-transparent hover:text-[#17191a] hover:backdrop-blur-md sm:text-[14px]"
         >
           <span className="sm:hidden">{cta.label[lang].split(" · ")[0]}</span>
           <span className="hidden sm:inline">{cta.label[lang]}</span>

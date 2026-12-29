@@ -122,10 +122,10 @@ export function HairQuiz({ compact = false, inDialog = false }: { compact?: bool
   ];
 
   const chip = (on: boolean) =>
-    `flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] px-3 py-2.5 text-center text-[13px] leading-snug transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191a] sm:px-4 sm:py-3 sm:text-[15px] ${on ? "bg-[#17191a] font-medium text-white" : "bg-[#eeece9] text-[#17191a] hover:bg-[#e2ded9]"}`;
+    `flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] px-3 py-3 text-center text-[13px] leading-snug transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191a] sm:px-4 sm:py-3 sm:text-[15px] ${on ? "bg-[#17191a] font-medium text-white" : "bg-[#eeece9] text-[#17191a] hover:bg-[#e2ded9]"}`;
   const field = "w-full rounded-[14px] bg-[#f6f4f1] px-4 text-[13px] text-[#17191a] outline-none placeholder:text-[#17191a]/40 focus:ring-1 focus:ring-[#17191a]/25 sm:rounded-[16px] sm:px-5 sm:text-[15px]";
   const link = "text-[11px] uppercase tracking-[0.14em] text-[#17191a]/55 transition-colors hover:text-[#17191a]";
-  const btn = "flex w-full items-center justify-center rounded-full border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-[#343536] disabled:cursor-not-allowed disabled:opacity-35 sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em]";
+  const btn = "flex w-full items-center justify-center rounded-full border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-[#343536] disabled:cursor-not-allowed disabled:opacity-35 sm:py-4 sm:text-[12px] sm:tracking-[0.16em]";
   const qTitle = `${compact ? "mt-3 sm:mt-4" : "mt-4 sm:mt-5"} font-display text-[13px] uppercase tracking-[0.04em] sm:text-[17px]`;
   const hint = "mt-1 !text-[11px] text-[#17191a]/50 sm:!text-[12.5px]";
 
@@ -140,7 +140,7 @@ export function HairQuiz({ compact = false, inDialog = false }: { compact?: bool
           </p>
           <div className={`mt-5 hidden grid-cols-2 gap-2 lg:grid ${compact ? "!hidden" : ""} ${inDialog && !tiles.some((x) => x.v) ? "lg:hidden" : ""}`}>
             {tiles.filter((x) => !inDialog || !!x.v).map((x) => (
-              <div key={x.label} className={`rounded-[14px] px-4 py-2.5 transition-colors duration-500 ${x.wide ? "col-span-2" : ""} ${x.v ? "bg-[#f6f4f1]" : "bg-[#f6f4f1]/55"}`}>
+              <div key={x.label} className={`rounded-[14px] px-4 py-3 transition-colors duration-500 ${x.wide ? "col-span-2" : ""} ${x.v ? "bg-[#f6f4f1]" : "bg-[#f6f4f1]/55"}`}>
                 <span className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{x.label}</span>
                 <p className="mt-1 overflow-hidden font-display text-[15px] leading-[1.35] tracking-[0.02em]">
                   <span key={x.v || "—"} className={`block ${x.v ? "animate-[hq-val_.55s_cubic-bezier(.2,.8,.2,1)] text-[#17191a]" : "text-[#17191a]/20"}`}>{x.v || "—"}</span>

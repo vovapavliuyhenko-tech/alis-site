@@ -18,17 +18,17 @@ export default function NotFoundContent() {
         {en ? "The link may be outdated or the address mistyped. Here’s where you can go:" : "Возможно, ссылка устарела или в адресе опечатка. Вот куда можно перейти:"}
       </p>
       <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/" className="rounded-xl border border-[#17191a]/20 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.16em] text-[#17191a] transition-colors hover:border-[#46131E] hover:text-[#46131E]">
+        <Link href="/" className="rounded-xl border border-[#17191a]/20 px-6 py-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[#17191a] transition-colors hover:border-[#46131E] hover:text-[#46131E]">
           {en ? "Home" : "На главную"}
         </Link>
-        <Link href="/salon#uslugi" className="rounded-xl border border-[#17191a]/20 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.16em] text-[#17191a] transition-colors hover:border-[#46131E] hover:text-[#46131E]">
+        <Link href="/salon#uslugi" className="rounded-xl border border-[#17191a]/20 px-6 py-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[#17191a] transition-colors hover:border-[#46131E] hover:text-[#46131E]">
           {en ? "Services & prices" : "Услуги и цены"}
         </Link>
         <a
           href={YCLIENTS}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl border border-[#17191a] bg-[#17191a] px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-transparent hover:text-[#17191a]"
+          className="rounded-xl border border-[#17191a] bg-[#17191a] px-6 py-3 text-[12px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-transparent hover:text-[#17191a]"
         >
           {en ? "Book online" : "Записаться онлайн"}
         </a>

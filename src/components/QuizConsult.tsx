@@ -212,8 +212,8 @@ export default function QuizConsult() {
                       placeholder={t("Комментарий (необязательно): город, дата, детали", "Comment (optional): city, date, details")}
                       className="mt-4 w-full resize-none rounded-xl border border-[#17191a]/15 bg-white px-4 py-3 text-[15px] text-[#17191a] outline-none transition-colors placeholder:text-[#17191a]/35 focus:border-[#17191a]"
                     />
-                    <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[13px] text-[#17191a]/70">
-                      <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#17191a]" />
+                    <label className="mt-4 flex cursor-pointer items-start gap-3 text-[13px] text-[#17191a]/70">
+                      <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#17191a]" />
                       <span>
                         {t("Согласен с ", "I agree to the ")}
                         <a href="/privacy" className="text-[#17191a] underline underline-offset-2">{t("политикой конфиденциальности", "privacy policy")}</a>
@@ -231,7 +231,7 @@ export default function QuizConsult() {
                       </button>
                       <button
                         onClick={submit}
-                        className="group/btn inline-flex items-center gap-3 rounded-[12px] bg-[#17191a] px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-[#f4efe6] transition-all duration-300 hover:scale-[1.02]"
+                        className="group/btn inline-flex items-center gap-3 rounded-[12px] bg-[#17191a] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.1em] text-[#f4efe6] transition-all duration-300 hover:scale-[1.02]"
                       >
                         {t("Получить расчёт", "Get my plan")}
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f4efe6]/15 transition-transform duration-300 group-hover/btn:translate-x-0.5">
@@ -280,7 +280,7 @@ export default function QuizConsult() {
                       <button
                         onClick={next}
                         disabled={!answered}
-                        className="group/btn inline-flex items-center gap-3 rounded-[12px] bg-[#17191a] px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-[#f4efe6] transition-all duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100"
+                        className="group/btn inline-flex items-center gap-3 rounded-[12px] bg-[#17191a] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.1em] text-[#f4efe6] transition-all duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100"
                       >
                         {t("Следующий вопрос", "Next question")}
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f4efe6]/15 transition-transform duration-300 group-hover/btn:translate-x-0.5">

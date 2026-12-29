@@ -81,7 +81,7 @@ export default function CoopQuiz() {
                 return (
                   <div
                     key={x.key}
-                    className={`rounded-[14px] border px-4 py-2.5 transition-colors duration-500 ${i === 0 ? "col-span-2" : ""} ${v ? "border-transparent bg-[#f6f4f1]" : "border-transparent bg-[#f6f4f1]/55"}`}
+                    className={`rounded-[14px] border px-4 py-3 transition-colors duration-500 ${i === 0 ? "col-span-2" : ""} ${v ? "border-transparent bg-[#f6f4f1]" : "border-transparent bg-[#f6f4f1]/55"}`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] uppercase tracking-[0.18em] text-[#17191a]/45">{x.label[lang]}</span>
@@ -149,7 +149,7 @@ export default function CoopQuiz() {
                 type="button"
                 onClick={send}
                 disabled={!ok}
-                className="mt-4 flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white sm:py-3.5 sm:text-[12px] sm:tracking-[0.16em]"
+                className="mt-4 flex w-full items-center justify-center rounded-[12px] border border-[#17191a] bg-[#17191a] py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#17191a] disabled:hover:text-white sm:py-4 sm:text-[12px] sm:tracking-[0.16em]"
               >
                 {en ? "Send" : "Отправить"}
               </button>
