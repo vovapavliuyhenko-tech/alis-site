@@ -3,10 +3,10 @@
 // 1) ShopStory — маленькое фото-слайдшоу по центру (смена кадра каждые 2 с) под заголовком;
 //    при прокрутке фото «вырастает» из 50 % до полного размера (как sbs-анимация в Tilda).
 // 2) ShopPick — «Выберите нужную категорию»: ряд из 6 светлых плиток с фото и подписью.
-// 3) ShopTrend — «Узнайте о последних новинках»: большое фото с заголовком и кнопкой слева,
-//    сетка 2×2 товаров справа; при наведении фото товара сменяется вторым кадром.
+// 3) ShopTrend — закрытая витрина коллекции.
 // Тексты — черновики на согласование с клиенткой, фото — временные.
 import { useEffect, useRef, useState } from "react";
+import { PRODUCTS, fmtPrice } from "@/lib/products";
 import { useLang } from "@/lib/i18n";
 
 type Loc = { ru: string; en: string };
@@ -174,21 +174,40 @@ export function ShopTrend() {
   const { lang } = useLang();
   return (
     <section id="all" className="scroll-mt-24 bg-white section-y">
-      <div className="mx-auto w-[96%] max-w-[1760px]">
-        <div className="pointer-events-none relative isolate flex min-h-[220px] select-none flex-col items-center justify-center overflow-hidden rounded-[20px] bg-[#dedbd6] px-6 py-10 text-center text-[#17191a] sm:min-h-[260px]" role="status">
-          <div inert aria-hidden="true" className="absolute -inset-8 -z-20 grid grid-cols-3 blur-[24px] saturate-50">
-            {["img_6011.jpg", "img_1834.jpg", "img_6048.jpg"].map(file => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={file} loading="lazy" alt="" src={`/assets/alis/${file}`} className="h-full min-h-0 w-full object-cover" />
+      <div className="pointer-events-none relative isolate mx-auto w-[96%] max-w-[1760px] select-none overflow-hidden rounded-[20px] bg-white">
+        <div inert aria-hidden="true" className="grid gap-2 text-white supports-[not(backdrop-filter:blur(1px))]:blur-[16px] lg:grid-cols-2">
+          <div className="relative min-h-[520px] overflow-hidden rounded-[20px] lg:min-h-[720px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/alis/img_6011.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-black/50 to-transparent px-6 py-8 lg:px-10 lg:py-12">
+              <p className="max-w-[420px] font-serif-display text-[24px] uppercase leading-tight lg:text-[32px]">
+                {lang === "en" ? "The ÁLIS BEAUTY collection" : "Коллекция ÁLIS BEAUTY"}
+              </p>
+              <span className="mt-6 rounded-xl border border-white/70 bg-white/15 px-7 py-3.5 text-xs uppercase tracking-widest">
+                {lang === "en" ? "View the collection" : "Смотреть коллекцию"} →
+              </span>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {PRODUCTS.slice(0, 4).map(product => (
+              <div key={product.id} className="relative aspect-[296/355] overflow-hidden rounded-[20px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={product.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent px-3 pb-3 pt-12 text-[11px] uppercase lg:p-4 lg:pt-12 lg:text-xs">
+                  <span>{product.name[lang]}</span>
+                  <span className="shrink-0">{fmtPrice(product.price)}</span>
+                </div>
+              </div>
             ))}
           </div>
-          <div aria-hidden className="absolute inset-0 -z-10 rounded-[inherit] border border-white/60 bg-white/65 backdrop-blur-xl" />
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/55 text-center text-[#17191a] backdrop-blur-[16px] backdrop-saturate-50">
           <div aria-hidden className="shop-glint absolute inset-0 -z-10 bg-[linear-gradient(110deg,transparent_35%,rgba(255,255,255,.35)_50%,transparent_65%)]" />
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shop-lock mb-4 h-9 w-9">
             <rect x="5" y="10" width="14" height="11" rx="2" />
             <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" strokeLinecap="round" />
           </svg>
-          <p className="text-[20px] font-medium">{lang === "en" ? "Shop updates" : "Новости магазина"}</p>
+          <p className="text-[20px] font-medium">{lang === "en" ? "ÁLIS BEAUTY collection" : "Коллекция ÁLIS BEAUTY"}</p>
           <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-[#17191a]/65">
             {lang === "en" ? "Catalogue under development" : "Каталог на доработке"}
           </p>

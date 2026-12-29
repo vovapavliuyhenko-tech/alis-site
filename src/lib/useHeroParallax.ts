@@ -1,14 +1,18 @@
 "use client";
+// Эффект «статичного фона» для фото на обложке: при прокрутке фото уезжает медленнее
+// страницы (смещается вниз на долю прокрутки). Фото должно быть выше блока на ту же долю
+// (130% при K = 0.3; хук сам задаёт высоту), чтобы снизу не открывался пустой край.
+// На телефонах (сенсорный экран) выключено: там прокрутка идёт мимо JS и фото дёргалось бы.
 import { useEffect, type RefObject } from "react";
 
-const K = 0.84;
+const K = 0.3;
 
 export function useHeroParallax(img: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = img.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Сохраняем исходное кадрирование фотографий.
-    if (el instanceof HTMLImageElement && matchMedia("(pointer: fine)").matches) el.style.height = "130%";
+    if (!el || !matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Запас по высоте под сдвиг — только когда эффект включён (на телефоне кадр не меняется)
+    el.style.setProperty("height", `${(1 + K) * 100}%`);
     let raf = 0;
     const apply = () => {
       raf = 0;
