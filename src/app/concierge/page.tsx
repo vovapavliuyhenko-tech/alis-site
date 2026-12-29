@@ -86,7 +86,8 @@ export default function ConciergePage() {
       {/* 1 — Обложка: фото + кнопка к заявке (без логотипа и эффектов) */}
       <TeamIntro
         title={{ ru: "Международная beauty-команда для вашего события по России, Европе и странам СНГ", en: "An international beauty team for your event in Russia, Europe and the CIS" }}
-        photo="/assets/alis/look_red_1.jpg"
+        photo="/assets/alis/concierge-hero.webp"
+        video="/assets/alis/concierge-hero.mp4"
         subtitle={{ ru: "Макияж и укладки под ключ для свадеб, съёмок и модных мероприятий.", en: "Turnkey makeup and styling for weddings, shoots and fashion events." }}
         button={{ label: { ru: "Рассчитать стоимость выезда", en: "Calculate the travel cost" }, href: "#calc" }}
         button2={{ label: { ru: "Написать личному beauty-консьержу", en: "Message your personal beauty concierge" }, href: "#chat" }}

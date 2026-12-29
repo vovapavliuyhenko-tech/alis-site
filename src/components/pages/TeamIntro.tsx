@@ -16,6 +16,7 @@ export default function TeamIntro({
   title,
   kicker,
   photo = DEFAULT_PHOTO,
+  video,
   button,
   button2,
   subtitle,
@@ -24,6 +25,7 @@ export default function TeamIntro({
   title: Loc;
   kicker?: Loc; // короткая продающая строка мелко над заголовком (как оффер на главной)
   photo?: string;
+  video?: string;
   // Кнопка во всю ширину внизу — как «Оформить визит» на главной
   button?: { label: Loc; href: string; hrefEn?: string }; // hrefEn — своя ссылка для английской версии (например, КП на английском)
   // Вторая кнопка — две плашки в ряд, как на главной: первая белая, вторая стеклянная
@@ -35,6 +37,8 @@ export default function TeamIntro({
   const { lang } = useLang();
   // Эффект «статичного фона»: фото уезжает медленнее страницы
   const bg = useRef<HTMLImageElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+  useHeroParallax(film);
   useHeroParallax(bg);
   // Кинематографичное появление + «живое фото» (смещение за мышкой, растворение при прокрутке)
   const sec = useRef<HTMLElement>(null);
@@ -46,7 +50,7 @@ export default function TeamIntro({
   useFitLines(h1, 3, 14);
   useFitLines(sub, 3, 10);
   useHeroLive(sec, bg, content, shade);
-  const lineDelay = 0.35 + title[lang].length * 0.035 + 0.25;
+
 
   return (
     // Белая подложка — чтобы под скруглёнными нижними углами был белый фон, как у страницы
@@ -54,6 +58,12 @@ export default function TeamIntro({
     <section ref={sec} className="relative isolate flex min-h-[100svh] flex-col items-center justify-end overflow-hidden rounded-b-[28px] bg-[#b9b3a9] text-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img ref={bg} src={photo} alt={`${title[lang]} — ÁLIS BEAUTY`} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-center will-change-transform lg:[filter:saturate(1.15)_contrast(1.04)]" />
+      {video && (
+        <video ref={film} aria-hidden="true" muted playsInline autoPlay loop poster={photo}
+          className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden">
+          <source src={video} type="video/mp4" />
+        </video>
+      )}
       {/* Затемнение как на главной: сверху — под шапку, снизу — под заголовок */}
       <div
         aria-hidden
@@ -81,14 +91,14 @@ export default function TeamIntro({
           <SplitTitle text={title[lang]} />
         </h1>
         {subtitle && (
-          <p ref={sub} style={{ animationDelay: `${lineDelay + 0.2}s` }} className="hero-up mt-3 max-w-[640px] whitespace-pre-line lg:max-w-[780px] !text-[clamp(11.5px,3.5vw,13px)] leading-[1.55] text-white/85 sm:mt-4 sm:!text-[14px] sm:leading-[1.6] sm:text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,.35)] lg:!text-[15px]">
+          <p ref={sub} className="hero-up mt-3 max-w-[640px] whitespace-pre-line lg:max-w-[780px] !text-[clamp(11.5px,3.5vw,13px)] leading-[1.55] text-white/85 sm:mt-4 sm:!text-[14px] sm:leading-[1.6] sm:text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,.35)] lg:!text-[15px]">
             {subtitle[lang]}
           </p>
         )}
       </div>
 
       {button && (
-        <div style={{ animationDelay: `${lineDelay + 0.4}s` }} className={`hero-up grid w-full gap-2 px-5 pb-5 sm:gap-3 sm:px-4 sm:pb-4 lg:gap-4 lg:px-6 lg:pb-6 ${button2 ? "grid-cols-2" : ""}`}>
+        <div className={`hero-up grid w-full gap-2 px-5 pb-5 sm:gap-3 sm:px-4 sm:pb-4 lg:gap-4 lg:px-6 lg:pb-6 ${button2 ? "grid-cols-2" : ""}`}>
           {[button, button2].filter((b): b is { label: Loc; href: string; hrefEn?: string } => !!b).map((b, i) => (
             <a
               key={b.href}

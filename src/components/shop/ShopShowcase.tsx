@@ -175,14 +175,22 @@ export function ShopTrend() {
   return (
     <section id="all" className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto w-[96%] max-w-[1760px]">
-        <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[20px] bg-[#f6f5f3] px-6 py-10 text-center text-[#17191a] sm:min-h-[260px]" role="status">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mb-4 h-7 w-7 text-[#17191a]/60">
+        <div className="pointer-events-none relative isolate flex min-h-[220px] select-none flex-col items-center justify-center overflow-hidden rounded-[20px] bg-[#dedbd6] px-6 py-10 text-center text-[#17191a] sm:min-h-[260px]" role="status">
+          <div inert aria-hidden="true" className="absolute -inset-8 -z-20 grid grid-cols-3 blur-[24px] saturate-50">
+            {["img_6011.jpg", "img_1834.jpg", "img_6048.jpg"].map(file => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={file} loading="lazy" alt="" src={`/assets/alis/${file}`} className="h-full min-h-0 w-full object-cover" />
+            ))}
+          </div>
+          <div aria-hidden className="absolute inset-0 -z-10 rounded-[inherit] border border-white/60 bg-white/65 backdrop-blur-xl" />
+          <div aria-hidden className="shop-glint absolute inset-0 -z-10 bg-[linear-gradient(110deg,transparent_35%,rgba(255,255,255,.35)_50%,transparent_65%)]" />
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shop-lock mb-4 h-9 w-9">
             <rect x="5" y="10" width="14" height="11" rx="2" />
             <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" strokeLinecap="round" />
           </svg>
           <p className="text-[20px] font-medium">{lang === "en" ? "Shop updates" : "Новости магазина"}</p>
           <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-[#17191a]/65">
-            {lang === "en" ? "The catalogue is being updated. Please check back soon." : "Каталог на доработке. Скоро здесь появятся новости."}
+            {lang === "en" ? "Catalogue under development" : "Каталог на доработке"}
           </p>
         </div>
       </div>
