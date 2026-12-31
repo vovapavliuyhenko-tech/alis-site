@@ -11,6 +11,14 @@ const NOINDEX = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Temporary fallback while large transfers on the custom domain stall.
+      // Keep staff pages, API requests and static assets on their original host.
+      {
+        source: "/:path((?!(?:api|admin|crm|request|_next|assets)(?:/|$))[^.]*)",
+        has: [{ type: "host" as const, value: "(?:www[.])?alisbeauty[.]ru" }],
+        destination: "https://alis-site-one.vercel.app/:path",
+        permanent: false,
+      },
       { source: "/shop/catalog/:path*", destination: "/shop", permanent: false },
       { source: "/product/:path*", destination: "/shop", permanent: false },
     ];
