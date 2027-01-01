@@ -1,5 +1,5 @@
 "use client";
-// HERO главной (правки заказчицы): светлое нейтральное фото на весь экран, крупный заголовок
+// HERO главной (правки заказчицы): чёрно-белое фото на весь экран, крупный заголовок
 // «Красота там, где вы», подпись мелко и две стеклянные плашки-кнопки с подписями под ними.
 // Без мигания и свечения. Верхнюю навигацию несёт глобальная шапка (светлая над этим блоком).
 import { useRef } from "react";
@@ -10,9 +10,7 @@ import { SplitTitle, Grain, useHeroLive } from "@/components/ui/HeroFX";
 const YCLIENTS = "https://n1054895.yclients.com/company/976464/personal/menu";
 const OUTCALL = "/concierge#calc"; // «Рассчитать выезд» — анкета расчёта на странице консьерж-сервиса
 
-// Проба светлого кадра (заказчица хочет посмотреть, как будет на светлом). Прежнее фото:
-// "/assets/alis/img_2745.jpg"
-const BG_PHOTO = "/assets/alis/img_5910.webp"; // волосы с гребнем ÁLIS BEAUTY (пробовали: img_2751, img_6011, img_2749, img_6048)
+const BG_PHOTO = "/assets/alis/home-makeup-3060.webp";
 
 export default function Hero() {
   const { lang } = useLang();
@@ -38,7 +36,7 @@ export default function Hero() {
     <div className="bg-white">
     <section ref={sec} className="relative isolate flex min-h-[100svh] flex-col items-center justify-end overflow-hidden rounded-b-[28px] bg-[#d9d7d3] text-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={bg} src={BG_PHOTO} alt={t("Салон красоты ÁLIS BEAUTY в Новороссийске", "ÁLIS BEAUTY beauty salon, Novorossiysk")} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-[50%_55%] will-change-transform lg:[filter:saturate(1.15)_contrast(1.04)]" />
+      <img ref={bg} src={BG_PHOTO} alt={t("Мастера ÁLIS BEAUTY делают макияж и укладку", "ÁLIS BEAUTY artists styling hair and applying makeup")} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-[51%_0%] will-change-transform" />
       {/* Затемнение: сверху — под шапку, снизу — под текст (фото светлое, текст белый) */}
       <div
         aria-hidden
@@ -48,7 +46,7 @@ export default function Hero() {
             "linear-gradient(to top, rgba(20,18,16,.72) 0%, rgba(20,18,16,.38) 32%, rgba(20,18,16,0) 62%)",
         }}
       />
-      {/* Компьютер: без затемнения, фото насыщеннее; только лёгкая тень у самого низа — чтобы читался белый текст */}
+      {/* На компьютере затемняем нижнюю часть кадра под белым текстом */}
       <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block" style={{ background: "linear-gradient(to top, rgba(20,18,16,.62) 0%, rgba(20,18,16,.3) 30%, rgba(20,18,16,0) 55%)" }} />
       {/* Эффекты обложки: зерно, виньетка и затемнение при прокрутке */}
       <Grain />
