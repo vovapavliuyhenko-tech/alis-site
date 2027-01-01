@@ -14,9 +14,10 @@ const MANAGER_WA = "https://wa.me/79888887728"; // «Получить подро
 
 const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc }[] = [
   {
-    role: { ru: "Менеджер", en: "Manager" },
+    role: { ru: "Менеджер салона", en: "Salon Manager" },
     name: { ru: "Ани Макунц", en: "Ani Makunts" },
-    photo: "/assets/alis/team-ani.webp",
+    photo: "/assets/alis/team-zera.webp",
+    position: "50% 22%",
     bio: {
       ru: "Мой путь в индустрии красоты начался с профессии стилиста по волосам. Именно тогда я поняла, что красота — это не только результат, но и эмоции, атмосфера и впечатления, которые остаются после.\n\nСегодня я создаю эту атмосферу уже с другой стороны: объединяю людей, таланты и профессионализм, уделяя внимание каждой детали. Для меня важно чувствовать желания гостей, находить решения и создавать пространство, в которое хочется возвращаться.\n\nВедь за безупречным сервисом всегда стоит большая любовь к своему делу.",
       en: "My path in the beauty industry began as a hair stylist. That was when I realised beauty is not only the result, but also the emotions, atmosphere and impressions that stay with you.\n\nToday I create that atmosphere from another side: bringing people, talent and professionalism together, with care for every detail. It matters to me to understand our guests, find solutions and create a space they want to return to.\n\nBehind impeccable service there is always a deep love for the work.",
@@ -32,10 +33,9 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc
     },
   },
   {
-    role: { ru: "Директор", en: "Director" },
+    role: { ru: "Директор консьерж-сервиса", en: "Director of Concierge Services" },
     name: { ru: "Зера", en: "Zera" },
-    photo: "/assets/alis/team-zera.webp",
-    position: "50% 22%",
+    photo: "/assets/alis/team-ani.webp",
     bio: {
       ru: "За каждой красивой историей есть тот, кто соединяет её детали воедино: людей, таланты, возможности и сотни, казалось бы, незаметных нюансов. Всё начинается с первого диалога, постепенно обретает форму, наполняется нужными людьми и складывается в единую картинку.\n\nОт подбора команды до последних штрихов, от первых пожеланий клиента до атмосферы самого события — именно в этом и заключается особая магия нашего сервиса.",
       en: "Behind every beautiful story is someone who brings its details together: people, talent, opportunities and hundreds of seemingly small nuances. It all begins with a conversation, gradually takes shape, gathers the right people and becomes one complete picture.\n\nFrom choosing the team to the final touches, from a client’s first wishes to the atmosphere of the event itself — that is the special magic of our service.",
