@@ -109,10 +109,10 @@ export default function ConciergePackages() {
                 }`}
               >
                 <span className="min-w-0">
-                  <span className={`block font-display text-[22px] uppercase leading-none tracking-[0.05em] transition-colors duration-500 sm:text-[28px] lg:text-[clamp(24px,2.1vw,36px)] ${on ? "text-white" : "text-[#17191a]/35 group-hover:text-[#17191a]/70"}`}>
+                  <span className={`block font-display text-[18px] [overflow-wrap:anywhere] uppercase leading-tight tracking-[0.05em] transition-colors duration-500 sm:text-[28px] lg:text-[clamp(24px,2.1vw,36px)] ${on ? "text-white" : "text-[#17191a]/70 group-hover:text-[#17191a]/70"}`}>
                     {x.name}
                   </span>
-                  <span className={`mt-2 block text-[11.5px] leading-[1.45] transition-colors duration-500 sm:text-[13px] ${on ? "text-white/70" : "text-[#17191a]/45"}`}>{x.who[lang]}</span>
+                  <span className={`mt-2 block text-[11.5px] leading-[1.45] transition-colors duration-500 sm:text-[13px] ${on ? "text-white/70" : "text-[#17191a]/65"}`}>{x.who[lang]}</span>
                 </span>
                 <span aria-hidden className={`shrink-0 text-[18px] transition-all duration-500 ease-[cubic-bezier(.22,.61,.36,1)] ${on ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0 group-hover:translate-x-0 group-hover:opacity-40"}`}>→︎</span>
               </button>

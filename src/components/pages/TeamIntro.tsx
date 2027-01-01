@@ -2,7 +2,7 @@
 // ОБЛОЖКА внутренних страниц — точно как первый блок главной (Hero); кнопка — по желанию:
 // фото на весь экран, затемнение снизу, заголовок капсом по центру в нижней части кадра.
 // Используется на всех страницах, кроме главной и контактов.
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useLang } from "@/lib/i18n";
 import { useHeroParallax } from "@/lib/useHeroParallax";
 import { SplitTitle, Grain, useHeroLive, useFitLines } from "@/components/ui/HeroFX";
@@ -12,11 +12,24 @@ type Loc = { ru: string; en: string };
 // Фото — заменить на съёмку. object-cover, тянется на весь экран.
 const DEFAULT_PHOTO = "/assets/alis/img_6009.jpg";
 
+const mobileCovers: Record<string, string> = {
+  "/assets/alis/cherry_hero.jpg": "/assets/alis/cover-salon.webp",
+  "/assets/alis/img_6009.jpg": "/assets/alis/cover-team.webp",
+  "/assets/alis/img_6011.jpg": "/assets/alis/cover-cooperation.webp",
+  "/assets/alis/salon_cup_flatlay.jpg": "/assets/alis/cover-shop.webp",
+  "/assets/alis/work_hair_waves.jpg": "/assets/alis/cover-loyalty.webp",
+  "/assets/works/certificate_envelope.jpg": "/assets/alis/cover-gift-certificate.webp",
+  "/assets/works/nails_red_tile.jpg": "/assets/alis/cover-december-booking.webp",
+  "/assets/works/news_box.jpg": "/assets/alis/cover-new-year-gift-box.webp",
+  "/assets/works/news_movie.jpg": "/assets/alis/cover-new-year-movie-night.webp",
+};
+
 export default function TeamIntro({
   title,
   kicker,
   photo = DEFAULT_PHOTO,
   video,
+  mobileVideo,
   button,
   button2,
   subtitle,
@@ -26,6 +39,7 @@ export default function TeamIntro({
   kicker?: Loc; // короткая продающая строка мелко над заголовком (как оффер на главной)
   photo?: string;
   video?: string;
+  mobileVideo?: string;
   // Кнопка во всю ширину внизу — как «Оформить визит» на главной
   button?: { label: Loc; href: string; hrefEn?: string }; // hrefEn — своя ссылка для английской версии (например, КП на английском)
   // Вторая кнопка — две плашки в ряд, как на главной: первая белая, вторая стеклянная
@@ -38,6 +52,28 @@ export default function TeamIntro({
   // Эффект «статичного фона»: фото уезжает медленнее страницы
   const bg = useRef<HTMLImageElement>(null);
   const film = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const player = film.current;
+    if (!player) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const sync = () => {
+      if (!visible || document.hidden || reduced.matches) player.pause();
+      else void player.play().catch(() => { /* Keep the poster in low power mode. */ });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(player);
+    document.addEventListener("visibilitychange", sync);
+    reduced.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reduced.removeEventListener("change", sync);
+    };
+  }, [video]);
   useHeroParallax(film);
   useHeroParallax(bg);
   // Кинематографичное появление + «живое фото» (смещение за мышкой, растворение при прокрутке)
@@ -55,12 +91,16 @@ export default function TeamIntro({
   return (
     // Белая подложка — чтобы под скруглёнными нижними углами был белый фон, как у страницы
     <div className="bg-white">
-    <section ref={sec} className="relative isolate flex min-h-[100svh] flex-col items-center justify-end overflow-hidden rounded-b-[28px] bg-[#b9b3a9] text-white">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={bg} src={photo} alt={`${title[lang]} — ÁLIS BEAUTY`} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-center will-change-transform lg:[filter:saturate(1.15)_contrast(1.04)]" />
+    <section ref={sec} data-film={video ? "" : undefined} className="site-cover relative isolate flex min-h-[100svh] flex-col items-center justify-end overflow-hidden rounded-b-[28px] bg-[#b9b3a9] text-white">
+      <picture className="contents">
+        {mobileCovers[photo] && <source media="(max-width: 639px)" srcSet={mobileCovers[photo]} />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img ref={bg} src={photo} alt={`${title[lang]} — ÁLIS BEAUTY`} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-center will-change-transform lg:[filter:saturate(1.15)_contrast(1.04)]" />
+      </picture>
       {video && (
-        <video ref={film} aria-hidden="true" muted playsInline autoPlay loop poster={photo}
+        <video ref={film} aria-hidden="true" muted playsInline preload="none" loop poster={photo}
           className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden">
+          {mobileVideo && <source media="(max-width: 639px)" src={mobileVideo} type="video/mp4" />}
           <source src={video} type="video/mp4" />
         </video>
       )}

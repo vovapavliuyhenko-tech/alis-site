@@ -4,7 +4,7 @@
 // пять преимуществ — раскрывающиеся фото-панели: видно только заголовки,
 //     описание — у активной панели (сама листается, на наведении — выбранная).
 // Ч/б. Двуязычно. TODO: фото панелей заменить на съёмку, которую пришлёт заказчица.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 
 type Loc = { ru: string; en: string };
@@ -58,9 +58,8 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
   // Панели преимуществ: авто-листание, пауза при наведении
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  // Телефон/планшет: панель раскрывается при прокрутке — активна та, что ближе к центру экрана
+  // Телефон/планшет: раскрываем панели по нажатию
   const [mobile, setMobile] = useState(false);
-  const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const mq = matchMedia("(max-width: 1023px)");
     const upd = () => setMobile(mq.matches);
@@ -68,42 +67,9 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
     mq.addEventListener("change", upd);
     return () => mq.removeEventListener("change", upd);
   }, []);
-  useEffect(() => {
-    if (!mobile) return;
-    const box0 = wrap.current;
-    let raf = 0;
-    // Высота каждой панели плавно следует за прокруткой: прогресс t по блоку →︎ «колокол» вокруг
-    // текущей панели (соседняя растёт ровно настолько, насколько сжимается текущая — без рывков).
-    const OPEN = innerWidth >= 640 ? 360 : 300, SHUT = 64, STEP = 150;
-    const pick = () => {
-      raf = 0;
-      const box = wrap.current;
-      if (!box) return;
-      const items = Array.from(box.children) as HTMLElement[];
-      const n = items.length;
-      let t = (innerHeight * 0.55 - box.getBoundingClientRect().top) / STEP;
-      t = Math.min(n - 0.5, Math.max(0.5, t));
-      items.forEach((el, i) => {
-        const o = Math.max(0, 1 - Math.abs(t - (i + 0.5)));
-        const e = o * o * (3 - 2 * o); // мягкое ускорение/замедление
-        el.style.setProperty("height", `${SHUT + (OPEN - SHUT) * e}px`);
-        el.style.setProperty("transition", "none");
-      });
-      setActive(Math.min(n - 1, Math.max(0, Math.round(t - 0.5))));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
-    pick();
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-      // вернуть управление высотой классам (для компьютера)
-      (box0 ? (Array.from(box0.children) as HTMLElement[]) : []).forEach((el) => { el.style.removeProperty("height"); el.style.removeProperty("transition"); });
-    };
-  }, [mobile]);
   // Компьютер: авто-листание, пауза при наведении
   useEffect(() => {
-    if (paused || mobile) return;
+    if (paused || mobile || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setTimeout(() => setActive((i) => (i + 1) % points.length), AUTO_MS);
     return () => clearTimeout(id);
   }, [active, paused, mobile, points.length]);
@@ -114,7 +80,6 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
         {title && <h2 className="section-heading r-reveal text-center text-[#17191a]">{title[lang]}</h2>}
         {/* Пять преимуществ — раскрывающиеся фото-панели */}
         <div
-          ref={wrap}
           className="flex flex-col gap-2 lg:h-[min(520px,62vh)] lg:flex-row lg:gap-3"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -125,12 +90,12 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
               <button
                 key={pt.title.ru}
                 type="button"
-                onMouseEnter={() => setActive(i)}
+                onMouseEnter={() => !mobile && setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
                 aria-expanded={on}
-                className={`group relative isolate overflow-hidden rounded-[20px] text-left text-white transition-[flex-grow,height] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] lg:h-auto lg:min-w-0 ${
-                  on ? "h-[300px] sm:h-[360px] lg:flex-[3.6_1_0%]" : "h-[64px] lg:flex-[1_1_0%]"
+                className={`group relative isolate overflow-hidden rounded-[20px] text-left text-white transition-[flex-grow,height] duration-[420ms] lg:duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] lg:h-auto lg:min-w-0 ${
+                  on ? "h-[252px] sm:h-[360px] lg:flex-[3.6_1_0%]" : "h-[76px] lg:flex-[1_1_0%]"
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,7 +108,7 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
                 <div
                   className="absolute inset-0 -z-10"
                   // Без затемнения фото: только лёгкая тень у самого низа, чтобы читался белый текст
-                  style={{ backgroundImage: "linear-gradient(to top, rgba(0,0,0,.42), rgba(0,0,0,0) 38%)" }}
+                  style={mobile ? { backgroundImage: "linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.12))" } : { backgroundImage: "linear-gradient(to top, rgba(0,0,0,.42), rgba(0,0,0,0) 38%)" }}
                 />
 
                 {/* Номер */}
@@ -170,8 +135,8 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
                     {pt.title[lang]}
                   </h3>
                   {pt.desc[lang] && <p
-                    className={`max-w-[460px] !text-[10px] leading-[1.5] sm:!text-[12.5px] sm:leading-[1.55] text-white/70 transition-all duration-500 [text-shadow:0_1px_12px_rgba(0,0,0,.45)] lg:!text-[14px] ${
-                      on ? "mt-3 max-h-40 translate-y-0 opacity-100 delay-300" : "max-h-0 translate-y-4 opacity-0"
+                    className={`max-w-[460px] !text-[13px] leading-[1.5] sm:!text-[12.5px] sm:leading-[1.55] text-white/95 lg:text-white/70 transition-all duration-500 [text-shadow:0_1px_12px_rgba(0,0,0,.45)] lg:!text-[14px] ${
+                      on ? "mt-3 max-h-40 translate-y-0 opacity-100 delay-300" : "max-h-0 overflow-hidden lg:translate-y-4 opacity-0"
                     }`}
                   >
                     {pt.desc[lang]}
@@ -180,7 +145,7 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
 
                 {/* Полоса таймера авто-листания */}
                 {on && (
-                  <span className="absolute inset-x-0 bottom-0 h-[2px] bg-white/20">
+                  <span className="absolute inset-x-0 bottom-0 hidden lg:block h-[2px] bg-white/20">
                     <span
                       key={`${active}-${paused}`}
                       className="block h-full bg-white"

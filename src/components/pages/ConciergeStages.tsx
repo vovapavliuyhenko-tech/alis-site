@@ -52,7 +52,7 @@ export default function ConciergeStages({
   // Текст этапа «вырастает» при прокрутке, как во втором блоке главной:
   // пока панель въезжает снизу — 50 % и ниже на 50px, к моменту, когда панель встала, — 100 %
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(max-width: 639px), (prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const apply = () => {
       raf = 0;
@@ -81,7 +81,7 @@ export default function ConciergeStages({
   return (
     <section id={sectionId} className="relative scroll-mt-24 bg-white section-y">
       {title && (
-        <div className="r-reveal mx-auto w-[96%] max-w-[1760px] pt-12 pb-12 text-center lg:pt-[60px] lg:pb-16">
+        <div className="r-reveal mx-auto w-[96%] max-w-[1760px] pb-5 sm:pt-12 sm:pb-12 text-center lg:pt-[60px] lg:pb-16">
           <h2 className="font-serif-display text-[22px] font-normal uppercase leading-[1.2] tracking-[0.02em] text-[#17191a] lg:text-[28px]">
             {title[lang]}
           </h2>
@@ -93,11 +93,11 @@ export default function ConciergeStages({
         return (
           <div
             key={s.name.ru}
-            className={`relative h-svh min-h-[560px] w-full overflow-hidden rounded-t-[28px] lg:rounded-[28px] ${i === stages.length - 1 ? "rounded-b-[28px]" : ""} shadow-[0_-4px_10px_-8px_rgba(23,25,26,0.12),0_8px_18px_-10px_rgba(23,25,26,0.18)] sticky top-0`}
+            className={`relative max-sm:mx-[var(--gutter)] max-sm:w-auto max-sm:mb-4 max-sm:rounded-[20px] sm:h-svh sm:min-h-[560px] w-full overflow-hidden rounded-t-[28px] lg:rounded-[28px] ${i === stages.length - 1 ? "rounded-b-[28px]" : ""} shadow-[0_-4px_10px_-8px_rgba(23,25,26,0.12),0_8px_18px_-10px_rgba(23,25,26,0.18)] sm:sticky sm:top-0`}
           >
             <div className="grid h-full grid-cols-1 lg:grid-cols-2">
               {/* Текст — по центру, мелкий */}
-              <div data-fab-avoid className={`flex flex-col items-center justify-center bg-white px-8 py-14 text-center lg:px-[6vw] ${photoRight ? "lg:order-1" : "lg:order-2"}`}>
+              <div data-fab-avoid className={`flex flex-col items-center justify-center bg-white px-5 py-7 sm:px-8 sm:py-14 text-center lg:px-[6vw] ${photoRight ? "lg:order-1" : "lg:order-2"}`}>
                 <div
                   ref={(el) => {
                     texts.current[i] = el;
@@ -110,7 +110,7 @@ export default function ConciergeStages({
                 <h3 className="mt-4 max-w-[26ch] font-serif-display text-[20px] sm:mt-6 sm:max-w-[18ch] font-normal uppercase leading-[1.2] tracking-[0.02em] text-[#17191a] lg:text-[24px]">
                   {s.heading[lang]}
                 </h3>
-                <p className="mt-3 max-w-[335px] !text-[11px] leading-[1.55] text-[#17191a]/65 sm:mt-5 sm:max-w-md sm:!text-[13px] lg:!text-[13.5px]">
+                <p className="mt-3 max-w-[335px] !text-[13px] leading-[1.55] text-[#17191a]/65 sm:mt-5 sm:max-w-md sm:!text-[13px] lg:!text-[13.5px]">
                   <RichText text={s.desc[lang]} />
                 </p>
                 </div>
@@ -118,7 +118,7 @@ export default function ConciergeStages({
 
               {/* Фото — половина экрана в ширину */}
               {/* Телефон: фото без скруглений, у последнего этапа — скругление снизу */}
-              <div className={`relative min-h-[42vh] overflow-hidden ${i === stages.length - 1 ? "max-lg:rounded-b-[28px]" : ""} ${photoRight ? "lg:order-2" : "lg:order-1"}`}>
+              <div className={`relative max-sm:aspect-[3/2] sm:min-h-[42vh] overflow-hidden ${i === stages.length - 1 ? "max-lg:rounded-b-[28px]" : ""} ${photoRight ? "lg:order-2" : "lg:order-1"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={s.photo}

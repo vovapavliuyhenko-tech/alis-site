@@ -30,7 +30,7 @@ export default function TeamPage() {
       <div id="hero-end" aria-hidden className="h-0" />
       <div className="relative z-10 bg-white page-end">
 
-        {/* 2 — Команда: основатель, директор консьерж-направления, управляющая салона */}
+        {/* 2 — Команда: основатель, директор, менеджер */}
         <BlockLabel ru="Команда" en="Team" />
         <TeamPeople />
 

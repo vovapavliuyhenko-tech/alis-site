@@ -73,6 +73,7 @@ export function useFitLines(el: RefObject<HTMLElement | null>, maxLines = 3, min
     if (!node) return;
     const fit = () => {
       node.style.removeProperty("font-size");
+      if (matchMedia("(max-width: 639px)").matches) return;
       let size = parseFloat(getComputedStyle(node).fontSize);
       const lines = () => {
         const lh = parseFloat(getComputedStyle(node).lineHeight) || size * 1.2;

@@ -1,7 +1,7 @@
 "use client";
 // СТРАНИЦА «ВАКАНСИИ» — блоки по брифу заказчицы:
 //  TeamPeople       — «Команда ÁLIS BEAUTY — люди, которым доверяют свою красоту»: 3 карточки
-//                     (основатель, директор консьерж-направления, управляющая салона);
+//                     (основатель, директор, менеджер);
 //  JoinInternational — #international: работа на событиях в разных городах и странах;
 //  JoinSalon        — #salon: команда салона в Новороссийске, «Кого ищем» (список ниже — Vacancies);
 //  JoinSteps        — «Как присоединиться?» 4 шага и кнопка к анкете #join.
@@ -14,7 +14,7 @@ const MANAGER_WA = "https://wa.me/79888887728"; // «Получить подро
 
 const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc }[] = [
   {
-    role: { ru: "Управляющая салона", en: "Salon manager" },
+    role: { ru: "Менеджер", en: "Manager" },
     name: { ru: "Ани Макунц", en: "Ani Makunts" },
     photo: "/assets/alis/team-ani.webp",
     bio: {
@@ -32,7 +32,7 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc
     },
   },
   {
-    role: { ru: "Директор консьерж-направления", en: "Head of the concierge service" },
+    role: { ru: "Директор", en: "Director" },
     name: { ru: "Зера", en: "Zera" },
     photo: "/assets/alis/team-zera.webp",
     position: "50% 22%",
@@ -65,7 +65,7 @@ export function TeamPeople() {
               onClick={() => setFlipped((value) => value === i ? null : i)}
               className="group relative block w-full text-left [perspective:1200px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17191a] focus-visible:ring-offset-4"
             >
-              <span className={`relative block h-[360px] w-full rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.28)] transition-transform duration-[950ms] ease-[cubic-bezier(.22,.61,.36,1)] [transform-style:preserve-3d] [will-change:transform] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] sm:h-[380px] lg:h-[420px] ${flipped === i ? "[transform:rotateY(180deg)]" : ""}`}>
+              <span className={`relative block h-[400px] w-full rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.28)] transition-transform duration-[560ms] sm:duration-[950ms] ease-[cubic-bezier(.22,.61,.36,1)] [transform-style:preserve-3d] [will-change:transform] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] sm:h-[380px] lg:h-[420px] ${flipped === i ? "[transform:rotateY(180deg)]" : ""}`}>
                 <span className="absolute inset-0 overflow-hidden rounded-[20px] [backface-visibility:hidden]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -93,7 +93,7 @@ export function TeamPeople() {
                   <span className="text-[9px] uppercase tracking-[0.18em] text-[#17191a]/50 sm:text-[10px]">{p.role[lang]}</span>
                   <span className="mt-2 font-display text-[19px] uppercase leading-tight tracking-[0.03em] sm:text-[22px]">{p.name[lang]}</span>
                   <span aria-hidden className="my-4 block h-px w-full bg-[#17191a]/15" />
-                  <span className="whitespace-pre-line text-[11px] leading-[1.5] text-[#17191a]/75 sm:text-[12px] sm:leading-[1.55]">{p.bio[lang]}</span>
+                  <span className="whitespace-pre-line text-[13px] leading-[1.5] text-[#17191a]/75 sm:text-[12px] sm:leading-[1.55]">{p.bio[lang]}</span>
                 </span>
               </span>
             </button>
@@ -143,10 +143,10 @@ export function JoinInternational() {
         ))}
       </ul>
       <div className="mt-6 grid w-full max-w-[460px] gap-2 self-center sm:grid-cols-2 md:self-start">
-        <a href="#join" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4">
+        <a href="#join" className="flex items-center justify-center text-center sm:whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4">
           {en ? "Fill in the form" : "Заполнить анкету"}
         </a>
-        <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-4">
+        <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center text-center sm:whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-3 py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-4">
           {en ? "Get full terms" : "Получить подробные условия"}
         </a>
       </div>
@@ -209,10 +209,10 @@ export function JoinButtons() {
   const en = lang === "en";
   return (
     <div className="mx-auto mt-6 grid w-[96%] max-w-[760px] gap-2 sm:grid-cols-2 sm:gap-3">
-      <a href="#join" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4 sm:text-[12px]">
+      <a href="#join" className="flex items-center justify-center text-center sm:whitespace-nowrap rounded-[12px] border border-[#17191a] bg-[#17191a] px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#17191a] sm:py-4 sm:text-[12px]">
         {en ? "Fill in the form" : "Заполнить анкету"}
       </a>
-      <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-4 sm:text-[12px]">
+      <a href={MANAGER_WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center text-center sm:whitespace-nowrap rounded-[12px] border border-[#17191a]/25 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#17191a] transition-colors duration-300 hover:border-[#17191a] sm:py-4 sm:text-[12px]">
         {en ? "Get full terms" : "Получить подробные условия"}
       </a>
     </div>

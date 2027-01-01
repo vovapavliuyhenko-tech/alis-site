@@ -26,7 +26,7 @@ function ExpandCard({ src, cap, back, hidden, moved, open, onToggle }: { src: st
         aria-expanded={open}
         onClick={() => { if (!moved.current) onToggle(); }}
         onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || (e.key === "Escape" && open))) { e.preventDefault(); onToggle(); } }}
-        className={`group relative flex h-[300px] cursor-pointer overflow-hidden rounded-[20px] bg-white outline-none transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
+        className={`group relative flex h-[clamp(320px,92vw,400px)] cursor-pointer overflow-hidden rounded-[20px] bg-white outline-none transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink motion-reduce:transition-none sm:h-[380px] lg:h-[540px] ${open ? "w-[min(425px,calc(100vw-32px))] sm:w-[565px] lg:w-[765px]" : "w-[225px] sm:w-[285px] lg:w-[405px]"}`}
       >
         {/* Фото */}
         <div className={`relative h-full shrink-0 overflow-hidden rounded-[20px] transition-[width] duration-500 ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none sm:w-[285px] lg:w-[405px] ${open ? "w-[min(36vw,180px)]" : "w-[225px]"}`}>
@@ -47,7 +47,7 @@ function ExpandCard({ src, cap, back, hidden, moved, open, onToggle }: { src: st
         {/* Текст — появляется при раскрытии */}
         <div inert={!open} onClick={(event) => event.stopPropagation()} className={`flex h-full w-[calc(min(425px,100vw-32px)-min(36vw,180px))] shrink-0 flex-col overflow-y-auto px-4 py-6 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none sm:w-[280px] sm:px-7 sm:py-8 lg:w-[360px] lg:px-9 lg:py-10 ${open ? "translate-x-0 opacity-100 delay-150" : "-translate-x-2 opacity-0 delay-0"}`}>
           {back.eyebrow && <span className="text-[10px] uppercase tracking-[0.2em] text-[#17191a]/50 sm:text-[11px]">{back.eyebrow[lang]}</span>}
-          <h3 className="mt-3 font-serif-display !text-[20px] font-normal uppercase leading-[1.15] tracking-[0.02em] text-[#17191a] sm:!text-[24px] lg:!text-[30px]">{back.title[lang]}</h3>
+          <h3 className="mt-3 font-serif-display !text-[16px] [overflow-wrap:anywhere] font-normal uppercase leading-[1.15] tracking-[0.02em] text-[#17191a] sm:!text-[24px] lg:!text-[30px]">{back.title[lang]}</h3>
           {back.text && <p className="mt-auto whitespace-pre-line pt-5 !text-[12px] leading-[1.6] text-[#17191a]/70 sm:!text-[13px] lg:!text-[14px]">{back.text[lang]}</p>}
           {back.cta && (
             <a

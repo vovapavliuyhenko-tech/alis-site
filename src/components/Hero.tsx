@@ -34,9 +34,12 @@ export default function Hero() {
   return (
     // Белая подложка — чтобы под скруглёнными нижними углами был белый фон, как у страницы
     <div className="bg-white">
-    <section ref={sec} className="relative isolate flex min-h-[100svh] flex-col items-center justify-end overflow-hidden rounded-b-[28px] bg-[#d9d7d3] text-white">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={bg} src={BG_PHOTO} alt={t("Мастера ÁLIS BEAUTY делают макияж и укладку", "ÁLIS BEAUTY artists styling hair and applying makeup")} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-[51%_0%] will-change-transform" />
+    <section ref={sec} className="site-cover relative isolate flex min-h-[100svh] flex-col items-center justify-end overflow-hidden rounded-b-[28px] bg-[#d9d7d3] text-white">
+      <picture className="contents">
+        <source media="(max-width: 639px)" srcSet="/assets/alis/cover-index.webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img ref={bg} src={BG_PHOTO} alt={t("Мастера ÁLIS BEAUTY делают макияж и укладку", "ÁLIS BEAUTY artists styling hair and applying makeup")} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-[51%_0%] will-change-transform" />
+      </picture>
       {/* Затемнение: сверху — под шапку, снизу — под текст (фото светлое, текст белый) */}
       <div
         aria-hidden
@@ -60,12 +63,11 @@ export default function Hero() {
         </h1>
         <p className="mt-3 max-w-[640px] lg:max-w-[780px] !text-[11.5px] leading-[1.55] text-white/85 sm:mt-4 sm:!text-[14px] sm:leading-[1.6] sm:text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,.35)] lg:!text-[15px]">
           {/* Телефон — короче (тот же смысл, 2–3 строки), компьютер — полный текст заказчицы */}
-          {/* Ровно 3 строки на любом телефоне: явные переносы + размер от ширины экрана */}
-          <span className="block text-[clamp(10px,3.05vw,11.5px)] sm:hidden">
+          <span className="block text-[13px] sm:hidden">
             {en ? (
-              <>A beauty salon in Novorossiysk and an international<br />team of artists for weddings, shoots and events —<br />across Russia, the CIS and Europe.</>
+              <>A beauty salon in Novorossiysk and an international team of artists for weddings, shoots and events — across Russia, the CIS and Europe.</>
             ) : (
-              <>Салон красоты в Новороссийске и международная<br />команда мастеров для свадеб, съёмок и событий —<br />по России, СНГ и Европе.</>
+              <>Салон красоты в Новороссийске и международная команда мастеров для свадеб, съёмок и событий — по России, СНГ и Европе.</>
             )}
           </span>
           <span className="hidden sm:inline">
@@ -85,7 +87,7 @@ export default function Hero() {
             <a
               href={b.href}
               {...(b.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={`flex w-full items-center justify-center whitespace-nowrap rounded-xl border px-2 py-3 sm:px-6 lg:px-8 text-[10px] font-medium uppercase tracking-[0.05em] backdrop-blur-md transition-colors duration-300 sm:py-3 sm:text-[13px] sm:tracking-[0.18em] lg:py-4 lg:text-[14px] ${b.light ? "border-white bg-white text-[#17191a] hover:bg-white/[0.18] hover:text-white" : "border-white/70 bg-white/[0.18] text-white hover:border-white hover:bg-white hover:text-[#17191a]"}`}
+              className={`flex w-full items-center justify-center sm:whitespace-nowrap rounded-xl border px-2 py-3 sm:px-6 lg:px-8 text-[10px] font-medium uppercase tracking-[0.05em] backdrop-blur-md transition-colors duration-300 sm:py-3 sm:text-[13px] sm:tracking-[0.18em] lg:py-4 lg:text-[14px] ${b.light ? "border-white bg-white text-[#17191a] hover:bg-white/[0.18] hover:text-white" : "border-white/70 bg-white/[0.18] text-white hover:border-white hover:bg-white hover:text-[#17191a]"}`}
             >
               {b.label}
             </a>

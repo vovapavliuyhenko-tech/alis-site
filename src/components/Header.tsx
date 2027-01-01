@@ -208,7 +208,7 @@ export default function Header() {
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label={lang === "en" ? "Menu" : "Меню"}
-            className={`flex h-10 w-10 items-center justify-center xl:hidden ${ink}`}
+            className={`flex h-11 w-11 items-center justify-center xl:hidden ${ink}`}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               {open ? <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /> : <path d="M4 8h16M4 16h16" strokeLinecap="round" />}
@@ -273,7 +273,7 @@ export default function Header() {
           <div className="alis-drawer absolute inset-y-0 left-0 flex w-[80%] max-w-[340px] flex-col overflow-y-auto bg-white px-6 pb-[max(20px,env(safe-area-inset-bottom))] pt-5 shadow-[20px_0_60px_-20px_rgba(23,25,26,0.35)]">
             <div className="flex items-center justify-between">
               <LogoWord variant="wine" className="h-[15px] w-auto" />
-              <button type="button" onClick={() => setOpen(false)} aria-label={lang === "en" ? "Close menu" : "Закрыть меню"} className="flex h-9 w-9 items-center justify-center text-[#17191a]">
+              <button type="button" onClick={() => setOpen(false)} aria-label={lang === "en" ? "Close menu" : "Закрыть меню"} className="flex h-11 w-11 items-center justify-center text-[#17191a]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
               </button>
             </div>
