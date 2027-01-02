@@ -5,6 +5,7 @@
 //  JoinInternational — #international: работа на событиях в разных городах и странах;
 //  JoinSalon        — #salon: команда салона в Новороссийске, «Кого ищем» (список ниже — Vacancies);
 //  JoinSteps        — «Как присоединиться?» 4 шага и кнопка к анкете #join.
+import DeferredImage from "@/components/ui/DeferredImage";
 import { useState } from "react";
 import { useLang } from "@/lib/i18n";
 
@@ -67,8 +68,7 @@ export function TeamPeople() {
             >
               <span className={`relative block h-[360px] w-full rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.28)] transition-transform duration-[950ms] ease-[cubic-bezier(.22,.61,.36,1)] [transform-style:preserve-3d] [will-change:transform] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] sm:h-[380px] lg:h-[420px] ${flipped === i ? "[transform:rotateY(180deg)]" : ""}`}>
                 <span className="absolute inset-0 overflow-hidden rounded-[20px] [backface-visibility:hidden]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <DeferredImage
                     src={p.photo}
                     alt=""
                     loading="lazy"
@@ -110,8 +110,7 @@ function Split({ id, photo, reverse, children }: { id: string; photo: string; re
     <section id={id} className="scroll-mt-24 bg-white section-y">
       <div className="mx-auto grid w-[96%] max-w-[1760px] items-stretch gap-4 md:grid-cols-2 lg:gap-6">
         <div className={`r-reveal relative min-h-[320px] overflow-hidden rounded-[28px] sm:min-h-[460px] ${reverse ? "md:order-1" : "md:order-2"}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <DeferredImage src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className={`r-reveal flex flex-col justify-center py-2 text-center md:py-6 md:text-left ${reverse ? "md:order-2 md:pl-6 lg:pl-14" : "md:order-1 md:pr-6 lg:pr-14"}`}>
           {children}

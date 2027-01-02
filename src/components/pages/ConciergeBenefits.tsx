@@ -4,6 +4,7 @@
 // пять преимуществ — раскрывающиеся фото-панели: видно только заголовки,
 //     описание — у активной панели (сама листается, на наведении — выбранная).
 // Ч/б. Двуязычно. TODO: фото панелей заменить на съёмку, которую пришлёт заказчица.
+import DeferredImage from "@/components/ui/DeferredImage";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 
@@ -133,8 +134,7 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
                   on ? "h-[300px] sm:h-[360px] lg:flex-[3.6_1_0%]" : "h-[64px] lg:flex-[1_1_0%]"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <DeferredImage
                   src={pt.img}
                   alt={pt.title[lang]}
                   loading="lazy"

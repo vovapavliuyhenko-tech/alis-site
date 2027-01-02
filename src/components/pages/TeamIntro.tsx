@@ -2,7 +2,7 @@
 // ОБЛОЖКА внутренних страниц — точно как первый блок главной (Hero); кнопка — по желанию:
 // фото на весь экран, затемнение снизу, заголовок капсом по центру в нижней части кадра.
 // Используется на всех страницах, кроме главной и контактов.
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useLang } from "@/lib/i18n";
 import { useHeroParallax } from "@/lib/useHeroParallax";
 import { SplitTitle, Grain, useHeroLive, useFitLines } from "@/components/ui/HeroFX";
@@ -38,6 +38,28 @@ export default function TeamIntro({
   // Эффект «статичного фона»: фото уезжает медленнее страницы
   const bg = useRef<HTMLImageElement>(null);
   const film = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const player = film.current;
+    if (!player) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = true;
+    const sync = () => {
+      if (document.hidden || !visible || reduced.matches) player.pause();
+      else void player.play().catch(() => { /* Keep poster if autoplay is blocked. */ });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(player);
+    document.addEventListener("visibilitychange", sync);
+    reduced.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reduced.removeEventListener("change", sync);
+    };
+  }, [video]);
   useHeroParallax(film);
   useHeroParallax(bg);
   // Кинематографичное появление + «живое фото» (смещение за мышкой, растворение при прокрутке)
@@ -59,8 +81,11 @@ export default function TeamIntro({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img ref={bg} src={photo} alt={`${title[lang]} — ÁLIS BEAUTY`} fetchPriority="high" className="hero-zoom absolute inset-x-0 top-0 -z-20 h-full w-full object-cover object-center will-change-transform lg:[filter:saturate(1.15)_contrast(1.04)]" />
       {video && (
-        <video ref={film} aria-hidden="true" muted playsInline autoPlay loop poster={photo}
+        <video ref={film} aria-hidden="true" muted playsInline preload="none" loop poster={photo}
           className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden">
+          {video === "/assets/alis/concierge-hero.mp4" && (
+            <source src="/assets/alis/concierge-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
+          )}
           <source src={video} type="video/mp4" />
         </video>
       )}

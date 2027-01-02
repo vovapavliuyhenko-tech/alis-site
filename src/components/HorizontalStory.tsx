@@ -53,7 +53,7 @@ const STAGES: Stage[] = [
       en: "We work long-lasting, precise and true to the vision — the look holds all day and looks flawless in any light.",
     },
     quote: { ru: "«Красиво там, где вы»", en: "“Beautiful wherever you are”" },
-    photo: "/assets/tild3535-313_bergamo.png",
+    photo: "/assets/tild3535-313_bergamo.webp",
   },
   {
     name: { ru: "Событие", en: "The event" },

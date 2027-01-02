@@ -2,6 +2,7 @@
 // БЛОК-ЛЕНТА на главной — фотографии бегут сами (JS-автоскролл через scrollLeft),
 // бег не прерывается при наведении. Клиент листает вручную: перетаскиванием/свайпом/трекпадом.
 // Под фото — полоса прогресса, отражающая позицию прокрутки (как на референсе).
+import DeferredImage from "@/components/ui/DeferredImage";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import LineCta from "@/components/ui/LineCta";
@@ -33,8 +34,7 @@ function ExpandCard({ src, cap, back, hidden, moved, open, onToggle }: { src: st
           {isVideo(src) ? (
             <video src={src} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
           ) : src ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt={hidden ? "" : (cap?.[lang] ?? back.title[lang])} draggable={false} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <DeferredImage src={src} alt={hidden ? "" : (cap?.[lang] ?? back.title[lang])} draggable={false} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
           ) : null}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" hidden={!src} />
           {cap && (
@@ -95,8 +95,7 @@ function Track({ items, hidden = false, moved, openCard, onToggle }: { items: Ma
         const alt = hidden ? "" : cap ? `${cap[lang]} — ÁLIS BEAUTY` : lang === "en" ? `ÁLIS BEAUTY — photo ${i + 1}` : `ÁLIS BEAUTY — фото ${i + 1}`;
         const inner = (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} draggable={false} loading="lazy" decoding="async" className="h-full w-full rounded-[20px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <DeferredImage src={src} alt={alt} draggable={false} loading="lazy" decoding="async" className="h-full w-full rounded-[20px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
           </>
         );
         return (

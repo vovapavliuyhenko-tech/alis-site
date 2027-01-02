@@ -1,5 +1,6 @@
 "use client";
 
+import DeferredImage from "@/components/ui/DeferredImage";
 import { useState, useRef } from "react";
 import { useLang } from "@/lib/i18n";
 
@@ -123,8 +124,7 @@ export default function ConciergePackages() {
         {/* Справа: фото и описание выбранного тарифа */}
         <div className="r-reveal relative min-h-[460px] overflow-hidden rounded-[28px] bg-[#17191a] text-white sm:min-h-[540px] lg:min-h-0">
           {PACKS.map((x, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <DeferredImage
               key={x.img}
               src={x.img}
               alt={i === cur ? `${x.name} — ÁLIS BEAUTY` : ""}

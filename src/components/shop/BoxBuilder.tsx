@@ -75,6 +75,8 @@ export default function BoxBuilder() {
             <div className="flex aspect-square w-full max-w-[220px] items-center justify-center sm:max-w-[440px] lg:h-[74%] lg:w-auto lg:max-w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                loading="lazy"
+                decoding="async"
                 key={img}
                 src={img}
                 alt={en ? `ÁLIS BEAUTY gift box — ${tr(BOX_COLORS[color].label).toLowerCase()}, ${tr(sizeDef.label)}` : `Подарочный бокс ÁLIS BEAUTY — ${BOX_COLORS[color].label.toLowerCase()}, ${sizeDef.label}`}
@@ -91,7 +93,7 @@ export default function BoxBuilder() {
                     <button key={it} type="button" onClick={() => toggle(it)} title={`${T("Убрать", "Remove")}: ${it}`} className="group/i relative h-9 w-9 overflow-hidden rounded-[10px] bg-white ring-1 ring-[#17191a]/10 sm:h-11 sm:w-11">
                       {p?.img ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={p.img} alt={it} className="h-full w-full object-contain" />
+                        <img loading="lazy" decoding="async" src={p.img} alt={it} className="h-full w-full object-contain" />
                       ) : (
                         <span className="flex h-full w-full items-center justify-center text-[8px] uppercase text-[#17191a]/50">{p?.brand.slice(0, 4)}</span>
                       )}
@@ -184,7 +186,7 @@ export default function BoxBuilder() {
                           >
                             <span className={`relative block aspect-square overflow-hidden rounded-[14px] bg-[#f6f4f1] transition-all duration-300 ${on ? "ring-2 ring-[#17191a]" : "ring-0 group-hover:ring-1 group-hover:ring-[#17191a]/25"}`}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={p.img} alt={p.name} className={`h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)] ${on ? "scale-[0.92]" : "group-hover:scale-[1.04]"}`} />
+                              <img loading="lazy" decoding="async" src={p.img} alt={p.name} className={`h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)] ${on ? "scale-[0.92]" : "group-hover:scale-[1.04]"}`} />
                               <span aria-hidden className={`absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-[12px] transition-all duration-300 ${on ? "scale-100 bg-[#17191a] text-white" : "scale-90 bg-white text-[#17191a]/50 shadow-[0_1px_4px_rgba(0,0,0,.08)] group-hover:scale-100 group-hover:text-[#17191a]"}`}>
                                 {on ? "✓︎" : "+"}
                               </span>

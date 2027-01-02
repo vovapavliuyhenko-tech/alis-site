@@ -7,6 +7,7 @@
 //  GiftBox        — подарочный бокс: 3 фото, текст и связь с менеджером;
 //  CertBuilder    — конструктор сертификата: открытка, сумма, пожелание, день и час →︎ CRM.
 // Цены категорий считаются из каталога. TODO: фото бокса, открыток и суммы сертификатов — от заказчицы.
+import DeferredImage from "@/components/ui/DeferredImage";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
@@ -39,8 +40,7 @@ export function ShopCategories() {
             const inner = (
               <>
                 <div className="aspect-square w-[62%] overflow-hidden rounded-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.img} alt={c.title[lang]} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]" />
+                  <DeferredImage src={c.img} alt={c.title[lang]} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]" />
                 </div>
                 <span className="mt-4 text-center text-[11px] uppercase leading-[1.35] tracking-[0.08em] text-[#17191a] lg:text-[12px]">{c.title[lang]}</span>
                 <span className="mt-1 text-[10.5px] text-[#17191a]/50 lg:text-[11.5px]">{c.price[lang]}</span>
@@ -143,8 +143,7 @@ export function GiftBox() {
           {BOX_PHOTOS.map((src, i) => (
             <div key={src} ref={(el) => { fans.current[i] = el; }} className="relative will-change-transform">
               <div className="group relative aspect-[4/5] overflow-hidden rounded-[20px] shadow-[0_24px_60px_-30px_rgba(23,25,26,0.4)] transition-[translate] duration-700 ease-[cubic-bezier(.22,.61,.36,1)] hover:-translate-y-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={en ? "ÁLIS BEAUTY gift box" : "Подарочный бокс ÁLIS BEAUTY"} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-[1.06]" />
+                <DeferredImage src={src} alt={en ? "ÁLIS BEAUTY gift box" : "Подарочный бокс ÁLIS BEAUTY"} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-[1.06]" />
               </div>
             </div>
           ))}

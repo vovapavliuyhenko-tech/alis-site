@@ -8,7 +8,7 @@ export default function ServiceWorker() {
   useEffect(() => {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
     // updateViaCache: "none" — браузер всегда проверяет свежую версию sw.js, обновления доходят сразу
-    const register = () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((r) => r.update()).catch(() => {});
+    const register = () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
     if (document.readyState === "complete") register();
     else {
       window.addEventListener("load", register, { once: true });

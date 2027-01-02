@@ -34,7 +34,7 @@ export const REVIEWS: Review[] = [
       ru: "Лучшее начало дня. Благодарю Екатерину за идеальную укладку и администратора за тёплый приём.",
       en: "The best start to the day. Thank you Ekaterina for the perfect styling and the receptionist for the warm welcome.",
     },
-    photo: "/assets/tild3535-313_bergamo.png",
+    photo: "/assets/tild3535-313_bergamo.webp",
   },
   {
     name: { ru: "Анна Ч.", en: "Anna Ch." },
@@ -106,7 +106,7 @@ export const REVIEWS: Review[] = [
       ru: "От всей души советую! Персонал грамотно подберёт услугу для ваших волос, уход можно купить домой прямо на месте, а вкусный кофе возвращает снова и снова.",
       en: "I wholeheartedly recommend it! The staff picks the right service for your hair, you can buy home care on the spot, and the coffee brings you back again and again.",
     },
-    photo: "/assets/tild3535-313_bergamo.png",
+    photo: "/assets/tild3535-313_bergamo.webp",
   },
   {
     name: { ru: "Евгения Е.", en: "Evgenia E." },

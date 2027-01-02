@@ -6,23 +6,9 @@ const VERSION = "alis-v4"; // поднята — у всех посетител�
 const STATIC_CACHE = `static-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 
-const PRECACHE_PAGES = ["/", "/salon", "/team", "/concierge", "/contacts", "/cooperation"];
-const PRECACHE_ASSETS = [
-  "/assets/logo-emblem-wine.png",
-  "/assets/logo-word-wine.png",
-  "/assets/logo-emblem-cream.png",
-  "/assets/logo-word-cream.png",
-];
-
+// Cache pages when visited instead of competing with the first screen.
 self.addEventListener("install", (event) => {
-  self.skipWaiting();
-  event.waitUntil((async () => {
-    const pages = await caches.open(PAGE_CACHE);
-    const statics = await caches.open(STATIC_CACHE);
-    // Кэшируем поштучно, чтобы одна ошибка не сорвала весь install
-    await Promise.allSettled(PRECACHE_PAGES.map((u) => pages.add(u)));
-    await Promise.allSettled(PRECACHE_ASSETS.map((u) => statics.add(u)));
-  })());
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", (event) => {
@@ -40,7 +26,7 @@ const isStatic = (url) =>
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || req.destination === "video" || req.headers.has("range")) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // только свой домен
   // Данные страниц Next.js (переходы по ссылкам внутри сайта) — всегда из сети,
@@ -71,7 +57,7 @@ self.addEventListener("fetch", (event) => {
       if (cached) return cached;
       const response = await fetch(req);
       if (response.ok) {
-        try { await cache.put(req, response.clone()); } catch { /* Storage quota */ }
+        void cache.put(req, response.clone()).catch(() => {});
       }
       return response;
     })());

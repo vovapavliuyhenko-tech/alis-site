@@ -49,7 +49,7 @@ const TEAM: Member[] = [
       { ru: "свадебные укладки", en: "bridal hair" },
       { ru: "локоны", en: "curls" },
     ],
-    photo: "/assets/tild3535-313_bergamo.png",
+    photo: "/assets/tild3535-313_bergamo.webp",
   },
   {
     name: { ru: "Екатерина", en: "Ekaterina" },
