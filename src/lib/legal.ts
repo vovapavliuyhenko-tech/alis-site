@@ -1,3 +1,5 @@
+import { SITE_URL } from "./site";
+
 // Реквизиты оператора / продавца — ИП Тарзян Дайана Ивановна.
 // Используются в Политике конфиденциальности, Публичной оферте и Cookie-политике.
 export const COMPANY = {
@@ -18,7 +20,7 @@ export const COMPANY = {
   account: "40802810700005921128",
   okved: "96.02",
   taxSystem: "УСН (упрощённая система налогообложения)",
-  site: "alis-site-one.vercel.app",
+  site: new URL(SITE_URL).hostname,
 } as const;
 
 // Дата последней редакции документов (обновляйте при изменениях).
