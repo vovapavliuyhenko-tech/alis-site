@@ -391,11 +391,16 @@ html.menu-open .booking-fab { opacity: 0; pointer-events: none; }
   animation-range: 0 60vh;
 }
 
-/* ===== Поля ввода во всех формах — аккуратный мелкий текст.
-   (Автоувеличение страницы на iPhone при нажатии отключено в layout.tsx — viewport maximumScale) ===== */
+/* На сенсорных экранах размер 16px предотвращает зум при фокусе в Safari.
+   Масштабирование жестами остаётся доступным. */
 input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 14px !important; }
-@media (max-width: 639px) {
-  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 12.5px !important; }
+@layer base {
+  @media (max-width: 767px), (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea, [contenteditable="true"] {
+      font-size: 16px !important;
+      scroll-margin-block: 84px;
+    }
+  }
 }
 
 html:has(.hair-dialog[open]) { overflow: hidden; }

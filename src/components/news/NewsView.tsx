@@ -2,7 +2,6 @@
 // Новости ÁLIS BEAUTY — по образцу блога PALOMA: сетка карточек (первая — крупная, на 2 колонки),
 // страница новости с обложкой, текстом, галереей и «Читайте также».
 // Без r-reveal: карточки перерисовываются при смене рубрики, а ScrollReveal сканирует только при монтировании.
-import DeferredImage from "@/components/ui/DeferredImage";
 import Link from "next/link";
 import { useLang, type Lang } from "@/lib/i18n";
 import { NEWS, NEWS_CATS, YCLIENTS, type NewsItem } from "@/lib/news";
@@ -40,7 +39,8 @@ export function NewsCard({ n }: { n: NewsItem }) {
   return (
     <article className="group flex flex-col">
       <Link href={href} className="block overflow-hidden rounded-[20px] bg-[#f2f1ee]">
-        <DeferredImage src={n.image} alt={n.title[lang]} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={n.image} alt={n.title[lang]} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
       </Link>
       <div className="flex flex-1 flex-col pt-5 lg:pt-6">
         <Line n={n} lang={lang} />
@@ -58,14 +58,14 @@ export function NewsCard({ n }: { n: NewsItem }) {
 
 // Новость в ленте — без плашки: крупное фото и рядом много воздуха с коротким текстом.
 // flip — фото справа, текст слева (в ленте стороны чередуются)
-function NewsFeature({ n, flip = false, first }: { n: NewsItem; flip?: boolean; first: boolean }) {
-  const Photo = first ? "img" : DeferredImage;
+function NewsFeature({ n, flip = false }: { n: NewsItem; flip?: boolean }) {
   const { lang } = useLang();
   const href = `/news/${n.slug}`;
   return (
     <article className={`group grid items-center gap-8 lg:gap-20 ${flip ? "lg:grid-cols-[1fr_1.2fr]" : "lg:grid-cols-[1.2fr_1fr]"}`}>
       <Link href={href} className={`block overflow-hidden rounded-[28px] bg-[#f2f1ee] ${flip ? "lg:order-2" : ""}`}>
-        <Photo src={n.image} alt={n.title[lang]} className="aspect-[4/3] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03] lg:aspect-[5/4]" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={n.image} alt={n.title[lang]} className="aspect-[4/3] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03] lg:aspect-[5/4]" />
       </Link>
       <div className={`max-w-[520px] max-lg:mx-auto max-lg:text-center ${flip ? "lg:order-1 lg:justify-self-end" : ""}`}>
         <div className="max-lg:flex max-lg:flex-col max-lg:items-center">
@@ -94,7 +94,7 @@ export function NewsGrid() {
         {/* Все новости — крупным форматом, фото и текст меняются сторонами */}
         <div className="flex flex-col gap-16 sm:gap-20 lg:gap-32">
           {NEWS.map((n, i) => (
-            <NewsFeature key={n.slug} n={n} first={i === 0} flip={i % 2 === 1} />
+            <NewsFeature key={n.slug} n={n} flip={i % 2 === 1} />
           ))}
         </div>
       </div>
@@ -150,7 +150,8 @@ export function NewsArticle({ n }: { n: NewsItem }) {
         <section className="gap-top">
           <div className="mx-auto grid w-[96%] max-w-[1760px] grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
             {n.gallery.map((src) => (
-              <DeferredImage key={src} src={src} alt={n.title[lang]} loading="lazy" className="aspect-[3/4] w-full rounded-[12px] object-cover last:max-lg:hidden" />
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt={n.title[lang]} loading="lazy" className="aspect-[3/4] w-full rounded-[12px] object-cover last:max-lg:hidden" />
             ))}
           </div>
         </section>

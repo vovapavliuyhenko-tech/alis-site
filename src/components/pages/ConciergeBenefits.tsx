@@ -4,7 +4,6 @@
 // пять преимуществ — раскрывающиеся фото-панели: видно только заголовки,
 //     описание — у активной панели (сама листается, на наведении — выбранная).
 // Ч/б. Двуязычно. TODO: фото панелей заменить на съёмку, которую пришлёт заказчица.
-import DeferredImage from "@/components/ui/DeferredImage";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 
@@ -61,6 +60,7 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
   const [paused, setPaused] = useState(false);
   // Телефон/планшет: панель раскрывается при прокрутке — активна та, что ближе к центру экрана
   const [mobile, setMobile] = useState(false);
+  const [manual, setManual] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const mq = matchMedia("(max-width: 1023px)");
@@ -72,6 +72,15 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
   useEffect(() => {
     if (!mobile) return;
     const box0 = wrap.current;
+    // Let the selected card keep its full height until the visitor leaves this block.
+    if (manual && box0) {
+      if (!("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) setManual(false);
+      });
+      observer.observe(box0);
+      return () => observer.disconnect();
+    }
     let raf = 0;
     // Высота каждой панели плавно следует за прокруткой: прогресс t по блоку →︎ «колокол» вокруг
     // текущей панели (соседняя растёт ровно настолько, насколько сжимается текущая — без рывков).
@@ -101,7 +110,7 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
       // вернуть управление высотой классам (для компьютера)
       (box0 ? (Array.from(box0.children) as HTMLElement[]) : []).forEach((el) => { el.style.removeProperty("height"); el.style.removeProperty("transition"); });
     };
-  }, [mobile]);
+  }, [mobile, manual]);
   // Компьютер: авто-листание, пауза при наведении
   useEffect(() => {
     if (paused || mobile) return;
@@ -126,15 +135,16 @@ export default function ConciergeBenefits({ points = POINTS, title, sectionId = 
               <button
                 key={pt.title.ru}
                 type="button"
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
+                onMouseEnter={() => { if (!mobile) setActive(i); }}
+                onFocus={() => { if (!mobile) setActive(i); }}
+                onClick={() => { setActive(i); if (mobile) setManual(true); }}
                 aria-expanded={on}
                 className={`group relative isolate overflow-hidden rounded-[20px] text-left text-white transition-[flex-grow,height] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] lg:h-auto lg:min-w-0 ${
                   on ? "h-[300px] sm:h-[360px] lg:flex-[3.6_1_0%]" : "h-[64px] lg:flex-[1_1_0%]"
                 }`}
               >
-                <DeferredImage
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={pt.img}
                   alt={pt.title[lang]}
                   loading="lazy"

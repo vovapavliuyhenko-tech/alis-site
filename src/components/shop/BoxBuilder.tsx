@@ -69,7 +69,7 @@ export default function BoxBuilder() {
           </p>
         </div>
 
-        <div className="grid overflow-hidden rounded-[22px] border border-[#17191a]/[0.06] bg-white shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:rounded-[28px] lg:h-[clamp(480px,31.5vw,620px)] lg:grid-cols-2">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[22px] border border-[#17191a]/[0.06] bg-white shadow-[0_24px_50px_-28px_rgba(23,25,26,0.35)] sm:rounded-[28px] lg:h-[clamp(480px,31.5vw,620px)] lg:grid-cols-2">
           {/* Слева — коробка */}
           <div className="flex flex-col items-center justify-center bg-white p-4 sm:p-10 lg:min-h-0 lg:p-8 lg:border-r lg:border-[#17191a]/[0.06]">
             <div className="flex aspect-square w-full max-w-[220px] items-center justify-center sm:max-w-[440px] lg:h-[74%] lg:w-auto lg:max-w-full">
@@ -106,7 +106,7 @@ export default function BoxBuilder() {
           </div>
 
           {/* Справа — один шаг */}
-          <div className="flex min-h-0 flex-col p-4 sm:p-10 lg:p-8">
+          <div className="flex min-h-0 min-w-0 flex-col p-4 sm:p-10 lg:p-8">
             <div className="flex items-center gap-2">
               {STEPS.map((s, i) => (
                 <span key={s} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-[#17191a]" : "bg-[#17191a]/12"}`} />
@@ -151,7 +151,7 @@ export default function BoxBuilder() {
 
               {step === 2 && (
                 <>
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <h3 className="!text-[18px] text-[#17191a] sm:!text-[22px] lg:!text-[28px]">{T("Наполнение", "Contents")}</h3>
                     {/* Счётчик выбранного — «тикает» при каждом изменении */}
                     <span key={count} className={`text-[12px] tabular-nums transition-colors ${count ? "animate-[box-pop_.35s_ease] text-[#17191a]" : "text-[#17191a]/40"}`}>
@@ -159,7 +159,7 @@ export default function BoxBuilder() {
                     </span>
                   </div>
                   {/* Вкладки-«таблетки» с числом выбранного в каждой */}
-                  <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="-mx-1 mt-4 flex shrink-0 gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {GROUPS.map((g, i) => {
                       const n = g.items.filter((p) => items.includes(p.name)).length;
                       return (
@@ -172,7 +172,7 @@ export default function BoxBuilder() {
                   </div>
                   {/* Сетка товаров: без своей полосы прокрутки, мягкое растворение снизу; вся карточка — кнопка */}
                   <div key={group} className="relative mt-4 min-h-0 flex-1">
-                    <div className="grid max-h-[392px] grid-cols-3 content-start gap-x-2 gap-y-3 overflow-y-auto pb-6 [scrollbar-width:none] sm:gap-x-2.5 sm:gap-y-4 lg:h-full lg:max-h-none [&::-webkit-scrollbar]:hidden sm:grid-cols-4">
+                    <div className="grid max-h-[392px] grid-cols-2 content-start gap-x-2 gap-y-3 overflow-y-auto pb-6 [scrollbar-width:none] sm:gap-x-2.5 sm:gap-y-4 lg:h-full lg:max-h-none [&::-webkit-scrollbar]:hidden sm:grid-cols-4">
                       {GROUPS[group].items.map((p, k) => {
                         const on = items.includes(p.name);
                         return (
@@ -182,16 +182,16 @@ export default function BoxBuilder() {
                             onClick={() => toggle(p.name)}
                             aria-pressed={on}
                             style={{ animationDelay: `${k * 25}ms` }}
-                            className="group flex animate-[box-in_.45s_cubic-bezier(.22,.61,.36,1)_both] flex-col text-left outline-none"
+                            className="group flex w-full min-w-0 animate-[box-in_.45s_cubic-bezier(.22,.61,.36,1)_both] flex-col text-left outline-none"
                           >
-                            <span className={`relative block aspect-square overflow-hidden rounded-[14px] bg-[#f6f4f1] transition-all duration-300 ${on ? "ring-2 ring-[#17191a]" : "ring-0 group-hover:ring-1 group-hover:ring-[#17191a]/25"}`}>
+                            <span className={`relative block aspect-square w-full overflow-hidden rounded-[14px] bg-[#f6f4f1] transition-all duration-300 ${on ? "ring-2 ring-[#17191a]" : "ring-0 group-hover:ring-1 group-hover:ring-[#17191a]/25"}`}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img loading="lazy" decoding="async" src={p.img} alt={p.name} className={`h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)] ${on ? "scale-[0.92]" : "group-hover:scale-[1.04]"}`} />
                               <span aria-hidden className={`absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-[12px] transition-all duration-300 ${on ? "scale-100 bg-[#17191a] text-white" : "scale-90 bg-white text-[#17191a]/50 shadow-[0_1px_4px_rgba(0,0,0,.08)] group-hover:scale-100 group-hover:text-[#17191a]"}`}>
                                 {on ? "✓︎" : "+"}
                               </span>
                             </span>
-                            <span className="mt-2 line-clamp-2 min-h-[2.6em] text-[10.5px] leading-[1.3] text-[#17191a] sm:text-[11.5px]">{p.name}</span>
+                            <span className="mt-2 line-clamp-2 w-full [overflow-wrap:anywhere] min-h-[2.6em] text-[10.5px] leading-[1.3] text-[#17191a] sm:text-[11.5px]">{p.name}</span>
                             {p.price ? <span className="mt-1 text-[10.5px] tabular-nums text-[#17191a]/55 sm:text-[11.5px]">{p.price.toLocaleString("ru-RU")} ₽</span> : null}
                           </button>
                         );
@@ -213,13 +213,13 @@ export default function BoxBuilder() {
                   {tr(sizeDef.label)} · {tr(BOX_COLORS[color].label)} · {count ? `${count} ${word}` : T("без наполнения", "no contents")}
                   {total > 0 && <span className="ml-1 font-medium text-[#17191a]">· {partial ? T("от ", "from ") : ""}{total.toLocaleString("ru-RU")} ₽</span>}
                 </p>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
                   {step > 0 && (
-                    <button type="button" onClick={() => setStep(step - 1)} className="px-3 py-3 text-[11.5px] uppercase tracking-[0.14em] text-[#17191a]/55 transition-colors hover:text-[#17191a]">
+                    <button type="button" onClick={() => setStep(step - 1)} className="px-2 sm:px-3 py-3 text-[11.5px] uppercase tracking-[0.14em] text-[#17191a]/55 transition-colors hover:text-[#17191a]">
                       {T("Назад", "Back")}
                     </button>
                   )}
-                  <button type="button" onClick={next} className="rounded-full bg-[#17191a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-opacity sm:px-8 sm:py-4 sm:text-[11.5px]">
+                  <button type="button" onClick={next} className="flex-1 sm:flex-auto rounded-full bg-[#17191a] px-2 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-opacity sm:px-8 sm:py-4 sm:text-[11.5px]">
                     {step === 2 ? T("Добавить в корзину", "Add to cart") : T("Далее", "Next")}
                   </button>
                 </div>

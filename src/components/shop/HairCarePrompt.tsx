@@ -29,6 +29,8 @@ export default function HairCarePrompt() {
     } catch { /* The questionnaire still works without storage. */ }
     if (seen) return;
     timer.current = setTimeout(() => {
+      const box = document.getElementById("box")?.getBoundingClientRect();
+      if (location.hash === "#box" || (box && box.top < window.innerHeight && box.bottom > 0)) return;
       if (!dialog.current || dialog.current.open || document.querySelector("dialog[open], [aria-modal='true']")) return;
       markSeen();
       dialog.current.showModal();

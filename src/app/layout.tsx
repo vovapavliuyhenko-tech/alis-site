@@ -59,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="theme-color" content="#17191a" />
         {/* Фолбэк: если JS выключен, элементы появления видны сразу */}
         <noscript>
-          <style>{`[data-image-placeholder]{display:none!important}.r-reveal{opacity:1 !important;transform:none !important;}`}</style>
+          <style>{`.r-reveal{opacity:1 !important;transform:none !important;}`}</style>
         </noscript>
       </head>
       <body>

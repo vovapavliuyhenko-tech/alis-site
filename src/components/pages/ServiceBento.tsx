@@ -2,7 +2,6 @@
 // БЛОК УСЛУГ на главной — bento-галерея категорий: одна крупная карточка слева
 // и сетка меньших справа. У каждой — фон-фото, надстрочник «категория», название
 // и стрелка; зум при наведении. Ведут в услуги салона. Двуязычно.
-import DeferredImage from "@/components/ui/DeferredImage";
 import { useLang } from "@/lib/i18n";
 
 type Loc = { ru: string; en: string };
@@ -33,7 +32,8 @@ export default function ServiceBento() {
               href={c.href}
               className={`r-reveal group relative overflow-hidden rounded-[20px] ${c.span} ${i === 0 ? "col-span-2 aspect-[4/3] lg:col-span-1 lg:aspect-auto lg:h-full" : i === CATS.length - 1 ? "col-span-2 aspect-[16/10] lg:aspect-auto lg:h-full" : "aspect-[4/5] lg:aspect-auto lg:h-full"}`}
             >
-              <DeferredImage
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={c.img}
                 alt={c.alt[lang]}
                 draggable={false}

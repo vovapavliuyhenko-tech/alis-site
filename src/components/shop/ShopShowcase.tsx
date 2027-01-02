@@ -5,7 +5,6 @@
 // 2) ShopPick — «Выберите нужную категорию»: ряд из 6 светлых плиток с фото и подписью.
 // 3) ShopTrend — закрытая витрина коллекции.
 // Тексты — черновики на согласование с клиенткой, фото — временные.
-import DeferredImage from "@/components/ui/DeferredImage";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, fmtPrice } from "@/lib/products";
 import { useLang } from "@/lib/i18n";
@@ -81,7 +80,8 @@ export function ShopStory({
       <div className="mx-auto flex w-[92%] max-w-[560px] flex-col items-center text-center">
         <div ref={box} className="relative aspect-[3/4] w-[180px] origin-bottom overflow-hidden rounded-[20px] bg-[#f2f1ee] will-change-transform lg:w-[220px]">
           {photos.map((src, k) => (
-            <DeferredImage
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               key={src}
               src={src}
               alt={k === i ? alt[lang] : ""}
@@ -137,7 +137,8 @@ export function ShopPick() {
                 className="group flex w-[42%] shrink-0 snap-start flex-col items-center rounded-[20px] bg-[#f6f4f1] px-4 pb-6 pt-8 sm:w-[30%] lg:w-auto"
               >
                 <div className="aspect-square w-[78%] overflow-hidden rounded-full">
-                  <DeferredImage
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={c.img}
                     alt={c.label[lang]}
                     loading="lazy"
@@ -176,7 +177,8 @@ export function ShopTrend() {
       <div className="pointer-events-none relative isolate mx-auto w-[96%] max-w-[1760px] select-none overflow-hidden rounded-[20px] bg-white">
         <div inert aria-hidden="true" className="grid gap-2 text-white supports-[not(backdrop-filter:blur(1px))]:blur-[16px] lg:grid-cols-2">
           <div className="relative min-h-[520px] overflow-hidden rounded-[20px] lg:min-h-[720px]">
-            <DeferredImage src="/assets/alis/img_6011.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/alis/img_6011.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-black/50 to-transparent px-6 py-8 lg:px-10 lg:py-12">
               <p className="max-w-[420px] font-serif-display text-[24px] uppercase leading-tight lg:text-[32px]">
                 {lang === "en" ? "The ÁLIS BEAUTY collection" : "Коллекция ÁLIS BEAUTY"}
@@ -189,7 +191,8 @@ export function ShopTrend() {
           <div className="grid grid-cols-2 gap-2">
             {PRODUCTS.slice(0, 4).map(product => (
               <div key={product.id} className="relative aspect-[296/355] overflow-hidden rounded-[20px]">
-                <DeferredImage src={product.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={product.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent px-3 pb-3 pt-12 text-[11px] uppercase lg:p-4 lg:pt-12 lg:text-xs">
                   <span>{product.name[lang]}</span>
                   <span className="shrink-0">{fmtPrice(product.price)}</span>
