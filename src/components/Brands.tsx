@@ -19,11 +19,11 @@ const BRANDS: ReactNode[] = [
   </span>,
   // Логотипы партнёров — оригинальные файлы от заказчицы
   // eslint-disable-next-line @next/next/no-img-element
-  <img loading="lazy" decoding="async" key="nitochka" src="/assets/brands/nitochka.png" alt="Ниточка" className="h-7 w-auto object-contain" draggable={false} />,
+  <img key="nitochka" src="/assets/brands/nitochka.png" alt="Ниточка" className="h-7 w-auto object-contain" draggable={false} />,
   // eslint-disable-next-line @next/next/no-img-element
-  <img loading="lazy" decoding="async" key="paloma" src="/assets/brands/paloma.png" alt="PALOMA — flowers coffee you" className="h-10 w-auto object-contain" draggable={false} />,
+  <img key="paloma" src="/assets/brands/paloma.png" alt="PALOMA — flowers coffee you" className="h-10 w-auto object-contain" draggable={false} />,
   // eslint-disable-next-line @next/next/no-img-element
-  <img loading="lazy" decoding="async" key="wa" src="/assets/brands/wa-yug.png" alt="WA Юг" className="h-11 w-auto object-contain" draggable={false} />,
+  <img key="wa" src="/assets/brands/wa-yug.png" alt="WA Юг" className="h-11 w-auto object-contain" draggable={false} />,
   <span key="talu" className="font-serif text-[19px] uppercase tracking-[0.14em] text-[#17191a]">
     Château <span className="lowercase italic tracking-normal">de</span> Talu
   </span>,
@@ -34,7 +34,7 @@ const BRANDS: ReactNode[] = [
     </span>
   </span>,
   // eslint-disable-next-line @next/next/no-img-element
-  <img loading="lazy" decoding="async" key="weddywood" src="/assets/brands/weddywood-2026.png" alt="Weddywood — Wedding vendor 2026" width={44} height={44} className="h-11 w-11 object-contain" draggable={false} />,
+  <img key="weddywood" src="/assets/brands/weddywood-2026.png" alt="Weddywood — Wedding vendor 2026" width={44} height={44} className="h-11 w-11 object-contain" draggable={false} />,
   <span key="eldayana" className="flex flex-col items-center leading-none text-[#17191a]">
     <span className="font-serif text-[21px] uppercase tracking-[0.2em]">EL&apos;DAYANA</span>
     <span className="mt-1 text-[8px] uppercase tracking-[0.22em] text-[#17191a]/55">

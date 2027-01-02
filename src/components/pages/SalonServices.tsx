@@ -82,7 +82,7 @@ export default function SalonServices({
 
         {/* Поиск по услугам + «Выбрать своего мастера» */}
         {(search || master) && (
-          <div className="mb-3 grid gap-2 sm:gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="mb-3 grid gap-2 sm:gap-3 md:grid-cols-[1fr_auto]">
             {search && (
               <label className="flex h-[48px] items-center gap-3 rounded-[14px] border border-[#17191a]/12 bg-white px-4 transition-colors focus-within:border-[#17191a]/40 sm:h-[54px] sm:rounded-[16px] sm:px-5">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="shrink-0 text-[#17191a]/45"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" strokeLinecap="round" /></svg>
@@ -135,12 +135,12 @@ export default function SalonServices({
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-left sm:gap-5 sm:px-6 sm:py-6 lg:gap-8 lg:px-8 lg:py-8"
+                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 text-left sm:gap-5 sm:px-6 sm:py-6 lg:gap-8 lg:px-8 lg:py-8"
                 >
                   {/* Название + подпись */}
                   <span className="min-w-0">
                     {/* Размер и эффект — как у строк вакансий */}
-                    <span className="block font-display [overflow-wrap:anywhere] text-[14px] font-normal leading-[1.15] tracking-[0.01em] text-[#17191a] transition-all duration-300 group-hover:translate-x-2 sm:text-[19px] lg:text-[24px]">
+                    <span className="block font-display text-[13px] font-normal leading-[1.15] tracking-[0.01em] text-[#17191a] transition-all duration-300 group-hover:translate-x-2 sm:text-[19px] lg:text-[24px]">
                       {c.label[lang]}
                     </span>
                     <span className="mt-2 hidden text-[12.5px] text-[#2a2320]/55 transition-colors duration-300 sm:block lg:text-[13.5px]">
@@ -164,7 +164,7 @@ export default function SalonServices({
                 {/* Раскрывающаяся плашка с прайсом */}
                 <div className={`grid transition-all duration-500 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div className="overflow-hidden">
-                    <div className="mx-4 sm:mx-6 mb-6 lg:mx-8 lg:mb-8">
+                    <div className="mx-6 mb-6 lg:mx-8 lg:mb-8">
                       {c.groups.map((g, gi) => (
                         <div key={gi} className={gi > 0 ? "mt-5" : ""}>
                           {g.title && (
@@ -172,8 +172,8 @@ export default function SalonServices({
                           )}
                           <ul className="divide-y divide-[#17191a]/[0.08] border-t border-[#17191a]/10">
                             {g.rows.map((r) => (
-                              <li key={r.name.ru} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 py-3 sm:gap-4 sm:py-3 lg:py-4">
-                                <span className="min-w-0 [overflow-wrap:anywhere]">
+                              <li key={r.name.ru} className="grid grid-cols-[1fr_auto] items-baseline gap-3 py-3 sm:gap-4 sm:py-3 lg:py-4">
+                                <span className="min-w-0">
                                   <span className="block text-[12.5px] text-[#242424] sm:text-[14px] lg:text-[15px]">{r.name[lang]}</span>
                                   {r.time && <span className="mt-1 block text-[10.5px] text-[#17191a]/45 sm:text-[12px]">{r.time[lang]}</span>}
                                 </span>

@@ -37,7 +37,7 @@ export default function CookieConsent() {
   if (!show) return null;
 
   return (
-    <div className="cookie-notice fixed inset-x-0 bottom-0 z-[100] px-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+    <div className="fixed inset-x-0 bottom-0 z-[100] px-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
       <div className="mx-auto flex w-full flex-col gap-2 rounded-xl sm:max-w-[290px] border border-[#17191a]/10 bg-white/95 px-3.5 py-2.5 shadow-[0_16px_50px_rgba(23,25,26,0.18)] backdrop-blur-md">
         <p className="text-[11px] leading-snug text-[#17191a]/70">
           {en ? (
@@ -71,13 +71,13 @@ export default function CookieConsent() {
         <div className="flex shrink-0 items-center justify-end gap-2.5">
           <button
             onClick={() => decide("declined")}
-            className="max-sm:min-h-11 max-sm:flex-1 rounded-full border border-[#17191a]/20 px-3.5 py-1.5 text-[11px] text-[#17191a]/70 transition-colors hover:border-[#17191a]/40 hover:text-[#17191a]"
+            className="rounded-full border border-[#17191a]/20 px-3.5 py-1.5 text-[11px] text-[#17191a]/70 transition-colors hover:border-[#17191a]/40 hover:text-[#17191a]"
           >
             {en ? "Decline" : "Отклонить"}
           </button>
           <button
             onClick={() => decide("accepted")}
-            className="max-sm:min-h-11 max-sm:flex-1 rounded-full bg-[#17191a] px-4 py-1.5 text-[11px] font-medium text-[#f4efe6] transition-transform hover:scale-[1.03]"
+            className="rounded-full bg-[#17191a] px-4 py-1.5 text-[11px] font-medium text-[#f4efe6] transition-transform hover:scale-[1.03]"
           >
             {en ? "Accept" : "Принять"}
           </button>

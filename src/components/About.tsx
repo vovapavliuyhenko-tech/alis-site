@@ -65,7 +65,7 @@ export default function About() {
           {/* Портрет основателя — отдельной карточкой */}
           <article className="flex flex-col overflow-hidden rounded-[12px] border border-[#17191a]/12 bg-white lg:row-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src="/assets/tild3236-393__.jpg" alt="Дайана Тарзян" className="aspect-[4/5] w-full object-cover" draggable={false} />
+            <img src="/assets/tild3236-393__.jpg" alt="Дайана Тарзян" className="aspect-[4/5] w-full object-cover" draggable={false} />
             <div className="p-6 lg:p-7">
               <p className="font-display text-[18px] tracking-[0.02em] text-[#17191a]">{en ? "Daiana Tarzyan" : "Дайана Тарзян"}</p>
               <p className="mt-2 text-[12px] uppercase leading-relaxed tracking-[0.1em] text-[#17191a]/50">

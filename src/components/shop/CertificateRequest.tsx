@@ -44,7 +44,7 @@ export default function CertificateRequest() {
                   <div key={layer} className={`${styles.layer} ${layer}`} aria-hidden={layer !== styles.closed || envelopeOpen}>
                     <div className={styles.sprite}>
                       <Image
-                        src="/assets/alis/gift-envelope.webp"
+                        src="/assets/alis/gift-envelope.png"
                         alt={layer === styles.closed ? t("Закрытый подарочный конверт ÁLIS BEAUTY", "Closed ÁLIS BEAUTY gift envelope") : ""}
                         fill
                         sizes="(max-width: 639px) 610px, 860px"
