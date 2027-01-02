@@ -14,7 +14,7 @@ const MANAGER_WA = "https://wa.me/79888887728"; // «Получить подро
 
 const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc }[] = [
   {
-    role: { ru: "Менеджер салона", en: "Salon Manager" },
+    role: { ru: "Управляющий менеджер салона красоты и HR", en: "Beauty Salon and HR Manager" },
     name: { ru: "Ани Макунц", en: "Ani Makunts" },
     photo: "/assets/alis/team-zera.webp",
     position: "50% 22%",
@@ -33,7 +33,7 @@ const PEOPLE: { role: Loc; name: Loc; photo: string; position?: string; bio: Loc
     },
   },
   {
-    role: { ru: "Директор консьерж-сервиса", en: "Director of Concierge Services" },
+    role: { ru: "Директор салона красоты и консьерж-сервиса", en: "Director of the Beauty Salon and Concierge Service" },
     name: { ru: "Зера", en: "Zera" },
     photo: "/assets/alis/team-ani.webp",
     bio: {
